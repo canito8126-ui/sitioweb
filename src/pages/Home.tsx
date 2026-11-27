@@ -1,441 +1,498 @@
-import { useEffect, useRef } from 'react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import useSeo from '../hooks/useSeo'
-import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
 import {
-  Phone,
-  Map,
-  Compass,
   ArrowRight,
-  Calendar,
-  CheckCircle2,
-  Quote,
-  Star
+  MapPin,
+  Clock,
+  Users,
+  Leaf,
+  Compass,
 } from 'lucide-react'
+import useSeo from '../hooks/useSeo'
+import JsonLd from '../components/JsonLd'
 import ReviewWidgets from '../components/ReviewWidgets'
+import { EXPERIENCE_PRICES } from '../data/experiencePrices'
+import { HOME_CONTENT, resolveHomeLang, type ActivityCard } from '../data/homeContent'
 
-gsap.registerPlugin(ScrollTrigger)
+const WHATSAPP_URL = 'https://wa.me/50689857750'
+const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
 
-const DAY_EXPERIENCE_IMAGES: Record<ExperienceKey, string> = {
-  nocturnal: '/images/exp-nocturna.jpg',
-  birds: '/images/exp-aves.jpg',
-  waterfalls: '/images/exp-catarata.jpg',
-  forest: '/images/exp-bosque.jpg',
-  naturalist: '/images/exp-naturalista.jpg',
-  cooking: '/images/exp-cocina.jpg',
+function SectionHeader({
+  eyebrow,
+  title,
+  light = false,
+}: {
+  eyebrow: string
+  title: string
+  light?: boolean
+}) {
+  return (
+    <header className="mb-12 lg:mb-16">
+      <p className="micro-label mb-4 tracking-[0.15em] text-wp-yellow">
+        {eyebrow}
+      </p>
+      <h2 className={`headline-lg max-w-4xl ${light ? 'text-white' : 'text-wp-forest'}`}>
+        {title}
+      </h2>
+    </header>
+  )
+}
+
+function Paragraphs({ items, light = false }: { items: string[]; light?: boolean }) {
+  return (
+    <div className={`space-y-4 body-text ${light ? 'text-white/75' : 'text-graytext'}`}>
+      {items.map((paragraph) => (
+        <p key={paragraph}>{paragraph}</p>
+      ))}
+    </div>
+  )
+}
+
+function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string }) {
+  const { t } = useTranslation()
+
+  return (
+    <Link
+      to={card.href}
+      className="group flex flex-col bg-white shadow-card hover:shadow-hover transition-shadow overflow-hidden"
+    >
+      <div className="aspect-[4/3] overflow-hidden bg-wp-cream">
+        <img
+          src={card.image}
+          alt={card.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+        />
+      </div>
+      <div className="flex flex-col flex-1 p-5 lg:p-6">
+        <p className="micro-label text-wp-yellow mb-2">{card.meta}</p>
+        <h3 className="font-display font-bold text-lg text-wp-forest mb-2">{card.title}</h3>
+        <p className="text-sm leading-relaxed text-graytext flex-1 mb-4">{card.description}</p>
+        {card.priceKey && (
+          <p className="font-display font-bold text-wp-forest mb-4">
+            {t('pricePerPerson', { price: EXPERIENCE_PRICES[card.priceKey] })}
+          </p>
+        )}
+        <span className="inline-flex items-center gap-2 text-wp-yellow font-medium text-sm">
+          {ctaLabel}
+          <ArrowRight size={16} aria-hidden="true" />
+        </span>
+      </div>
+    </Link>
+  )
 }
 
 export default function Home() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const lang = resolveHomeLang(i18n.language || 'en')
+  const content = HOME_CONTENT[lang]
 
   useSeo({
-    title: `${t('hero.title1')} ${t('hero.title2')}`.replace(/\s+/g, ' ').trim(),
-    description: t('hero.subtitle'),
-    image: 'https://wildpath.lat/images/logo-wildpath.png',
+    title: content.seo.title,
+    description: content.seo.description,
+    image: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
     canonicalPath: '/',
   })
-  const heroRef = useRef<HTMLDivElement>(null)
-  const processRef = useRef<HTMLDivElement>(null)
-  const experiencesRef = useRef<HTMLDivElement>(null)
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Hero animations
-      gsap.fromTo('.hero-content',
-        { y: 60, opacity: 0 },
-        { y: 0, opacity: 1, duration: 1, ease: 'power3.out', delay: 0.3 }
-      )
 
-      // Process section
-      gsap.utils.toArray<HTMLElement>('.process-step').forEach((step, i) => {
-        gsap.fromTo(step,
-          { y: 50, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.8, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: step,
-              start: 'top 80%',
-              toggleActions: 'play none none reverse'
+  const pageJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebPage',
+          '@id': 'https://wildpath.lat/#webpage',
+          url: 'https://wildpath.lat/',
+          name: content.seo.title,
+          description: content.seo.description,
+          inLanguage: lang,
+          isPartOf: { '@id': 'https://wildpath.lat/#website' },
+          primaryImageOfPage: {
+            '@type': 'ImageObject',
+            url: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
+          },
+          about: {
+            '@type': 'Place',
+            name: 'Bajos del Toro',
+            address: {
+              '@type': 'PostalAddress',
+              addressLocality: 'Bajos del Toro',
+              addressRegion: 'Alajuela',
+              addressCountry: 'CR',
             },
-            delay: i * 0.15
-          }
-        )
-      })
-
-      // Experience cards
-      gsap.utils.toArray<HTMLElement>('.exp-card').forEach((card, i) => {
-        gsap.fromTo(card,
-          { y: 40, opacity: 0 },
-          {
-            y: 0, opacity: 1, duration: 0.6, ease: 'power3.out',
-            scrollTrigger: {
-              trigger: card,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse'
+            containedInPlace: {
+              '@type': 'Country',
+              name: 'Costa Rica',
             },
-            delay: i * 0.1
-          }
-        )
-      })
-    })
-
-    return () => ctx.revert()
-  }, [])
-
-  const processSteps = [
-    {
-      number: '01',
-      title: t('process.step1.title'),
-      description: t('process.step1.description'),
-      icon: Phone,
-      details: t('process.step1.details', { returnObjects: true }) as string[]
-    },
-    {
-      number: '02',
-      title: t('process.step2.title'),
-      description: t('process.step2.description'),
-      icon: Map,
-      details: t('process.step2.details', { returnObjects: true }) as string[]
-    },
-    {
-      number: '03',
-      title: t('process.step3.title'),
-      description: t('process.step3.description'),
-      icon: Compass,
-      details: t('process.step3.details', { returnObjects: true }) as string[]
-    }
-  ]
-
-  const dayExperiences = (['nocturnal', 'birds', 'waterfalls', 'forest'] as const).map((key) => ({
-    key,
-    title: t(`dayExperiences.experiences.${key}.title`),
-    description: t(`dayExperiences.experiences.${key}.description`),
-    image: DAY_EXPERIENCE_IMAGES[key],
-    price: t('pricePerPerson', { price: EXPERIENCE_PRICES[key] }),
-  }))
-
+          },
+        },
+        {
+          '@type': 'FAQPage',
+          '@id': 'https://wildpath.lat/#home-faq',
+          mainEntity: content.planning.faqs.map((faq) => ({
+            '@type': 'Question',
+            name: faq.q,
+            acceptedAnswer: { '@type': 'Answer', text: faq.a },
+          })),
+        },
+      ],
+    }),
+    [content, lang]
+  )
 
   return (
-    <div className="relative">
-      {/* Hero Section */}
-      <section ref={heroRef} className="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
+    <>
+      <JsonLd data={pageJsonLd} />
+
+      {/* 1. HERO */}
+      <section className="relative flex items-center overflow-hidden bg-wp-forest pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div className="absolute inset-0">
           <img
-            src="/images/hero-montana-playa.jpg"
-            alt={t('home.heroAltMountain')}
+            src="/images/hero_cloud_forest.jpg"
+            alt={content.hero.imageAlt}
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-wp-forest/60 via-wp-forest/30 to-wp-forest/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-wp-forest/95 via-wp-forest/70 to-wp-forest/25" />
         </div>
 
-        {/* Hero Content */}
-        <div className="hero-content relative z-10 text-center px-6 max-w-4xl mx-auto">
-          <p className="micro-label text-wp-yellow mb-6 tracking-[0.2em]">
-            {t('hero.badge')}
-          </p>
-          <h1 className="headline-xl text-white mb-6">
-            {t('hero.title1')}
-            <br />
-            <span className="text-wp-yellow">{t('hero.title2')}</span>
-          </h1>
-          <p className="body-text text-white/80 mb-10 max-w-xl mx-auto">
-            {t('hero.subtitle')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to="/contacto" className="btn-primary">
-              {t('hero.ctaPrimary')}
-              <ArrowRight size={18} className="inline ml-2" />
-            </Link>
-            <Link
-              to="/experiencias"
-              className="px-8 py-4 border border-white/30 text-white font-display font-semibold text-sm tracking-wide hover:bg-white/10 transition-colors"
-            >
-              {t('hero.ctaSecondary')}
-            </Link>
-          </div>
-        </div>
-
-        {/* Scroll Indicator */}
-        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 animate-bounce">
-          <div className="w-6 h-10 border-2 border-white/30 rounded-full flex justify-center pt-2">
-            <div className="w-1 h-2 bg-white/50 rounded-full" />
+        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
+          <div className="max-w-3xl">
+            <p className="micro-label text-wp-yellow mb-5 tracking-[0.18em]">{content.hero.eyebrow}</p>
+            <h1 className="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-white mb-5">
+              {content.hero.h1}
+            </h1>
+            <p className="font-display font-semibold text-xl lg:text-2xl text-wp-yellow-light mb-7">
+              {content.hero.headline}
+            </p>
+            <Paragraphs items={content.hero.copy} light />
+            <div className="flex flex-col sm:flex-row gap-4 mt-9">
+              <Link to="/experiencias" className="btn-primary inline-flex items-center justify-center gap-2">
+                {content.hero.primaryCta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/contacto"
+                className="inline-flex items-center justify-center px-8 py-4 border border-white/50 font-display font-semibold text-sm tracking-wide text-white hover:bg-white/10 transition-colors"
+              >
+                {content.hero.secondaryCta}
+              </Link>
+            </div>
+            <p className="mt-8 text-sm text-white/60 flex items-center gap-2 flex-wrap">
+              <MapPin size={15} className="text-wp-yellow" aria-hidden="true" />
+              {content.hero.trust}
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Process Section */}
-      <section ref={processRef} className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-cream">
+      {/* 2. THINGS TO DO IN BAJOS DEL TORO */}
+      <section id="things-to-do" className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream">
         <div className="max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16">
-            <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">
-              {t('process.badge')}
-            </p>
-            <h2 className="headline-lg text-wp-forest mb-6">
-              {t('process.title')}
-            </h2>
-            <p className="body-text text-graytext max-w-2xl mx-auto">
-              {t('process.subtitle')}
-            </p>
+          <SectionHeader eyebrow={content.things.eyebrow} title={content.things.h2} />
+          <div className="max-w-4xl mb-12">
+            <Paragraphs items={content.things.paragraphs} />
           </div>
 
-          {/* Process Steps */}
-          <div className="grid lg:grid-cols-3 gap-8 lg:gap-12">
-            {processSteps.map((step, index) => (
-              <div
-                key={step.number}
-                className="process-step relative bg-white p-8 lg:p-10 shadow-card hover:shadow-hover transition-shadow"
-              >
-                {/* Step Number */}
-                <div className="absolute -top-4 -left-2 w-16 h-16 bg-wp-yellow flex items-center justify-center">
-                  <span className="font-display font-bold text-2xl text-white">
-                    {step.number}
-                  </span>
-                </div>
-
-                {/* Icon */}
-                <div className="mb-6 mt-4">
-                  <step.icon size={32} className="text-wp-forest" />
-                </div>
-
-                {/* Content */}
-                <h3 className="font-display font-bold text-xl text-wp-forest mb-4">
-                  {step.title}
-                </h3>
-                <p className="body-text text-graytext mb-6">
-                  {step.description}
-                </p>
-
-                {/* Details List */}
-                <ul className="space-y-2">
-                  {step.details.map((detail, i) => (
-                    <li key={i} className="flex items-center gap-2 text-sm text-wp-forest/70">
-                      <CheckCircle2 size={14} className="text-wp-yellow flex-shrink-0" />
-                      {detail}
-                    </li>
-                  ))}
-                </ul>
-
-                {/* Connector Line (Desktop) */}
-                {index < processSteps.length - 1 && (
-                  <div className="hidden lg:block absolute top-1/2 -right-6 w-12 h-[2px] bg-wp-yellow/30" />
-                )}
-              </div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-6">
+            {content.things.cards.map((card) => (
+              <ActivityTile key={card.title} card={card} ctaLabel={content.things.cardCta} />
             ))}
           </div>
 
-          {/* CTA */}
-          <div className="text-center mt-16">
-            <Link to="/contacto" className="btn-primary inline-flex items-center">
-              <Calendar size={18} className="mr-2" />
-              {t('process.cta')}
+          <div className="text-center mt-12">
+            <Link to="/experiencias" className="btn-primary inline-flex items-center gap-2">
+              {content.things.cta}
+              <ArrowRight size={18} aria-hidden="true" />
             </Link>
           </div>
         </div>
       </section>
 
-
-      {/* Day Experiences Preview */}
-      <section ref={experiencesRef} className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest">
+      {/* 3. WHY WILD PATH */}
+      <section id="why-wild-path" className="py-20 lg:py-28 px-6 lg:px-12 bg-white">
         <div className="max-w-7xl mx-auto">
-          {/* Section Header */}
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between mb-16">
-            <div>
-              <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">
-                {t('dayExperiences.badge')}
-              </p>
-              <h2 className="headline-lg text-white">
-                {t('dayExperiences.title')}
-              </h2>
+          <SectionHeader eyebrow={content.why.eyebrow} title={content.why.h2} />
+          <div className="grid lg:grid-cols-5 gap-10 lg:gap-16 items-start">
+            <div className="lg:col-span-3">
+              <div className="max-w-3xl">
+                <Paragraphs items={content.why.paragraphs} />
+              </div>
+              <div className="grid sm:grid-cols-2 gap-5 mt-10">
+                {content.why.points.map((point, index) => (
+                  <div key={point.title} className="border-t-2 border-wp-yellow pt-4">
+                    <span className="font-display font-bold text-wp-yellow text-sm">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="font-display font-bold text-wp-forest mb-2 mt-1">{point.title}</h3>
+                    <p className="text-sm leading-relaxed text-graytext">{point.description}</p>
+                  </div>
+                ))}
+              </div>
             </div>
-            <Link
-              to="/experiencias"
-              className="text-white/70 hover:text-wp-yellow transition-colors mt-4 lg:mt-0 flex items-center gap-2"
-            >
-              {t('dayExperiences.viewAll')}
-              <ArrowRight size={18} />
-            </Link>
+            <div className="lg:col-span-2">
+              <div className="aspect-[4/5] overflow-hidden shadow-card bg-wp-cream">
+                <img
+                  src={content.why.image}
+                  alt={content.why.imageAlt}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
 
-          {/* Experience Cards */}
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dayExperiences.map((exp) => (
-              <div
-                key={exp.key}
-                className="exp-card group relative overflow-hidden cursor-pointer"
+      {/* 4. WATERFALL AUTHORITY */}
+      <section id="waterfalls" className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-forest">
+        <div className="max-w-7xl mx-auto">
+          <SectionHeader eyebrow={content.waterfalls.eyebrow} title={content.waterfalls.h2} light />
+          <div className="max-w-4xl mb-10">
+            <Paragraphs items={content.waterfalls.paragraphs} light />
+          </div>
+          <p className="inline-flex items-center gap-2 bg-wp-yellow/15 text-wp-yellow-light font-display font-bold text-sm px-4 py-2 mb-12">
+            <Clock size={16} aria-hidden="true" />
+            {content.waterfalls.priceLabel}: {t('pricePerPerson', { price: EXPERIENCE_PRICES.waterfalls })}
+          </p>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {content.waterfalls.cards.map((card) => (
+              <Link
+                key={card.title}
+                to={card.href}
+                className="group bg-white/5 border border-white/10 hover:border-wp-yellow/60 transition-colors overflow-hidden"
               >
-                <div className="aspect-[3/4] overflow-hidden">
+                <div className="aspect-[16/10] overflow-hidden bg-wp-forest">
                   <img
-                    src={exp.image}
-                    alt={exp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    src={card.image}
+                    alt={card.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
                   />
                 </div>
-                <div className="absolute inset-0 bg-gradient-to-t from-wp-forest via-wp-forest/20 to-transparent" />
-                <span className="absolute top-4 right-4 bg-wp-yellow text-white font-display font-bold text-xs px-3 py-1.5 shadow-card whitespace-nowrap">
-                  {exp.price}
-                </span>
-                <div className="absolute bottom-0 left-0 right-0 p-6">
-                  <h3 className="font-display font-bold text-lg text-white mb-2">
-                    {exp.title}
-                  </h3>
-                  <p className="text-white/70 text-sm">
-                    {exp.description}
-                  </p>
+                <div className="p-6">
+                  <h3 className="font-display font-bold text-xl text-white mb-3">{card.title}</h3>
+                  <p className="text-sm leading-relaxed text-white/65 mb-5">{card.description}</p>
+                  <span className="inline-flex items-center gap-2 text-wp-yellow font-medium text-sm">
+                    {content.things.cardCta}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Reviews Widgets Section */}
-      <ReviewWidgets />
-
-      {/* Testimonials Preview */}
-      <section className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-cream">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">
-              {t('testimonials.badge')}
-            </p>
-            <h2 className="headline-lg text-wp-forest mb-6">
-              {t('testimonials.title')}
-            </h2>
+      {/* 5. WILDLIFE & BIRDWATCHING */}
+      <section id="wildlife" className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="aspect-[4/5] lg:aspect-[5/6] overflow-hidden shadow-card order-2 lg:order-1 bg-white">
+            <img
+              src={content.wildlife.image}
+              alt={content.wildlife.imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {(
-              t('testimonials.items', { returnObjects: true }) as Array<{
-                name: string
-                text: string
-                location: string
-                trip: string
-              }>
-            )
-              .slice(0, 3)
-              .map((testimonial, index) => (
-                <div
-                  key={index}
-                  className="testimonial-card bg-white p-8 shadow-card hover:shadow-hover transition-shadow"
-                >
-                  <Quote size={32} className="text-wp-yellow/30 mb-6" />
-
-                  <div className="flex gap-1 mb-4">
-                    {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={16} className="text-wp-yellow fill-wp-yellow" />
-                    ))}
-                  </div>
-
-                  <p className="body-text text-wp-forest mb-6 leading-relaxed">
-                    &ldquo;{testimonial.text}&rdquo;
-                  </p>
-
-                  <div className="flex items-center gap-4 pt-6 border-t border-wp-forest/10">
-                    <div className="w-12 h-12 bg-wp-green/20 rounded-full flex items-center justify-center">
-                      <span className="font-display font-bold text-wp-forest">
-                        {testimonial.name.charAt(0)}
-                      </span>
-                    </div>
-                    <div>
-                      <p className="font-display font-semibold text-wp-forest">
-                        {testimonial.name}
-                      </p>
-                      <p className="text-sm text-graytext">
-                        {testimonial.location} · {testimonial.trip}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
+          <div className="order-1 lg:order-2">
+            <SectionHeader eyebrow={content.wildlife.eyebrow} title={content.wildlife.h2} />
+            <div className="max-w-2xl">
+              <Paragraphs items={content.wildlife.paragraphs} />
+            </div>
+            <div className="flex flex-col sm:flex-row gap-4 mt-9">
+              <Link to="/experiencias#birds" className="btn-primary inline-flex items-center gap-2">
+                {content.wildlife.primaryCta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+              <Link
+                to="/experiencias#naturalist"
+                className="inline-flex items-center justify-center px-6 py-4 border border-wp-forest/30 font-display font-semibold text-sm text-wp-forest hover:bg-wp-forest/5 transition-colors"
+              >
+                {content.wildlife.secondaryCta}
+              </Link>
+            </div>
           </div>
+        </div>
+      </section>
 
-          <Link
-            to="/testimonios"
-            className="inline-flex items-center gap-2 text-wp-yellow font-medium mt-8 hover:underline"
-          >
-            {t('testimonials.cta')}
-            <ArrowRight size={18} />
+      {/* 6. NIGHT WALK */}
+      <section id="night-walk" className="relative py-20 lg:py-28 px-6 lg:px-12 overflow-hidden bg-wp-forest">
+        <div className="absolute inset-0">
+          <img
+            src={content.night.image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover opacity-25"
+          />
+          <div className="absolute inset-0 bg-wp-forest/75" />
+        </div>
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">{content.night.eyebrow}</p>
+          <h2 className="headline-lg text-white mb-8">{content.night.h2}</h2>
+          <div className="max-w-3xl mx-auto">
+            <Paragraphs items={content.night.paragraphs} light />
+          </div>
+          <Link to="/experiencias#nocturnal" className="btn-primary inline-flex items-center gap-2 mt-9">
+            {content.night.cta}
+            <ArrowRight size={18} aria-hidden="true" />
           </Link>
         </div>
       </section>
 
-      {/* CTA Section */}
-      <section className="py-24 lg:py-32 px-6 lg:px-12 relative overflow-hidden">
-        <div className="absolute inset-0">
-          <img
-            src="/images/cta-naturaleza.jpg"
-            alt={t('home.heroAltCta')}
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-wp-forest/80" />
-        </div>
-
-        <div className="relative z-10 max-w-3xl mx-auto text-center">
-          <h2 className="headline-lg text-white mb-6">
-            {t('home.ctaTitle')}
-          </h2>
-          <p className="body-text text-white/70 mb-10 max-w-xl mx-auto">
-            {t('home.ctaSubtitle')}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a
-              href="https://wa.me/50689857750"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary bg-[#25D366] hover:bg-[#128C7E]"
-            >
-              {t('home.ctaWhatsapp')}
-            </a>
-            <Link to="/contacto" className="btn-primary">
-              {t('home.ctaForm')}
-            </Link>
+      {/* 7. ABOUT WILD PATH */}
+      <section id="about" className="py-20 lg:py-28 px-6 lg:px-12 bg-white">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="aspect-[4/5] overflow-hidden shadow-card bg-wp-cream">
+            <img
+              src={content.about.image}
+              alt={content.about.imageAlt}
+              loading="lazy"
+              decoding="async"
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div>
+            <SectionHeader eyebrow={content.about.eyebrow} title={content.about.h2} />
+            <div className="max-w-2xl">
+              <Paragraphs items={content.about.paragraphs} />
+            </div>
+            <p className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-wp-forest">
+              <Leaf size={16} className="text-wp-yellow" aria-hidden="true" />
+              {content.about.proof}
+            </p>
+            <div className="mt-8">
+              <Link to="/nosotros" className="btn-primary inline-flex items-center gap-2">
+                {content.about.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Location */}
-      <section className="py-16 lg:py-20 px-6 lg:px-12 bg-wp-cream">
-        <div className="max-w-5xl mx-auto">
-          <div className="text-center mb-8">
-            <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">
-              {t('home.mapEyebrow')}
-            </p>
-            <h2 className="headline-lg text-wp-forest mb-4">
-              {t('home.mapTitle')}
-            </h2>
-            <p className="body-text text-graytext">
-              {t('home.mapLocation')}
-            </p>
+      {/* 8. SOCIAL PROOF */}
+      <section id="reviews" className="bg-wp-cream">
+        <div className="max-w-7xl mx-auto px-6 lg:px-12 pt-20 lg:pt-28">
+          <SectionHeader eyebrow={content.social.eyebrow} title={content.social.h2} />
+          <p className="body-text text-graytext max-w-3xl mb-2">{content.social.description}</p>
+          <p className="text-xs text-graytext/70 mb-10">{content.social.trust}</p>
+        </div>
+        <ReviewWidgets />
+        <div className="px-6 lg:px-12 pb-16 -mt-10 text-center">
+          <Link to="/testimonios" className="inline-flex items-center gap-2 text-wp-yellow font-medium hover:underline">
+            {content.social.cta}
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
+      {/* 9. PLANNING YOUR VISIT */}
+      <section id="plan-your-visit" className="py-20 lg:py-28 px-6 lg:px-12 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <SectionHeader eyebrow={content.planning.eyebrow} title={content.planning.h2} />
+          <p className="body-text text-graytext max-w-4xl mb-12">{content.planning.intro}</p>
+
+          <div className="grid md:grid-cols-2 gap-6 lg:gap-10">
+            {content.planning.topics.map((topic) => (
+              <div key={topic.title} className="border-l-2 border-wp-yellow/60 pl-5">
+                <h3 className="font-display font-bold text-wp-forest mb-2 flex items-start gap-2">
+                  <Compass size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
+                  {topic.title}
+                </h3>
+                <p className="text-sm leading-relaxed text-graytext">{topic.body}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="overflow-hidden border border-wp-forest/10 shadow-card">
+          <div className="mt-16 grid lg:grid-cols-5 gap-10">
+            <div className="lg:col-span-2">
+              <h3 className="font-display font-bold text-2xl text-wp-forest mb-4">
+                {t('pages.experiences.cta.title')}
+              </h3>
+              <p className="body-text text-graytext mb-6">{content.planning.intro}</p>
+              <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
+                {content.planning.cta}
+                <ArrowRight size={18} aria-hidden="true" />
+              </a>
+            </div>
+            <div className="lg:col-span-3">
+              <h3 className="font-display font-bold text-2xl text-wp-forest mb-4">
+                {lang === 'es' ? 'Preguntas frecuentes' : lang === 'fr' ? 'Questions fréquentes' : lang === 'de' ? 'Häufige Fragen' : 'Frequently asked questions'}
+              </h3>
+              <div className="border-t border-wp-forest/10">
+                {content.planning.faqs.map((faq) => (
+                  <details key={faq.q} className="group border-b border-wp-forest/10 py-4">
+                    <summary className="cursor-pointer list-none font-display font-semibold text-wp-forest flex items-start justify-between gap-4 marker:hidden">
+                      {faq.q}
+                      <span className="text-wp-yellow text-xl leading-none" aria-hidden="true">+</span>
+                    </summary>
+                    <p className="text-sm leading-relaxed text-graytext mt-3 pr-6">{faq.a}</p>
+                  </details>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-16 overflow-hidden border border-wp-forest/10 shadow-card">
             <iframe
-              title={`${t('home.mapTitle')} - Wild Path`}
+              title={`${t('home.mapTitle')} - Wild Path Costa Rica`}
               src="https://www.google.com/maps?q=10.2332253,-84.3037033&z=15&output=embed"
-              className="block h-64 w-full sm:h-80"
+              className="block h-72 w-full sm:h-80"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen
             />
           </div>
-
           <div className="mt-6 text-center">
-            <a
-              href="https://share.google/iHZijzNVzEOdAo1wp"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-primary inline-flex items-center gap-2"
-            >
+            <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
               {t('home.mapDirections')}
-              <ArrowRight size={18} />
+              <ArrowRight size={18} aria-hidden="true" />
             </a>
           </div>
         </div>
       </section>
-    </div>
+
+      {/* 10. FINAL CTA */}
+      <section className="relative py-20 lg:py-28 px-6 lg:px-12 overflow-hidden">
+        <div className="absolute inset-0">
+          <img
+            src="/images/cta-naturaleza.jpg"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute inset-0 bg-wp-forest/85" />
+        </div>
+        <div className="relative z-10 max-w-4xl mx-auto text-center">
+          <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">{content.final.eyebrow}</p>
+          <h2 className="headline-lg text-white mb-7">{content.final.h2}</h2>
+          <div className="max-w-2xl mx-auto">
+            <Paragraphs items={content.final.paragraphs} light />
+          </div>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mt-9">
+            <Link to="/contacto" className="btn-primary inline-flex items-center justify-center gap-2">
+              {content.final.primaryCta}
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center px-8 py-4 border border-white/50 font-display font-semibold text-sm tracking-wide text-white hover:bg-white/10 transition-colors">
+              {content.final.secondaryCta}
+            </a>
+          </div>
+          <p className="mt-8 text-white/60 text-sm flex items-center justify-center gap-2 flex-wrap">
+            <Users size={15} aria-hidden="true" />
+            {content.hero.trust}
+          </p>
+        </div>
+      </section>
+    </>
   )
 }

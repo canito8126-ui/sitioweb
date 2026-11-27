@@ -63,22 +63,17 @@ export default function useSeo({
     // Brand name preference (Vite env or fallback)
     const siteName = (import.meta.env && (import.meta.env.VITE_SITE_NAME as string)) || 'Wild Path'
 
-    // Build title according to formula: Target keyword — Clear benefit | Brand name
-    // Prefer explicit pieces if provided; otherwise fall back to title/description.
-    const keywordPart = normalizeNonEmpty((targetKeyword as string) || title, '')
-    const benefitRaw = normalizeNonEmpty((benefit as string) || description || '', '')
-
-    // Shorten benefit to a single concise phrase (max 80 chars) to keep titles readable
-    const benefitPart = benefitRaw.length > 80 ? benefitRaw.slice(0, 77).trim() + '…' : benefitRaw
-
-    const composedTitle = [
-      keywordPart,
-      benefitPart,
-    ]
-      .filter(Boolean)
-      .join(' — ')
-
-    const safeTitle = normalizeNonEmpty(composedTitle ? `${composedTitle} | ${siteName}` : title, `${siteName} | Tailor-Made Travel Experiences in Costa Rica`)
+    // Keep titles short and readable. A title that already contains the brand
+    // separator is treated as fully composed; other pages get "Title | Brand".
+    // `targetKeyword` and `benefit` remain in the API for backwards compatibility,
+    // but a truncated description must never be used as a title suffix.
+    void targetKeyword
+    void benefit
+    const trimmedTitle = title.trim()
+    const safeTitle = normalizeNonEmpty(
+      trimmedTitle.includes('|') ? trimmedTitle : `${trimmedTitle} | ${siteName}`,
+      `${siteName} | Tailor-Made Travel Experiences in Costa Rica`
+    )
 
     const safeDescription = normalizeNonEmpty(
       description,

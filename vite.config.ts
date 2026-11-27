@@ -14,19 +14,40 @@ try {
   blogRoutes = fs.readdirSync(postsDir)
     .filter((f) => f.endsWith('.ts'))
     .map((f) => `/blog/${f.replace(/\.ts$/, '')}`)
-} catch (e) {
+} catch {
   blogRoutes = []
 }
 
 export default defineConfig({
   base: './',
+  build: {
+    rollupOptions: {
+      output: {
+        // Split stable libraries into cacheable chunks; keep the homepage bundle small.
+        manualChunks(id) {
+          if (!id.includes('node_modules')) return undefined
+          if (
+            id.includes('/node_modules/react/') ||
+            id.includes('/node_modules/react-dom/') ||
+            id.includes('/node_modules/scheduler/') ||
+            id.includes('/node_modules/react-is/')
+          ) return 'react'
+          if (id.includes('/node_modules/react-router')) return 'router'
+          if (id.includes('/node_modules/i18next') || id.includes('/node_modules/react-i18next')) return 'i18n'
+          if (id.includes('/node_modules/lucide-react/')) return 'icons'
+          if (id.includes('/node_modules/gsap/')) return 'gsap'
+          return 'vendor'
+        },
+      },
+    },
+  },
   plugins: [
     inspectAttr(),
     react(),
     Sitemap({
       hostname: 'https://wildpath.lat',
       dynamicRoutes: [
-        '/',
+        // '/' is already declared in public/sitemap.xml; listing it here duplicates it.
         '/experiencias',
         '/inspiracion',
         '/galeria',

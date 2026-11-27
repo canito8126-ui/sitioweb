@@ -1,9 +1,9 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 import Layout from './components/Layout'
+import Home from './pages/Home'
 import './App.css'
 
-const Home = lazy(() => import('./pages/Home'))
 const Experiences = lazy(() => import('./pages/Experiences'))
 const Inspiration = lazy(() => import('./pages/Inspiration'))
 const Gallery = lazy(() => import('./pages/Gallery'))
@@ -16,10 +16,30 @@ const Terms = lazy(() => import('./pages/Terms'))
 const Cancellation = lazy(() => import('./pages/Cancellation'))
 
 function ScrollToTop() {
-  const { pathname } = useLocation()
+  const { pathname, hash } = useLocation()
+
   useEffect(() => {
-    window.scrollTo(0, 0)
-  }, [pathname])
+    if (!hash) {
+      window.scrollTo(0, 0)
+      return
+    }
+
+    // Deep links resolve after lazy route chunks mount, so retry briefly.
+    let frame = 0
+    let attempts = 0
+    const scrollToAnchor = () => {
+      const target = document.getElementById(hash.slice(1))
+      if (target) {
+        target.scrollIntoView({ block: 'start' })
+        return
+      }
+      if (attempts++ < 30) frame = requestAnimationFrame(scrollToAnchor)
+    }
+    frame = requestAnimationFrame(scrollToAnchor)
+
+    return () => cancelAnimationFrame(frame)
+  }, [pathname, hash])
+
   return null
 }
 

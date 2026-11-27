@@ -110,9 +110,10 @@ export default function Experiences() {
         <div className="max-w-7xl mx-auto">
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {experiences.map((exp) => (
-              <div 
+              <div
                 key={exp.key}
-                className="experience-card bg-white shadow-card overflow-hidden group hover:shadow-hover transition-shadow"
+                id={exp.key}
+                className="experience-card scroll-mt-28 bg-white shadow-card overflow-hidden group hover:shadow-hover transition-shadow"
               >
                 <div className="relative h-64 overflow-hidden">
                   <img 
