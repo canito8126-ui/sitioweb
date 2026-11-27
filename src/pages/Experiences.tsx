@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
 import { 
   Moon, 
   Bird, 
@@ -18,7 +19,7 @@ import {
 
 gsap.registerPlugin(ScrollTrigger)
 
-type ExpKey = 'nocturnal' | 'birds' | 'waterfalls' | 'forest' | 'naturalist' | 'cooking'
+type ExpKey = ExperienceKey
 
 const EXP_META: { key: ExpKey; image: string; icon: typeof Moon }[] = [
   { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon },
@@ -50,7 +51,13 @@ export default function Experiences() {
           location: string
           highlights: string[]
         }
-        return { ...data, image, icon, key }
+        return {
+          ...data,
+          image,
+          icon,
+          key,
+          price: t('pricePerPerson', { price: EXPERIENCE_PRICES[key] }),
+        }
       }),
     [t]
   )
@@ -125,6 +132,10 @@ export default function Experiences() {
                   <p className="body-text text-graytext mb-6">
                     {exp.description}
                   </p>
+
+                  <div className="inline-flex items-center bg-wp-yellow/10 text-wp-forest font-display font-bold text-lg px-4 py-2 mb-6">
+                    {exp.price}
+                  </div>
 
                   <div className="flex flex-wrap gap-4 mb-6 text-sm text-wp-forest/70">
                     <span className="flex items-center gap-1">

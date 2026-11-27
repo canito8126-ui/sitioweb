@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
 import {
   Phone,
   Map,
@@ -17,6 +18,15 @@ import {
 import ReviewWidgets from '../components/ReviewWidgets'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const DAY_EXPERIENCE_IMAGES: Record<ExperienceKey, string> = {
+  nocturnal: '/images/exp-nocturna.jpg',
+  birds: '/images/exp-aves.jpg',
+  waterfalls: '/images/exp-catarata.jpg',
+  forest: '/images/exp-bosque.jpg',
+  naturalist: '/images/exp-naturalista.jpg',
+  cooking: '/images/exp-cocina.jpg',
+}
 
 export default function Home() {
   const { t } = useTranslation()
@@ -98,28 +108,13 @@ export default function Home() {
     }
   ]
 
-  const dayExperiences = [
-    {
-      title: t('dayExperiences.experiences.nocturnal.title'),
-      description: t('dayExperiences.experiences.nocturnal.description'),
-      image: '/images/exp-nocturna.jpg'
-    },
-    {
-      title: t('dayExperiences.experiences.birds.title'),
-      description: t('dayExperiences.experiences.birds.description'),
-      image: '/images/exp-aves.jpg'
-    },
-    {
-      title: t('dayExperiences.experiences.waterfalls.title'),
-      description: t('dayExperiences.experiences.waterfalls.description'),
-      image: '/images/exp-catarata.jpg'
-    },
-    {
-      title: t('dayExperiences.experiences.forest.title'),
-      description: t('dayExperiences.experiences.forest.description'),
-      image: '/images/exp-bosque.jpg'
-    }
-  ]
+  const dayExperiences = (['nocturnal', 'birds', 'waterfalls', 'forest'] as const).map((key) => ({
+    key,
+    title: t(`dayExperiences.experiences.${key}.title`),
+    description: t(`dayExperiences.experiences.${key}.description`),
+    image: DAY_EXPERIENCE_IMAGES[key],
+    price: t('pricePerPerson', { price: EXPERIENCE_PRICES[key] }),
+  }))
 
 
   return (
@@ -267,9 +262,9 @@ export default function Home() {
 
           {/* Experience Cards */}
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {dayExperiences.map((exp, index) => (
+            {dayExperiences.map((exp) => (
               <div
-                key={index}
+                key={exp.key}
                 className="exp-card group relative overflow-hidden cursor-pointer"
               >
                 <div className="aspect-[3/4] overflow-hidden">
@@ -280,6 +275,9 @@ export default function Home() {
                   />
                 </div>
                 <div className="absolute inset-0 bg-gradient-to-t from-wp-forest via-wp-forest/20 to-transparent" />
+                <span className="absolute top-4 right-4 bg-wp-yellow text-white font-display font-bold text-xs px-3 py-1.5 shadow-card whitespace-nowrap">
+                  {exp.price}
+                </span>
                 <div className="absolute bottom-0 left-0 right-0 p-6">
                   <h3 className="font-display font-bold text-lg text-white mb-2">
                     {exp.title}

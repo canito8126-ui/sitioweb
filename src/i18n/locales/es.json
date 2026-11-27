@@ -86,6 +86,7 @@
       }
     }
   },
+  "pricePerPerson": "{{price}} / persona",
   "inspiration": {
     "badge": "PAQUETES COMPLETOS",
     "title": "Inspiración para tu viaje",

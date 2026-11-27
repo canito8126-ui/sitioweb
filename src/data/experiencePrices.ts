@@ -1,0 +1,17 @@
+export type ExperienceKey =
+  | 'nocturnal'
+  | 'birds'
+  | 'waterfalls'
+  | 'forest'
+  | 'naturalist'
+  | 'cooking'
+
+/** Per-person prices in USD. Shared by the homepage preview and the experiences page. */
+export const EXPERIENCE_PRICES: Record<ExperienceKey, string> = {
+  nocturnal: '$38',
+  birds: '$38',
+  waterfalls: '$65',
+  forest: '$55',
+  naturalist: '$38',
+  cooking: '$55',
+}
