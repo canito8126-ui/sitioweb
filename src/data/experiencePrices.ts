@@ -2,6 +2,7 @@ export type ExperienceKey =
   | 'nocturnal'
   | 'birds'
   | 'waterfalls'
+  | 'blueFalls'
   | 'forest'
   | 'naturalist'
   | 'cooking'
@@ -11,6 +12,7 @@ export const EXPERIENCE_PRICES: Record<ExperienceKey, string> = {
   nocturnal: '$38',
   birds: '$38',
   waterfalls: '$65',
+  blueFalls: '$60',
   forest: '$55',
   naturalist: '$38',
   cooking: '$55',

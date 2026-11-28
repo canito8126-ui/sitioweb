@@ -22,10 +22,10 @@ gsap.registerPlugin(ScrollTrigger)
 
 type ExpKey = ExperienceKey
 
-const EXP_META: { key: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
+const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
   { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon, tourSlug: 'caminata-nocturna' },
   { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
-  { key: 'waterfalls', image: '/images/exp-catarata.jpg', icon: Droplets, tourSlug: 'cataratas-celestes' },
+  { key: 'waterfalls', priceKey: 'blueFalls', image: '/images/bluefalls-card.jpg', icon: Droplets, tourSlug: 'cataratas-celestes' },
   { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'senderismo-naturaleza' },
   { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'guia-naturalista' },
   { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed, tourSlug: 'cocina-tradicional' },
@@ -43,7 +43,7 @@ export default function Experiences() {
 
   const experiences = useMemo(
     () =>
-      EXP_META.map(({ key, image, icon, tourSlug }) => {
+      EXP_META.map(({ key, priceKey, image, icon, tourSlug }) => {
         const data = t(`pages.experiences.items.${key}`, { returnObjects: true }) as {
           title: string
           description: string
@@ -58,7 +58,7 @@ export default function Experiences() {
           icon,
           key,
           tourSlug,
-          price: t('pricePerPerson', { price: EXPERIENCE_PRICES[key] }),
+          price: t('pricePerPerson', { price: EXPERIENCE_PRICES[priceKey ?? key] }),
         }
       }),
     [t]

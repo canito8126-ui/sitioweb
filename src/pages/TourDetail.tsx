@@ -24,6 +24,9 @@ import {
 
 const WHATSAPP_URL = 'https://wa.me/50689857750'
 
+/** Blue Falls has its own price but stays grouped with the other waterfall tours. */
+const tourGroup = (priceKey: string) => (priceKey === 'blueFalls' ? 'waterfalls' : priceKey)
+
 function TourContent({ tour }: { tour: Tour }) {
   const { i18n } = useTranslation()
   const language = i18n.language || 'en'
@@ -80,14 +83,13 @@ function TourContent({ tour }: { tour: Tour }) {
     [copy, numericPrice, price, tour, ui]
   )
 
-  const related = useMemo(
-    () =>
-      [
-        ...TOURS.filter((item) => item.slug !== tour.slug && item.priceKey === tour.priceKey),
-        ...TOURS.filter((item) => item.slug !== tour.slug && item.priceKey !== tour.priceKey),
-      ].slice(0, 3),
-    [tour]
-  )
+  const related = useMemo(() => {
+    const group = tourGroup(tour.priceKey)
+    return [
+      ...TOURS.filter((item) => item.slug !== tour.slug && tourGroup(item.priceKey) === group),
+      ...TOURS.filter((item) => item.slug !== tour.slug && tourGroup(item.priceKey) !== group),
+    ].slice(0, 3)
+  }, [tour])
 
   return (
     <>

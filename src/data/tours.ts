@@ -43,8 +43,8 @@ export interface Tour {
 export const TOURS: Tour[] = [
   {
     slug: 'cataratas-celestes',
-    priceKey: 'waterfalls',
-    photos: ['/images/exp-catarata.jpg', '/images/gal-catarata.jpg', '/images/adventure_waterfall_thumb.jpg'],
+    priceKey: 'blueFalls',
+    photos: ['/images/bluefalls-card.jpg', '/images/gal-catarata.jpg', '/images/adventure_waterfall_thumb.jpg'],
     copy: {
       en: {
         name: 'Blue Falls of Costa Rica (Cataratas Celestes)',

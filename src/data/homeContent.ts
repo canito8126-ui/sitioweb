@@ -115,7 +115,7 @@ export interface HomeContent {
 
 const IMAGES = {
   hero: '/images/hero_cloud_forest.jpg',
-  blueFalls: '/images/exp-catarata.jpg',
+  blueFalls: '/images/bluefalls-card.jpg',
   catarata: '/images/gal-catarata.jpg',
   canyon: '/images/adventure_hiker.jpg',
   tesoro: '/images/exp-bosque.jpg',
