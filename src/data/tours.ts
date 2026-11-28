@@ -1,16 +1,30 @@
 /**
  * Dedicated tour pages.
  *
- * Each tour owns exactly three photo slots in `photos`. To replace a picture,
- * drop a new JPG into `public/images/` with the same filename (or update the
- * filename here). No upload backend is required.
+ * Each tour owns three gallery photos in `photos` and may define a separate
+ * `heroPhoto`. To replace a picture, drop an optimized JPG into `public/images/`
+ * and update the filename here. No upload backend is required.
  */
 import { type ExperienceKey } from './experiencePrices'
 
 export type TourLang = 'en' | 'es' | 'fr' | 'de'
 
+export interface TourFact {
+  label: string
+  value: string
+}
+
+export interface TourLink {
+  label: string
+  to: string
+}
+
 export interface TourCopy {
   name: string
+  /** Longer, factual H1 used when the tour name alone is too short. */
+  heroTitle?: string
+  heroIntro?: string
+  heroImageAlt?: string
   eyebrow: string
   shortDescription: string
   intro: string[]
@@ -19,7 +33,17 @@ export interface TourCopy {
   difficulty: string
   meetingPoint: string
   groupSize: string
+  /** Optional replacement for the default details list. */
+  details?: TourFact[]
+  factsNote?: string
   whatToBring: string[]
+  includedItems?: string[]
+  notIncludedItems?: string[]
+  bookLabel?: string
+  contactLabel?: string
+  ctaText?: string
+  galleryTitle?: string
+  relatedLinks?: TourLink[]
   photoAlts: [string, string, string]
   photoCaptions: [string, string, string]
   faqs: { q: string; a: string }[]
@@ -30,8 +54,21 @@ export interface TourCopy {
 export interface Tour {
   slug: string
   priceKey: ExperienceKey
-  /** Exactly three editable image slots, in gallery order. */
+  /** Hero image; defaults to the first gallery photo when omitted. */
+  heroPhoto?: string
+  heroSrcSet?: string
+  photoSrcSets?: [string, string, string]
+  /** Exactly three gallery image slots, in display order. */
   photos: [string, string, string]
+  /** Factual fields used to enrich structured data. */
+  schema?: {
+    destinationName: string
+    durationHours: number
+    distanceKm: number
+    elevationGainM: number
+    elevationDescentM: number
+    difficulty: string
+  }
   copy: {
     en: TourCopy
     es: TourCopy
@@ -152,58 +189,197 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'vuelta-del-canon',
+    slug: 'vuelta-del-canon-waterfall-hike',
     priceKey: 'waterfalls',
-    photos: ['/images/adventure_hiker.jpg', '/images/adventure_waterfall_thumb.jpg', '/images/gal-sendero.jpg'],
+    heroPhoto: '/images/vuelta-del-canon-waterfall-hero.jpg',
+    heroSrcSet: '/images/vuelta-del-canon-waterfall-hero-960.jpg 960w, /images/vuelta-del-canon-waterfall-hero-1440.jpg 1440w, /images/vuelta-del-canon-waterfall-hero.jpg 1920w',
+    photoSrcSets: [
+      '/images/vuelta-del-canon-river-crossing-480.jpg 480w, /images/vuelta-del-canon-river-crossing.jpg 720w',
+      '/images/vuelta-del-canon-canyon-trail-480.jpg 480w, /images/vuelta-del-canon-canyon-trail-800.jpg 800w, /images/vuelta-del-canon-canyon-trail.jpg 962w',
+      '/images/vuelta-del-canon-waterfall-view-640.jpg 640w, /images/vuelta-del-canon-waterfall-view-960.jpg 960w, /images/vuelta-del-canon-waterfall-view.jpg 1200w',
+    ],
+    photos: [
+      '/images/vuelta-del-canon-river-crossing.jpg',
+      '/images/vuelta-del-canon-canyon-trail.jpg',
+      '/images/vuelta-del-canon-waterfall-view.jpg',
+    ],
+    schema: {
+      destinationName: 'Vuelta del Cañón Waterfall',
+      durationHours: 5,
+      distanceKm: 9.8,
+      elevationGainM: 300,
+      elevationDescentM: 300,
+      difficulty: 'Moderate to challenging',
+    },
     copy: {
       en: {
-        name: 'Vuelta del Cañón',
-        eyebrow: 'ADVENTURE HIKE · BAJOS DEL TORO',
-        shortDescription: 'An adventurous hike with river crossings, canyon scenery and a local guide who knows the route.',
+        name: 'Vuelta del Cañón Waterfall Hike',
+        heroTitle: 'Vuelta del Cañón Waterfall Hike in Bajos del Toro, Costa Rica',
+        heroIntro: 'Discover Vuelta del Cañón Waterfall, one of the most rewarding hiking adventures in Bajos del Toro, Costa Rica. Journey through lush mountain forests, rugged trails and river crossings to reach an impressive waterfall hidden within a natural canyon. This hike is ideal for travelers looking for an authentic outdoor adventure and a deeper connection with Costa Rica\'s natural landscapes.',
+        heroImageAlt: 'Vuelta del Cañón Waterfall surrounded by canyon landscape in Bajos del Toro, Costa Rica',
+        eyebrow: 'WATERFALL HIKE · BAJOS DEL TORO',
+        shortDescription: 'A challenging 9.8 km hike through mountain forest, rivers and canyon landscapes to Vuelta del Cañón Waterfall.',
         intro: [
-          'Vuelta del Cañón is the most active of our waterfall experiences. The route combines forest trails, river crossings and changing views of the canyon.',
-          'Because conditions can change with the weather, we recommend doing this hike with a guide who knows the route and can adapt the pace to your group.',
+          'Explore one of the most rewarding hiking adventures in Bajos del Toro. The trail to Vuelta del Cañón Waterfall takes you through lush mountain forests, rugged terrain and river crossings before reaching an impressive waterfall hidden within a natural canyon.',
+          'This hike offers an immersive experience in nature, ideal for travelers seeking adventure, beautiful landscapes and a more remote side of Costa Rica. Along the way, discover the landscapes and biodiversity of the region with an experienced local naturalist guide who can help you understand the surrounding ecosystem and natural history.',
+          'The journey involves uneven terrain, muddy sections, river crossings and elevation changes, making it a rewarding adventure for hikers with a reasonable level of fitness.',
         ],
-        highlights: ['Guided river crossings', 'Canyon and waterfall scenery', 'Wildlife observation along the trail', 'Route adapted to your fitness level'],
-        duration: 'Full day',
-        difficulty: 'Moderate to demanding',
-        meetingPoint: 'Bajos del Toro, Alajuela (confirmed when you book)',
+        highlights: [
+          'Hike through lush tropical mountain forests.',
+          'Cross natural streams and rivers along the trail.',
+          'Discover a spectacular waterfall surrounded by a canyon.',
+          'Experience the biodiversity of the Bajos del Toro region.',
+          'Enjoy a challenging hike away from crowded tourist attractions.',
+          'Explore the area with a local naturalist guide and learn about the forest, wildlife and natural history.',
+        ],
+        duration: 'Approximately 5 hours',
+        difficulty: 'Moderate to challenging',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (confirmed when you book)',
         groupSize: 'Small groups',
-        whatToBring: ['Hiking shoes with good grip', 'Quick-dry clothing', 'Rain jacket', 'Water and insect repellent'],
-        photoAlts: ['Hiker crossing a river in Bajos del Toro', 'Waterfall and river on the Vuelta del Cañón route', 'Forest trail in the canyon area'],
-        photoCaptions: ['River crossing with a local guide', 'Waterfall along the route', 'The forest trail'],
-        faqs: [
-          { q: 'Do I need prior hiking experience?', a: 'Not necessarily, but this is a more demanding route. Tell us about your fitness level so we can advise you.' },
-          { q: 'Is food included?', a: 'No. Meals and drinks are not included in the tour price.' },
+        details: [
+          { label: 'Duration', value: 'Approximately 5 hours' },
+          { label: 'Distance', value: 'Approximately 9.8 km / 6.1 miles round trip' },
+          { label: 'Elevation gain', value: 'Approximately 300 m / 984 ft' },
+          { label: 'Elevation descent', value: 'Approximately 300 m / 984 ft' },
+          { label: 'Difficulty', value: 'Moderate to challenging' },
+          { label: 'Location', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Group size', value: 'Small groups' },
         ],
-        seoTitle: 'Vuelta del Cañón Guided Hike | Wild Path',
-        seoDescription: 'Adventurous guided hike in Bajos del Toro with river crossings, canyon views and a local naturalist guide.',
+        factsNote: 'These figures are approximate and may vary depending on trail and weather conditions.',
+        whatToBring: [
+          'Hiking shoes with good grip, preferably waterproof',
+          'Comfortable clothing suitable for hiking',
+          'Extra clothes and socks',
+          'At least 1.5–2 litres of water per person',
+          'Snacks or lunch',
+          'Waterproof bag or dry bag for personal belongings',
+          'Sunscreen',
+          'Insect repellent',
+          'Swimsuit, if you wish to swim and conditions allow',
+          'Towel',
+        ],
+        includedItems: ['Local naturalist guide', 'Walking stick', 'Private reserve entrance', 'Parking'],
+        notIncludedItems: ['Meals and drinks', 'Private transfers'],
+        bookLabel: 'Explore Vuelta del Cañón Waterfall with a local naturalist guide',
+        contactLabel: 'Contact Wild Path Costa Rica to plan your hike',
+        ctaText: 'Explore Vuelta del Cañón Waterfall with a local naturalist guide.',
+        galleryTitle: 'Vuelta del Cañón Waterfall gallery',
+        relatedLinks: [
+          { label: 'Blue Falls of Costa Rica (Cataratas Celestes)', to: '/tours/cataratas-celestes' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Cloud Forest Night Walk', to: '/tours/caminata-nocturna' },
+          { label: 'Hiking experiences in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
+        ],
+        photoAlts: [
+          'Hiker crossing a river on the trail to Vuelta del Cañón Waterfall in Bajos del Toro',
+          'Mountain forest trail on the route to Vuelta del Cañón Waterfall',
+          'Vuelta del Cañón Waterfall surrounded by canyon landscape in Bajos del Toro',
+        ],
+        photoCaptions: [
+          'River crossing on the way to the waterfall',
+          'Forest trail toward Vuelta del Cañón',
+          'Vuelta del Cañón Waterfall in its natural canyon',
+        ],
+        faqs: [
+          { q: 'How difficult is the hike to Vuelta del Cañón Waterfall?', a: 'The hike is moderate to challenging due to uneven terrain, steep sections, muddy trails and river crossings. A reasonable level of physical fitness and previous hiking experience are recommended.' },
+          { q: 'How long does the hike take?', a: 'The hike takes approximately 5 hours, depending on weather conditions, trail conditions, group pace and time spent at the waterfall.' },
+          { q: 'Do we have to cross rivers?', a: 'Yes. The trail includes several river crossings, and water levels can vary depending on recent rainfall.' },
+          { q: 'Can I swim at Vuelta del Cañón Waterfall?', a: 'Swimming may be possible depending on water conditions, currents and safety at the time of the visit. Your guide will assess conditions and advise accordingly.' },
+          { q: 'Is this hike suitable for children?', a: 'It may be suitable for physically active older children with hiking experience. However, the challenging terrain, distance and river crossings should be considered before booking.' },
+          { q: 'Do I need a guide for Vuelta del Cañón Waterfall?', a: 'We highly recommend hiking with an experienced local guide who knows the trail, river crossings and changing conditions. A guide also enriches the experience through naturalist interpretation of the surrounding ecosystem.' },
+          { q: 'What happens if it rains?', a: 'Rain is common in the cloud forest. Trail and river conditions can change quickly, so the hike may be adjusted, postponed or cancelled if conditions become unsafe.' },
+          { q: 'What should I bring on the hike?', a: 'Bring hiking shoes with good grip, comfortable hiking clothing, extra clothes, water, snacks or lunch, a waterproof bag, sunscreen and insect repellent. A swimsuit and towel may also be useful if conditions allow swimming.' },
+        ],
+        seoTitle: 'Vuelta del Cañón Waterfall Hike | Bajos del Toro, Costa Rica',
+        seoDescription: 'Explore Vuelta del Cañón Waterfall in Bajos del Toro, Costa Rica. A challenging 9.8 km hike through mountain forests, rivers and spectacular canyon landscapes.',
       },
       es: {
-        name: 'Vuelta del Cañón',
-        eyebrow: 'CAMINATA DE AVENTURA · BAJOS DEL TORO',
-        shortDescription: 'Una caminata aventurera con cruces de río, paisajes de cañón y un guía local que conoce la ruta.',
+        name: 'Caminata a la Catarata Vuelta del Cañón',
+        heroTitle: 'Caminata a la Catarata Vuelta del Cañón en Bajos del Toro, Costa Rica',
+        heroIntro: 'Descubre la catarata Vuelta del Cañón, una de las aventuras de senderismo más gratificantes en Bajos del Toro, Costa Rica. Recorre bosques de montaña, senderos irregulares y cruces de río hasta llegar a una impresionante catarata escondida en un cañón natural. Esta caminata es ideal para viajeros que buscan una aventura auténtica al aire libre y una conexión más profunda con los paisajes naturales de Costa Rica.',
+        heroImageAlt: 'Catarata Vuelta del Cañón rodeada por el paisaje del cañón en Bajos del Toro, Costa Rica',
+        eyebrow: 'CAMINATA A CATARATA · BAJOS DEL TORO',
+        shortDescription: 'Una caminata exigente de 9,8 km entre bosques de montaña, ríos y paisajes de cañón hasta la catarata Vuelta del Cañón.',
         intro: [
-          'Vuelta del Cañón es la experiencia más activa de nuestras caminatas a cataratas. La ruta combina senderos, cruces de río y vistas cambiantes del cañón.',
-          'Como las condiciones cambian con el clima, recomendamos hacer esta ruta con un guía que la conozca y pueda adaptar el ritmo a tu grupo.',
+          'Explora una de las aventuras de senderismo más gratificantes en Bajos del Toro. El sendero hacia la catarata Vuelta del Cañón atraviesa bosques de montaña, terrenos irregulares y cruces de río antes de llegar a una impresionante catarata escondida en un cañón natural.',
+          'Esta caminata ofrece una experiencia inmersiva en la naturaleza, ideal para viajeros que buscan aventura, paisajes hermosos y un lado más remoto de Costa Rica. Durante el recorrido, descubre los paisajes y la biodiversidad de la región con un guía naturalista local que puede ayudarte a comprender el ecosistema y la historia natural.',
+          'El recorrido incluye terreno irregular, secciones con barro, cruces de río y cambios de elevación, lo que lo convierte en una aventura gratificante para senderistas con una condición física razonable.',
         ],
-        highlights: ['Cruces de río guiados', 'Paisajes de cañón y cataratas', 'Observación de fauna en el sendero', 'Ruta adaptada a tu condición física'],
-        duration: 'Jornada completa',
+        highlights: [
+          'Caminar entre bosques tropicales de montaña.',
+          'Cruzar arroyos y ríos naturales durante el sendero.',
+          'Descubrir una catarata espectacular rodeada por un cañón.',
+          'Conocer la biodiversidad de la región de Bajos del Toro.',
+          'Disfrutar una caminata exigente lejos de los destinos turísticos masivos.',
+          'Explorar la zona con un guía naturalista local y aprender sobre el bosque, la fauna y la historia natural.',
+        ],
+        duration: 'Aproximadamente 5 horas',
         difficulty: 'Moderada a exigente',
-        meetingPoint: 'Bajos del Toro, Alajuela (se confirma al reservar)',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (se confirma al reservar)',
         groupSize: 'Grupos pequeños',
-        whatToBring: ['Zapatos de senderismo con buen agarre', 'Ropa de secado rápido', 'Impermeable', 'Agua y repelente de insectos'],
-        photoAlts: ['Excursionista cruzando un río en Bajos del Toro', 'Catarata y río en la ruta Vuelta del Cañón', 'Sendero de bosque en la zona del cañón'],
-        photoCaptions: ['Cruce de río con un guía local', 'Catarata en el recorrido', 'El sendero en el bosque'],
-        faqs: [
-          { q: '¿Necesito experiencia previa?', a: 'No necesariamente, pero es una ruta más exigente. Cuéntanos tu condición física para aconsejarte.' },
-          { q: '¿La comida está incluida?', a: 'No. Las comidas y bebidas no están incluidas en el precio del tour.' },
+        details: [
+          { label: 'Duración', value: 'Aproximadamente 5 horas' },
+          { label: 'Distancia', value: 'Aproximadamente 9,8 km / 6,1 millas ida y vuelta' },
+          { label: 'Ganancia de elevación', value: 'Aproximadamente 300 m / 984 pies' },
+          { label: 'Descenso de elevación', value: 'Aproximadamente 300 m / 984 pies' },
+          { label: 'Dificultad', value: 'Moderada a exigente' },
+          { label: 'Ubicación', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Tamaño del grupo', value: 'Grupos pequeños' },
         ],
-        seoTitle: 'Caminata guiada Vuelta del Cañón | Wild Path',
-        seoDescription: 'Caminata aventurera guiada en Bajos del Toro con cruces de río, vistas al cañón y guía naturalista local.',
+        factsNote: 'Estas cifras son aproximadas y pueden variar según el estado del sendero y las condiciones climáticas.',
+        whatToBring: [
+          'Zapatos de senderismo con buen agarre, preferiblemente impermeables',
+          'Ropa cómoda adecuada para caminar',
+          'Ropa y calcetines extra',
+          'Al menos 1,5–2 litros de agua por persona',
+          'Meriendas o almuerzo',
+          'Bolsa impermeable o bolsa seca para pertenencias',
+          'Protector solar',
+          'Repelente de insectos',
+          'Traje de baño, si deseas nadar y las condiciones lo permiten',
+          'Toalla',
+        ],
+        includedItems: ['Guía naturalista local', 'Bastón de caminata', 'Entrada a la reserva privada', 'Parqueo'],
+        notIncludedItems: ['Comidas y bebidas', 'Traslados privados'],
+        bookLabel: 'Explora la catarata Vuelta del Cañón con un guía naturalista local',
+        contactLabel: 'Contacta a Wild Path Costa Rica para planificar tu caminata',
+        ctaText: 'Explora la catarata Vuelta del Cañón con un guía naturalista local.',
+        galleryTitle: 'Galería de la catarata Vuelta del Cañón',
+        relatedLinks: [
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/cataratas-celestes' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Caminata nocturna en el bosque de niebla', to: '/tours/caminata-nocturna' },
+          { label: 'Caminatas en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
+        ],
+        photoAlts: [
+          'Excursionista cruzando un río en el sendero hacia la catarata Vuelta del Cañón en Bajos del Toro',
+          'Sendero de bosque de montaña en la ruta hacia la catarata Vuelta del Cañón',
+          'Catarata Vuelta del Cañón rodeada por el paisaje del cañón en Bajos del Toro',
+        ],
+        photoCaptions: [
+          'Cruce de río en el camino hacia la catarata',
+          'Sendero de bosque hacia Vuelta del Cañón',
+          'La catarata Vuelta del Cañón en su cañón natural',
+        ],
+        faqs: [
+          { q: '¿Qué tan difícil es la caminata a la catarata Vuelta del Cañón?', a: 'La caminata es moderada a exigente debido al terreno irregular, las secciones empinadas, los senderos con barro y los cruces de río. Se recomienda una condición física razonable y experiencia previa en senderismo.' },
+          { q: '¿Cuánto dura la caminata?', a: 'La caminata dura aproximadamente 5 horas, según las condiciones climáticas, el estado del sendero, el ritmo del grupo y el tiempo dedicado a la catarata.' },
+          { q: '¿Tenemos que cruzar ríos?', a: 'Sí. El sendero incluye varios cruces de río, y los niveles de agua pueden variar según las lluvias recientes.' },
+          { q: '¿Puedo nadar en la catarata Vuelta del Cañón?', a: 'Es posible nadar según las condiciones del agua, las corrientes y la seguridad al momento de la visita. El guía evaluará las condiciones y te aconsejará.' },
+          { q: '¿Es adecuada esta caminata para niños?', a: 'Puede ser adecuada para niños mayores físicamente activos con experiencia en senderismo. Sin embargo, hay que considerar el terreno exigente, la distancia y los cruces de río antes de reservar.' },
+          { q: '¿Necesito un guía para la catarata Vuelta del Cañón?', a: 'Recomendamos ampliamente caminar con un guía local experimentado que conozca el sendero, los cruces de río y las condiciones cambiantes. El guía también enriquece la experiencia con interpretación naturalista del ecosistema.' },
+          { q: '¿Qué pasa si llueve?', a: 'La lluvia es común en el bosque de niebla. Las condiciones del sendero y los ríos pueden cambiar rápidamente, por lo que la caminata puede ajustarse, posponerse o cancelarse si las condiciones no son seguras.' },
+          { q: '¿Qué debo llevar en la caminata?', a: 'Lleva zapatos de senderismo con buen agarre, ropa cómoda para caminar, ropa extra, agua, meriendas o almuerzo, una bolsa impermeable, protector solar y repelente de insectos. Un traje de baño y una toalla también pueden ser útiles si las condiciones permiten nadar.' },
+        ],
+        seoTitle: 'Caminata a la Catarata Vuelta del Cañón | Bajos del Toro, Costa Rica',
+        seoDescription: 'Explora la catarata Vuelta del Cañón en Bajos del Toro, Costa Rica. Una caminata exigente de 9,8 km entre bosques de montaña, ríos y paisajes de cañón.',
       },
-      fr: { name: 'Vuelta del Cañón', shortDescription: 'Une randonnée aventureuse avec traversées de rivière et vues sur le canyon.' },
-      de: { name: 'Vuelta del Cañón', shortDescription: 'Eine abenteuerliche Wanderung mit Flussüberquerungen und Canyonblicken.' },
+      fr: { name: 'Randonnée à la cascade Vuelta del Cañón', shortDescription: 'Une randonnée exigeante de 9,8 km vers la cascade Vuelta del Cañón, à Bajos del Toro.' },
+      de: { name: 'Wanderung zum Vuelta-del-Cañón-Wasserfall', shortDescription: 'Eine anspruchsvolle 9,8 km Wanderung zum Vuelta-del-Cañón-Wasserfall in Bajos del Toro.' },
     },
   },
   {
@@ -599,8 +775,7 @@ export const TOUR_UI = {
     breadcrumbHome: 'Home',
     breadcrumbExperiences: 'Experiences',
     overview: 'About this experience',
-    gallery: 'Three photo slots',
-    galleryNote: 'Replace these three images in the tour data file to update the gallery.',
+    gallery: 'Gallery',
     highlights: 'Highlights',
     details: 'Good to know',
     duration: 'Duration',
@@ -613,9 +788,9 @@ export const TOUR_UI = {
     notIncluded: 'Not included',
     includedItems: ['Local naturalist guide', 'Guided walk or activity'],
     notIncludedItems: ['Meals and drinks', 'Private transfers'],
-    foodNote: 'Food is not included.',
     faq: 'Frequently asked questions',
     related: 'More experiences in Bajos del Toro',
+    exploreMore: 'Explore more in Bajos del Toro',
     book: 'BOOK THIS EXPERIENCE',
     contact: 'ASK US ABOUT THIS TOUR',
     viewDetails: 'VIEW FULL DETAILS',
@@ -627,8 +802,7 @@ export const TOUR_UI = {
     breadcrumbHome: 'Inicio',
     breadcrumbExperiences: 'Experiencias',
     overview: 'Sobre esta experiencia',
-    gallery: 'Tres espacios de fotos',
-    galleryNote: 'Reemplaza estas tres imágenes en el archivo de datos del tour para actualizar la galería.',
+    gallery: 'Galería',
     highlights: 'Lo que incluye la experiencia',
     details: 'Datos útiles',
     duration: 'Duración',
@@ -641,9 +815,9 @@ export const TOUR_UI = {
     notIncluded: 'No incluido',
     includedItems: ['Guía naturalista local', 'Caminata o actividad guiada'],
     notIncludedItems: ['Comidas y bebidas', 'Traslados privados'],
-    foodNote: 'La comida no está incluida.',
     faq: 'Preguntas frecuentes',
     related: 'Más experiencias en Bajos del Toro',
+    exploreMore: 'Explora más en Bajos del Toro',
     book: 'RESERVAR ESTA EXPERIENCIA',
     contact: 'CONSULTANOS SOBRE ESTE TOUR',
     viewDetails: 'VER DETALLES COMPLETOS',
@@ -655,8 +829,7 @@ export const TOUR_UI = {
     breadcrumbHome: 'Accueil',
     breadcrumbExperiences: 'Expériences',
     overview: 'À propos de cette expérience',
-    gallery: 'Trois emplacements photo',
-    galleryNote: 'Remplacez ces trois images dans le fichier de données du tour pour mettre à jour la galerie.',
+    gallery: 'Galerie',
     highlights: 'Points forts',
     details: 'Bon à savoir',
     duration: 'Durée',
@@ -669,9 +842,9 @@ export const TOUR_UI = {
     notIncluded: 'Non inclus',
     includedItems: ['Guide naturaliste local', 'Marche ou activité guidée'],
     notIncludedItems: ['Repas et boissons', 'Transports privés'],
-    foodNote: 'Les repas ne sont pas inclus.',
     faq: 'Questions fréquentes',
     related: 'D’autres expériences à Bajos del Toro',
+    exploreMore: 'Explorer davantage à Bajos del Toro',
     book: 'RÉSERVER CETTE EXPÉRIENCE',
     contact: 'NOUS DEMANDER DES INFOS',
     viewDetails: 'VOIR LES DÉTAILS',
@@ -683,8 +856,7 @@ export const TOUR_UI = {
     breadcrumbHome: 'Startseite',
     breadcrumbExperiences: 'Erlebnisse',
     overview: 'Über dieses Erlebnis',
-    gallery: 'Drei Fotoplätze',
-    galleryNote: 'Ersetzen Sie diese drei Bilder in der Tour-Datendatei, um die Galerie zu aktualisieren.',
+    gallery: 'Galerie',
     highlights: 'Highlights',
     details: 'Gut zu wissen',
     duration: 'Dauer',
@@ -697,9 +869,9 @@ export const TOUR_UI = {
     notIncluded: 'Nicht inbegriffen',
     includedItems: ['Lokaler Naturführer', 'Geführte Wanderung oder Aktivität'],
     notIncludedItems: ['Mahlzeiten und Getränke', 'Private Transfers'],
-    foodNote: 'Essen ist nicht inbegriffen.',
     faq: 'Häufige Fragen',
     related: 'Weitere Erlebnisse in Bajos del Toro',
+    exploreMore: 'Mehr in Bajos del Toro entdecken',
     book: 'DIESES ERLEBNIS BUCHEN',
     contact: 'FRAGEN SIE UNS ZU DIESER TOUR',
     viewDetails: 'DETAILS ANSEHEN',
@@ -711,6 +883,11 @@ export const TOUR_UI = {
 
 export function getTourBySlug(slug: string | undefined): Tour | undefined {
   return TOURS.find((tour) => tour.slug === slug)
+}
+
+/** Hero image shared by the page, metadata and structured data. */
+export function getTourHeroPhoto(tour: Tour): string {
+  return tour.heroPhoto ?? tour.photos[0]
 }
 
 export function getTourCopy(tour: Tour, language: string): TourCopy {

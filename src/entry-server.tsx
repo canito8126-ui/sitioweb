@@ -3,12 +3,13 @@ import { StaticRouter } from 'react-router'
 import App from './App'
 import i18n from './i18n'
 import { HOME_CONTENT } from './data/homeContent'
-import { getTourBySlug, getTourCopy } from './data/tours'
+import { getTourBySlug, getTourCopy, getTourHeroPhoto } from './data/tours'
 
 export type PrerenderHead = {
   title: string
   description: string
   image: string
+  imageAlt: string
   canonical: string
 }
 
@@ -19,6 +20,7 @@ export function getHead(url: string): PrerenderHead {
       title: HOME_CONTENT.en.seo.title,
       description: HOME_CONTENT.en.seo.description,
       image: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
+      imageAlt: HOME_CONTENT.en.hero.imageAlt,
       canonical: 'https://wildpath.lat/',
     }
   }
@@ -31,7 +33,8 @@ export function getHead(url: string): PrerenderHead {
   return {
     title: copy.seoTitle,
     description: copy.seoDescription,
-    image: `https://wildpath.lat${tour.photos[0]}`,
+    image: `https://wildpath.lat${getTourHeroPhoto(tour)}`,
+    imageAlt: copy.heroImageAlt ?? copy.photoAlts[0],
     canonical: `https://wildpath.lat${url}`,
   }
 }

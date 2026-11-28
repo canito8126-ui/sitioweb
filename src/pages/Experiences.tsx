@@ -110,9 +110,6 @@ export default function Experiences() {
 
       <section className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-cream">
         <div className="max-w-7xl mx-auto">
-          <p className="mb-8 inline-block bg-wp-forest text-white font-display font-bold text-sm px-4 py-3">
-            {getTourUi(i18n.language || 'en').foodNote}
-          </p>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {experiences.map((exp) => (
               <div

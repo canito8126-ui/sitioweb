@@ -14,7 +14,7 @@ import JsonLd from '../components/JsonLd'
 import ReviewWidgets from '../components/ReviewWidgets'
 import { EXPERIENCE_PRICES } from '../data/experiencePrices'
 import { HOME_CONTENT, resolveHomeLang, type ActivityCard } from '../data/homeContent'
-import { getTourBySlug, getTourCopy, getTourUi } from '../data/tours'
+import { getTourBySlug, getTourCopy } from '../data/tours'
 
 const WHATSAPP_URL = 'https://wa.me/50689857750'
 const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
@@ -206,10 +206,6 @@ export default function Home() {
               <ActivityTile key={card.title} card={card} ctaLabel={content.things.cardCta} />
             ))}
           </div>
-          <p className="mt-6 text-sm font-medium text-wp-forest">
-            {getTourUi(i18n.language || 'en').foodNote}
-          </p>
-
           <div className="text-center mt-12">
             <Link to="/experiencias" className="btn-primary inline-flex items-center gap-2">
               {content.things.cta}

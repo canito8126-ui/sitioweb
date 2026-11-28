@@ -17,6 +17,7 @@ import { EXPERIENCE_PRICES } from '../data/experiencePrices'
 import {
   getTourBySlug,
   getTourCopy,
+  getTourHeroPhoto,
   getTourUi,
   TOURS,
   type Tour,
@@ -34,44 +35,79 @@ function TourContent({ tour }: { tour: Tour }) {
   const ui = getTourUi(language)
   const price = EXPERIENCE_PRICES[tour.priceKey]
   const numericPrice = price.replace(/[^\d.]/g, '')
+  const heroPhoto = getTourHeroPhoto(tour)
+  const bookLabel = copy.bookLabel ?? ui.book
+  const contactLabel = copy.contactLabel ?? ui.contact
 
   useSeo({
     title: copy.seoTitle,
     description: copy.seoDescription,
-    image: `https://wildpath.lat${tour.photos[0]}`,
+    image: `https://wildpath.lat${heroPhoto}`,
+    imageAlt: copy.heroImageAlt ?? copy.photoAlts[0],
     canonicalPath: `/tours/${tour.slug}`,
   })
 
-  const jsonLd = useMemo(
-    () => ({
+  const jsonLd = useMemo(() => {
+    const pageUrl = `https://wildpath.lat/tours/${tour.slug}`
+    const schemaImages = [heroPhoto, ...tour.photos.filter((photo) => photo !== heroPhoto)]
+    const trip: Record<string, unknown> = {
+      '@type': 'TouristTrip',
+      '@id': `${pageUrl}#trip`,
+      url: pageUrl,
+      name: copy.name,
+      description: copy.shortDescription,
+      image: schemaImages.map((photo) => `https://wildpath.lat${photo}`),
+      tourOperator: { '@id': 'https://wildpath.lat/#business' },
+      offers: {
+        '@type': 'Offer',
+        url: pageUrl,
+        price: numericPrice,
+        priceCurrency: 'USD',
+        description: `${price} ${ui.pricePerPerson}`,
+      },
+    }
+
+    if (tour.schema) {
+      trip.touristType = 'Hiking'
+      trip.destination = {
+        '@type': 'Place',
+        name: tour.schema.destinationName,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Bajos del Toro',
+          addressRegion: 'Alajuela',
+          addressCountry: 'CR',
+        },
+      }
+      trip.tripDuration = {
+        '@type': 'QuantitativeValue',
+        value: tour.schema.durationHours,
+        unitCode: 'HUR',
+      }
+      trip.additionalProperty = [
+        { '@type': 'PropertyValue', name: 'Distance', value: `${tour.schema.distanceKm} km` },
+        { '@type': 'PropertyValue', name: 'Elevation gain', value: `${tour.schema.elevationGainM} m` },
+        { '@type': 'PropertyValue', name: 'Elevation descent', value: `${tour.schema.elevationDescentM} m` },
+        { '@type': 'PropertyValue', name: 'Difficulty', value: tour.schema.difficulty },
+      ]
+    }
+
+    return {
       '@context': 'https://schema.org',
       '@graph': [
         {
           '@type': 'BreadcrumbList',
-          '@id': `https://wildpath.lat/tours/${tour.slug}#breadcrumb`,
+          '@id': `${pageUrl}#breadcrumb`,
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: ui.breadcrumbHome, item: 'https://wildpath.lat/' },
             { '@type': 'ListItem', position: 2, name: ui.breadcrumbExperiences, item: 'https://wildpath.lat/experiencias' },
-            { '@type': 'ListItem', position: 3, name: copy.name, item: `https://wildpath.lat/tours/${tour.slug}` },
+            { '@type': 'ListItem', position: 3, name: copy.name, item: pageUrl },
           ],
         },
-        {
-          '@type': 'TouristTrip',
-          '@id': `https://wildpath.lat/tours/${tour.slug}#trip`,
-          name: copy.name,
-          description: copy.shortDescription,
-          image: tour.photos.map((photo) => `https://wildpath.lat${photo}`),
-          tourOperator: { '@id': 'https://wildpath.lat/#business' },
-          offers: {
-            '@type': 'Offer',
-            price: numericPrice,
-            priceCurrency: 'USD',
-            description: `${price} ${ui.pricePerPerson}`,
-          },
-        },
+        trip,
         {
           '@type': 'FAQPage',
-          '@id': `https://wildpath.lat/tours/${tour.slug}#faq`,
+          '@id': `${pageUrl}#faq`,
           mainEntity: copy.faqs.map((faq) => ({
             '@type': 'Question',
             name: faq.q,
@@ -79,9 +115,8 @@ function TourContent({ tour }: { tour: Tour }) {
           })),
         },
       ],
-    }),
-    [copy, numericPrice, price, tour, ui]
-  )
+    }
+  }, [copy, heroPhoto, numericPrice, price, tour, ui])
 
   const related = useMemo(() => {
     const group = tourGroup(tour.priceKey)
@@ -99,8 +134,10 @@ function TourContent({ tour }: { tour: Tour }) {
       <section className="relative overflow-hidden bg-wp-forest pt-32 pb-20 lg:pt-40 lg:pb-28">
         <div className="absolute inset-0">
           <img
-            src={tour.photos[0]}
-            alt={copy.photoAlts[0]}
+            src={heroPhoto}
+            srcSet={tour.heroSrcSet}
+            sizes="100vw"
+            alt={copy.heroImageAlt ?? copy.photoAlts[0]}
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
@@ -117,23 +154,33 @@ function TourContent({ tour }: { tour: Tour }) {
           </nav>
           <div className="max-w-3xl">
             <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">{copy.eyebrow}</p>
-            <h1 className="headline-md text-white mb-5">{copy.name}</h1>
-            <p className="text-lg lg:text-xl text-white/80 leading-relaxed mb-8">{copy.shortDescription}</p>
+            <h1 className="headline-md text-white mb-5">{copy.heroTitle ?? copy.name}</h1>
+            <p className="text-lg lg:text-xl text-white/80 leading-relaxed mb-8">{copy.heroIntro ?? copy.shortDescription}</p>
             <div className="flex flex-col sm:flex-row gap-4 items-start sm:items-center">
               <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
-                {ui.book}
+                {bookLabel}
                 <ArrowRight size={18} aria-hidden="true" />
               </a>
               <Link
                 to="/contacto"
                 className="inline-flex items-center px-6 py-4 border border-white/50 font-display font-semibold text-sm text-white hover:bg-white/10 transition-colors"
               >
-                {ui.contact}
+                {contactLabel}
               </Link>
             </div>
             <p className="mt-7 font-display font-bold text-wp-yellow text-lg">
               {price} <span className="font-normal text-sm text-white/70">{ui.pricePerPerson}</span>
             </p>
+            {copy.details && (
+              <dl className="mt-7 grid grid-cols-2 gap-x-6 gap-y-4 border-t border-white/20 pt-6 sm:grid-cols-3">
+                {copy.details.map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="text-[11px] uppercase tracking-wide text-white/50">{fact.label}</dt>
+                    <dd className="mt-1 font-display font-semibold text-sm text-white">{fact.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
           </div>
         </div>
       </section>
@@ -162,7 +209,7 @@ function TourContent({ tour }: { tour: Tour }) {
             <ul className="grid sm:grid-cols-2 gap-3">
               {copy.whatToBring.map((item) => (
                 <li key={item} className="flex items-start gap-3 text-sm text-graytext">
-                  <span className="w-1.5 h-1.5 bg-wp-yellow rounded-full mt-2 shrink-0" />
+                  <Check size={14} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
                   {item}
                 </li>
               ))}
@@ -172,24 +219,41 @@ function TourContent({ tour }: { tour: Tour }) {
           <aside className="lg:col-span-2">
             <div className="bg-wp-cream p-7 lg:p-8 sticky top-28">
               <h3 className="font-display font-bold text-xl text-wp-forest mb-6">{ui.details}</h3>
-              <dl className="space-y-5">
-                <div className="flex items-start gap-3">
-                  <Clock size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
-                  <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.duration}</dt><dd className="font-display font-semibold text-wp-forest">{copy.duration}</dd></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Mountain size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
-                  <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.difficulty}</dt><dd className="font-display font-semibold text-wp-forest">{copy.difficulty}</dd></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <MapPin size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
-                  <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.meetingPoint}</dt><dd className="font-display font-semibold text-wp-forest">{copy.meetingPoint}</dd></div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <Users size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
-                  <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.groupSize}</dt><dd className="font-display font-semibold text-wp-forest">{copy.groupSize}</dd></div>
-                </div>
-              </dl>
+              {copy.details ? (
+                <dl className="space-y-4">
+                  {copy.details.map((fact) => (
+                    <div key={fact.label} className="flex items-start gap-3">
+                      <span className="w-1.5 h-1.5 bg-wp-yellow rounded-full mt-2 shrink-0" aria-hidden="true" />
+                      <div>
+                        <dt className="text-xs uppercase tracking-wide text-graytext">{fact.label}</dt>
+                        <dd className="font-display font-semibold text-wp-forest">{fact.value}</dd>
+                      </div>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <dl className="space-y-5">
+                  <div className="flex items-start gap-3">
+                    <Clock size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
+                    <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.duration}</dt><dd className="font-display font-semibold text-wp-forest">{copy.duration}</dd></div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Mountain size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
+                    <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.difficulty}</dt><dd className="font-display font-semibold text-wp-forest">{copy.difficulty}</dd></div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <MapPin size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
+                    <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.meetingPoint}</dt><dd className="font-display font-semibold text-wp-forest">{copy.meetingPoint}</dd></div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <Users size={18} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />
+                    <div><dt className="text-xs uppercase tracking-wide text-graytext">{ui.groupSize}</dt><dd className="font-display font-semibold text-wp-forest">{copy.groupSize}</dd></div>
+                  </div>
+                </dl>
+              )}
+              {copy.factsNote && (
+                <p className="mt-4 text-xs leading-relaxed text-graytext/70">{copy.factsNote}</p>
+              )}
 
               <div className="border-t border-wp-forest/10 mt-7 pt-6">
                 <p className="font-display font-bold text-2xl text-wp-forest">
@@ -201,7 +265,7 @@ function TourContent({ tour }: { tour: Tour }) {
                 <div>
                   <p className="font-display font-bold text-wp-forest mb-2">{ui.included}</p>
                   <ul className="space-y-1.5">
-                    {ui.includedItems.map((item) => (
+                    {(copy.includedItems ?? ui.includedItems).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-graytext">
                         <Check size={14} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />{item}
                       </li>
@@ -211,7 +275,7 @@ function TourContent({ tour }: { tour: Tour }) {
                 <div>
                   <p className="font-display font-bold text-wp-forest mb-2">{ui.notIncluded}</p>
                   <ul className="space-y-1.5">
-                    {ui.notIncludedItems.map((item) => (
+                    {(copy.notIncludedItems ?? ui.notIncludedItems).map((item) => (
                       <li key={item} className="flex items-start gap-2 text-sm text-graytext">
                         <X size={14} className="text-wp-yellow mt-0.5 shrink-0" aria-hidden="true" />{item}
                       </li>
@@ -220,26 +284,24 @@ function TourContent({ tour }: { tour: Tour }) {
                 </div>
               </div>
 
-              <p className="mt-6 bg-wp-forest text-white font-display font-bold text-sm px-4 py-3">
-                {ui.foodNote}
-              </p>
             </div>
           </aside>
         </div>
       </section>
 
-      {/* Three photo slots */}
+      {/* Gallery */}
       <section className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream">
         <div className="max-w-7xl mx-auto">
           <p className="micro-label text-wp-yellow mb-4">{ui.gallery}</p>
-          <h2 className="headline-md text-wp-forest mb-4">{copy.name}</h2>
-          <p className="body-text text-graytext max-w-3xl mb-10">{ui.galleryNote}</p>
+          <h2 className="headline-md text-wp-forest mb-10">{copy.galleryTitle ?? copy.name}</h2>
           <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
             {tour.photos.map((photo, index) => (
               <figure key={photo} className="bg-white shadow-card overflow-hidden">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={photo}
+                    srcSet={tour.photoSrcSets?.[index]}
+                    sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
                     alt={copy.photoAlts[index]}
                     loading="lazy"
                     decoding="async"
@@ -314,18 +376,39 @@ function TourContent({ tour }: { tour: Tour }) {
         </div>
       </section>
 
+      {copy.relatedLinks && (
+        <section className="py-16 lg:py-20 px-6 lg:px-12 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <h2 className="headline-md text-wp-forest mb-8">{ui.exploreMore}</h2>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {copy.relatedLinks.map((link) => (
+                <li key={link.to}>
+                  <Link
+                    to={link.to}
+                    className="flex items-center justify-between gap-4 border border-wp-forest/10 bg-wp-cream px-5 py-4 text-sm font-display font-semibold text-wp-forest hover:border-wp-yellow transition-colors"
+                  >
+                    {link.label}
+                    <ArrowRight size={16} className="text-wp-yellow shrink-0" aria-hidden="true" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       {/* Final CTA */}
       <section className="py-20 lg:py-24 px-6 lg:px-12 bg-wp-forest">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="headline-md text-white mb-6">{copy.name}</h2>
-          <p className="body-text text-white/70 mb-9">{copy.shortDescription}</p>
+          <p className="body-text text-white/70 mb-9">{copy.ctaText ?? copy.shortDescription}</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center justify-center gap-2">
-              {ui.book}
+              {bookLabel}
               <ArrowRight size={18} aria-hidden="true" />
             </a>
             <Link to="/contacto" className="inline-flex items-center justify-center px-8 py-4 border border-white/50 font-display font-semibold text-sm text-white hover:bg-white/10 transition-colors">
-              {ui.contact}
+              {contactLabel}
             </Link>
           </div>
         </div>
@@ -336,6 +419,11 @@ function TourContent({ tour }: { tour: Tour }) {
 
 export default function TourDetail() {
   const { slug } = useParams()
+
+  if (slug === 'vuelta-del-canon') {
+    return <Navigate to="/tours/vuelta-del-canon-waterfall-hike" replace />
+  }
+
   const tour = getTourBySlug(slug)
 
   if (!tour) {

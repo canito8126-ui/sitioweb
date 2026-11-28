@@ -40,10 +40,15 @@ try {
     html = replaceAttr(html, /<title>.*?<\/title>/, `<title>${escape(head.title)}</title>`)
     html = replaceAttr(html, /(<meta name="description" content=")[^"]*(")/, `$1${escape(head.description)}$2`)
     html = replaceAttr(html, /(<link rel="canonical" href=")[^"]*(")/, `$1${escape(head.canonical)}$2`)
+    html = html.replace(
+      /(<link rel="alternate" hreflang="[^"]+" href=")[^"]*(")/g,
+      `$1${escape(head.canonical)}$2`
+    )
     html = replaceAttr(html, /(<meta property="og:url" content=")[^"]*(")/, `$1${escape(head.canonical)}$2`)
     html = replaceAttr(html, /(<meta property="og:title" content=")[^"]*(")/, `$1${escape(head.title)}$2`)
     html = replaceAttr(html, /(<meta property="og:description" content=")[^"]*(")/, `$1${escape(head.description)}$2`)
     html = replaceAttr(html, /(<meta property="og:image" content=")[^"]*(")/, `$1${escape(head.image)}$2`)
+    html = replaceAttr(html, /(<meta property="og:image:alt" content=")[^"]*(")/, `$1${escape(head.imageAlt)}$2`)
     html = replaceAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${escape(head.title)}$2`)
     html = replaceAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(head.description)}$2`)
     html = replaceAttr(html, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${escape(head.image)}$2`)

@@ -8,6 +8,7 @@ type SeoParams = {
   description: string
   url?: string
   image?: string
+  imageAlt?: string
   canonicalPath?: string
   keywords?: string
   noindex?: boolean
@@ -51,6 +52,7 @@ export default function useSeo({
   description,
   url,
   image,
+  imageAlt,
   canonicalPath,
   keywords,
   noindex = false,
@@ -116,6 +118,7 @@ export default function useSeo({
     upsertMetaTag('property', 'og:title', safeTitle)
     upsertMetaTag('property', 'og:description', safeDescription)
     if (image) upsertMetaTag('property', 'og:image', image)
+    if (imageAlt) upsertMetaTag('property', 'og:image:alt', imageAlt)
     if (finalUrl) upsertMetaTag('property', 'og:url', finalUrl)
     upsertMetaTag('property', 'og:type', 'website')
     upsertMetaTag('property', 'og:site_name', siteName)
@@ -125,5 +128,5 @@ export default function useSeo({
     upsertMetaTag('name', 'twitter:description', safeDescription)
     if (image) upsertMetaTag('name', 'twitter:image', image)
     upsertMetaTag('name', 'twitter:card', 'summary_large_image')
-  }, [title, description, url, image, canonicalPath, keywords, noindex, targetKeyword, benefit])
+  }, [title, description, url, image, imageAlt, canonicalPath, keywords, noindex, targetKeyword, benefit])
 }
