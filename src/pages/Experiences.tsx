@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
 import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
+import { getTourUi } from '../data/tours'
 import { 
   Moon, 
   Bird, 
@@ -21,17 +22,17 @@ gsap.registerPlugin(ScrollTrigger)
 
 type ExpKey = ExperienceKey
 
-const EXP_META: { key: ExpKey; image: string; icon: typeof Moon }[] = [
-  { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon },
-  { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird },
-  { key: 'waterfalls', image: '/images/exp-catarata.jpg', icon: Droplets },
-  { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees },
-  { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin },
-  { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed },
+const EXP_META: { key: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
+  { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon, tourSlug: 'caminata-nocturna' },
+  { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
+  { key: 'waterfalls', image: '/images/exp-catarata.jpg', icon: Droplets, tourSlug: 'cataratas-celestes' },
+  { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'senderismo-naturaleza' },
+  { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'guia-naturalista' },
+  { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed, tourSlug: 'cocina-tradicional' },
 ]
 
 export default function Experiences() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
     title: t('pages.experiences.hero.title'),
@@ -42,7 +43,7 @@ export default function Experiences() {
 
   const experiences = useMemo(
     () =>
-      EXP_META.map(({ key, image, icon }) => {
+      EXP_META.map(({ key, image, icon, tourSlug }) => {
         const data = t(`pages.experiences.items.${key}`, { returnObjects: true }) as {
           title: string
           description: string
@@ -56,6 +57,7 @@ export default function Experiences() {
           image,
           icon,
           key,
+          tourSlug,
           price: t('pricePerPerson', { price: EXPERIENCE_PRICES[key] }),
         }
       }),
@@ -108,6 +110,9 @@ export default function Experiences() {
 
       <section className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-cream">
         <div className="max-w-7xl mx-auto">
+          <p className="mb-8 inline-block bg-wp-forest text-white font-display font-bold text-sm px-4 py-3">
+            {getTourUi(i18n.language || 'en').foodNote}
+          </p>
           <div className="grid lg:grid-cols-2 gap-8 lg:gap-12">
             {experiences.map((exp) => (
               <div
@@ -162,13 +167,22 @@ export default function Experiences() {
                     ))}
                   </ul>
 
-                  <Link 
-                    to="/contacto"
-                    className="inline-flex items-center gap-2 text-wp-yellow font-medium hover:underline"
-                  >
-                    {t('pages.experiences.bookCta')}
-                    <ArrowRight size={18} />
-                  </Link>
+                  <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+                    <Link
+                      to={`/tours/${exp.tourSlug}`}
+                      className="inline-flex items-center gap-2 font-display font-semibold text-wp-forest hover:text-wp-yellow"
+                    >
+                      {getTourUi(i18n.language || 'en').viewDetails}
+                      <ArrowRight size={18} />
+                    </Link>
+                    <Link 
+                      to="/contacto"
+                      className="inline-flex items-center gap-2 text-wp-yellow font-medium hover:underline"
+                    >
+                      {t('pages.experiences.bookCta')}
+                      <ArrowRight size={18} />
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}

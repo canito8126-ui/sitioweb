@@ -1,6 +1,15 @@
 import useSeo from '../hooks/useSeo'
 import { useTranslation } from 'react-i18next'
 
+type Testimonial = {
+  name: string
+  text: string
+  location: string
+  trip: string
+  rating?: number
+  source?: string
+}
+
 export default function Testimonials() {
   const { t } = useTranslation()
 
@@ -10,7 +19,7 @@ export default function Testimonials() {
     canonicalPath: '/testimonios',
   })
 
-  const items = (t('testimonials.items', { returnObjects: true }) as Array<any>) || []
+  const items = (t('testimonials.items', { returnObjects: true }) as Testimonial[]) || []
 
   return (
     <div className="pt-24 lg:pt-32 py-24 px-6 lg:px-12 bg-wp-cream">
@@ -19,7 +28,7 @@ export default function Testimonials() {
         <p className="text-graytext mb-8">{t('testimonials.cta')}</p>
 
         <div className="grid md:grid-cols-2 gap-6">
-          {items.map((it: any, i: number) => (
+          {items.map((it, i) => (
             <div key={i} className="bg-white p-6 shadow-card">
               <p className="body-text text-wp-forest mb-4">“{it.text}”</p>
               <p className="font-medium text-wp-forest">{it.name}</p>

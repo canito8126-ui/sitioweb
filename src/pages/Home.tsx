@@ -14,6 +14,7 @@ import JsonLd from '../components/JsonLd'
 import ReviewWidgets from '../components/ReviewWidgets'
 import { EXPERIENCE_PRICES } from '../data/experiencePrices'
 import { HOME_CONTENT, resolveHomeLang, type ActivityCard } from '../data/homeContent'
+import { getTourBySlug, getTourCopy, getTourUi } from '../data/tours'
 
 const WHATSAPP_URL = 'https://wa.me/50689857750'
 const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
@@ -50,11 +51,13 @@ function Paragraphs({ items, light = false }: { items: string[]; light?: boolean
 }
 
 function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string }) {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
+  const tour = getTourBySlug(card.tourSlug)
+  const tourCopy = tour ? getTourCopy(tour, i18n.language || 'en') : null
 
   return (
     <Link
-      to={card.href}
+      to={`/tours/${card.tourSlug}`}
       className="group flex flex-col bg-white shadow-card hover:shadow-hover transition-shadow overflow-hidden"
     >
       <div className="aspect-[4/3] overflow-hidden bg-wp-cream">
@@ -67,7 +70,9 @@ function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string
         />
       </div>
       <div className="flex flex-col flex-1 p-5 lg:p-6">
-        <p className="micro-label text-wp-yellow mb-2">{card.meta}</p>
+        <p className="micro-label text-wp-yellow mb-2">
+          {card.meta}{tourCopy ? ` · ${tourCopy.duration}` : ''}
+        </p>
         <h3 className="font-display font-bold text-lg text-wp-forest mb-2">{card.title}</h3>
         <p className="text-sm leading-relaxed text-graytext flex-1 mb-4">{card.description}</p>
         {card.priceKey && (
@@ -201,6 +206,9 @@ export default function Home() {
               <ActivityTile key={card.title} card={card} ctaLabel={content.things.cardCta} />
             ))}
           </div>
+          <p className="mt-6 text-sm font-medium text-wp-forest">
+            {getTourUi(i18n.language || 'en').foodNote}
+          </p>
 
           <div className="text-center mt-12">
             <Link to="/experiencias" className="btn-primary inline-flex items-center gap-2">

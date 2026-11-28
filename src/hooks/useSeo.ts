@@ -1,4 +1,7 @@
-import { useLayoutEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
+
+/** Avoid SSR warnings while keeping synchronous head updates in the browser. */
+const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect
 
 type SeoParams = {
   title: string
@@ -54,7 +57,7 @@ export default function useSeo({
   targetKeyword,
   benefit,
 }: SeoParams) {
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     // Prefer a build-time configured canonical host when available (Vite env):
     // set VITE_SITE_URL=https://wildpath.lat in production build env
     const siteBase = (import.meta.env && (import.meta.env.VITE_SITE_URL as string)) || window.location.origin

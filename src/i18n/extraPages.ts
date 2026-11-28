@@ -126,7 +126,7 @@ const pagesEn = {
           'Nocturnal wildlife viewing',
           'Specialized guide',
           'Lighting equipment included',
-          'Local snack',
+          'Local naturalist guide',
         ],
       },
       birds: {
@@ -137,10 +137,10 @@ const pagesEn = {
         groupSize: '2–6 people',
         location: 'Private reserves',
         highlights: [
-          'Certified birding guide',
+          'Local birding guide',
           'Spotting scope and binoculars',
-          '200+ species possible',
-          'Typical breakfast included',
+          'Cloud forest species',
+          'Naturalist interpretation',
         ],
       },
       waterfalls: {
@@ -153,7 +153,7 @@ const pagesEn = {
         highlights: [
           '3–5 different waterfalls',
           'Swimming in natural pools',
-          'Picnic lunch',
+          'Waterfall viewpoints',
           'Adjustable difficulty',
         ],
       },
@@ -188,15 +188,15 @@ const pagesEn = {
       cooking: {
         title: 'Traditional Costa Rican cooking',
         description:
-          'Learn to cook traditional dishes with local ingredients and ancestral techniques—an authentic culinary experience.',
+          'Learn about traditional Costa Rican cooking methods and local food culture with a local host.',
         duration: '3–4 hours',
         groupSize: '2–8 people',
         location: 'Local farm',
         highlights: [
-          '100% local ingredients',
+          'Cultural context',
           'Traditional recipes',
-          'Tasting included',
-          'Recipe booklet to take home',
+          'Local host',
+          'Small group setting',
         ],
       },
     },
@@ -539,7 +539,7 @@ const pagesEs = {
           'Observación de fauna nocturna',
           'Guía especializado',
           'Equipo de iluminación incluido',
-          'Snack local',
+          'Guía naturalista local',
         ],
       },
       birds: {
@@ -550,10 +550,10 @@ const pagesEs = {
         groupSize: '2-6 personas',
         location: 'Reservas privadas',
         highlights: [
-          'Guía ornitólogo certificado',
+          'Guía local de aves',
           'Telescopio y binoculares',
-          'Más de 200 especies posibles',
-          'Desayuno típico incluido',
+          'Especies del bosque nublado',
+          'Interpretación naturalista',
         ],
       },
       waterfalls: {
@@ -566,7 +566,7 @@ const pagesEs = {
         highlights: [
           '3-5 cataratas diferentes',
           'Baño en pozas naturales',
-          'Almuerzo picnic',
+          'Miradores de cataratas',
           'Nivel de dificultad adaptable',
         ],
       },
@@ -601,14 +601,14 @@ const pagesEs = {
       cooking: {
         title: 'Cocina Típica Costarricense',
         description:
-          'Aprende a preparar platillos tradicionales costarricenses con ingredientes locales y técnicas ancestrales. Una experiencia gastronómica auténtica.',
+          'Conoce los métodos tradicionales de cocina costarricense y la cultura gastronómica local con una persona local.',
         duration: '3-4 horas',
         groupSize: '2-8 personas',
         location: 'Finca local',
         highlights: [
-          'Ingredientes 100% locales',
+          'Contexto cultural',
           'Recetas tradicionales',
-          'Degustación incluida',
+          'Anfitrión local',
           'Recetario de regalo',
         ],
       },
@@ -1305,7 +1305,7 @@ pagesFr.experiences.items.birds = {
     'Guide ornithologique certifié',
     'Longue-vue et jumelles',
     'Plus de 200 espèces possibles',
-    'Petit-déjeuner typique inclus',
+    'Interprétation naturaliste',
   ],
 }
 pagesFr.experiences.items.waterfalls = {
@@ -1318,7 +1318,7 @@ pagesFr.experiences.items.waterfalls = {
   highlights: [
     '3 à 5 cascades différentes',
     'Baignade dans des bassins naturels',
-    'Déjeuner pique-nique',
+    'Points de vue sur les cascades',
     'Difficulté adaptable',
   ],
 }
@@ -1353,15 +1353,15 @@ pagesFr.experiences.items.naturalist = {
 pagesFr.experiences.items.cooking = {
   title: 'Cuisine traditionnelle costaricienne',
   description:
-    'Apprenez à préparer des plats traditionnels avec des ingrédients locaux et des techniques ancestrales : une expérience culinaire authentique.',
+    'Découvrez les méthodes de cuisine traditionnelle du Costa Rica et la culture locale avec un hôte.',
   duration: '3–4 heures',
   groupSize: '2–8 personnes',
   location: 'Ferme locale',
   highlights: [
-    'Ingrédients 100 % locaux',
+    'Contexte culturel',
     'Recettes traditionnelles',
-    'Dégustation incluse',
-    'Livret de recettes à emporter',
+    'Hôte local',
+    'Petit groupe',
   ],
 }
 pagesFr.contact.hero.title = 'Contact'
@@ -1443,7 +1443,7 @@ pagesDe.experiences.items.nocturnal = {
     'Beobachtung nachtaktiver Tiere',
     'Spezialisierter Guide',
     'Beleuchtung inklusive',
-    'Lokaler Snack',
+    'Lokaler Naturführer',
   ],
 }
 pagesDe.experiences.items.birds = {
@@ -1457,7 +1457,7 @@ pagesDe.experiences.items.birds = {
     'Zertifizierter Vogelguide',
     'Spektiv und Fernglas',
     'Über 200 Arten möglich',
-    'Typisches Frühstück inklusive',
+    'Naturkundliche Deutung',
   ],
 }
 pagesDe.experiences.items.waterfalls = {
@@ -1470,7 +1470,7 @@ pagesDe.experiences.items.waterfalls = {
   highlights: [
     '3–5 verschiedene Wasserfälle',
     'Schwimmen in natürlichen Becken',
-    'Picknick-Mittagessen',
+    'Aussichtspunkte an den Wasserfällen',
     'Anpassbarer Schwierigkeitsgrad',
   ],
 }
@@ -1505,15 +1505,15 @@ pagesDe.experiences.items.naturalist = {
 pagesDe.experiences.items.cooking = {
   title: 'Traditionelle costa-ricanische Küche',
   description:
-    'Lernen Sie, mit lokalen Zutaten und traditionellen Techniken typische Gerichte zuzubereiten – ein authentisches kulinarisches Erlebnis.',
+    'Lernen Sie traditionelle costa-ricanische Kochmethoden und die lokale Esskultur mit einem Gastgeber kennen.',
   duration: '3–4 Stunden',
   groupSize: '2–8 Personen',
   location: 'Lokaler Bauernhof',
   highlights: [
-    '100 % lokale Zutaten',
+    'Kultureller Kontext',
     'Traditionelle Rezepte',
-    'Verkostung inklusive',
-    'Rezeptheft zum Mitnehmen',
+    'Lokaler Gastgeber',
+    'Kleine Gruppe',
   ],
 }
 pagesDe.contact.whatsapp = 'WhatsApp'

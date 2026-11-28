@@ -18,6 +18,12 @@ try {
   blogRoutes = []
 }
 
+// Discover dedicated tour slugs at config time so new tours enter the sitemap automatically.
+const toursFile = fs.readFileSync(path.resolve(__dirname, 'src/data/tours.ts'), 'utf8')
+const tourRoutes = Array.from(toursFile.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g)).map(
+  (match) => `/tours/${match[1]}`
+)
+
 export default defineConfig({
   base: './',
   build: {
@@ -57,6 +63,7 @@ export default defineConfig({
         '/contacto',
         '/terminos',
         '/cancelacion',
+        ...tourRoutes,
         ...blogRoutes,
       ],
       generateRobotsTxt: false,

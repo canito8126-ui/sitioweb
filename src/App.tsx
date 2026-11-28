@@ -2,6 +2,8 @@ import { Routes, Route, useLocation } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 import Layout from './components/Layout'
 import Home from './pages/Home'
+// Tour pages are prerendered to static HTML, so they must be available synchronously on SSR.
+import TourDetail from './pages/TourDetail'
 import './App.css'
 
 const Experiences = lazy(() => import('./pages/Experiences'))
@@ -58,6 +60,7 @@ function App() {
           <Route path="/" element={<Layout />}>
            <Route index element={<Home />} />
            <Route path="experiencias" element={<Experiences />} />
+           <Route path="tours/:slug" element={<TourDetail />} />
            <Route path="inspiracion" element={<Inspiration />} />
            <Route path="galeria" element={<Gallery />} />
            <Route path="blog" element={<Blog />} />

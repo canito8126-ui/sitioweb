@@ -16,7 +16,7 @@ export const es: BlogPostData = {
           and authentic local experiences in one of Costa Rica's most beautiful hidden gems.
         </p>
 
-        <a class="button" href="https://wa.me/50670721057">
+        <a class="button" href="https://wa.me/50689857750">
           Chat with a Local Guide
         </a>
       </section>
@@ -158,7 +158,7 @@ export const es: BlogPostData = {
             Our local guides help visitors discover hidden locations, observe wildlife, and connect with the incredible natural heritage of Costa Rica.
           </p>
 
-          <a class="button" href="https://wa.me/50670721057">
+          <a class="button" href="https://wa.me/50689857750">
             Contact Wild Path Costa Rica
           </a>
         </div>
@@ -213,11 +213,11 @@ export const es: BlogPostData = {
         </p>
 
         <ul>
-          <li><a href="/bajos-del-toro-waterfalls">Best Waterfalls in Bajos del Toro</a></li>
-          <li><a href="/birdwatching-bajos-del-toro">Birdwatching in Bajos del Toro</a></li>
-          <li><a href="/cloud-forest-tours-costa-rica">Cloud Forest Tours in Costa Rica</a></li>
-          <li><a href="/private-guide-bajos-del-toro">Why Hire a Private Guide in Bajos del Toro</a></li>
-          <li><a href="/customized-costa-rica-tours">Customized Nature Tours in Costa Rica</a></li>
+          <li><a href="/tours/cataratas-celestes">Best Waterfalls in Bajos del Toro</a></li>
+          <li><a href="/tours/avistamiento-de-aves">Birdwatching in Bajos del Toro</a></li>
+          <li><a href="/tours/caminata-nocturna">Cloud Forest Tours in Costa Rica</a></li>
+          <li><a href="/tours/guia-naturalista">Why Hire a Private Guide in Bajos del Toro</a></li>
+          <li><a href="/contacto">Customized Nature Tours in Costa Rica</a></li>
         </ul>
       </article>
     `,
