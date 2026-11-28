@@ -6,6 +6,7 @@ import {
   Mail, 
   Instagram, 
   Facebook, 
+  Youtube,
   Menu, 
   X,
   MapPinned
@@ -271,13 +272,22 @@ export default function Layout() {
           <Instagram size={18} />
         </a>
         <a
-          href="https://www.facebook.com/people/Wild-Path-Costa-Rica/61561795049271/"
+          href="https://www.facebook.com/wildpath.cr/"
           target="_blank"
           rel="noopener noreferrer"
           className="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
           aria-label="Facebook"
         >
           <Facebook size={18} />
+        </a>
+        <a
+          href="https://www.youtube.com/@WildPathCostaRica"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
+          aria-label="YouTube"
+        >
+          <Youtube size={18} />
         </a>
         <a
           href="https://www.tiktok.com/@wildpathcostarica"
@@ -376,12 +386,20 @@ export default function Layout() {
                   <Instagram size={18} />
                 </a>
                 <a
-                  href="https://www.facebook.com/people/Wild-Path-Costa-Rica/61561795049271/"
+                  href="https://www.facebook.com/wildpath.cr/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
                 >
                   <Facebook size={18} />
+                </a>
+                <a
+                  href="https://www.youtube.com/@WildPathCostaRica"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-10 h-10 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
+                >
+                  <Youtube size={18} />
                 </a>
                 <a
                   href="https://www.tiktok.com/@wildpathcostarica"

@@ -7,6 +7,7 @@ import {
   MessageCircle,
   Instagram,
   Facebook,
+  Youtube,
   Clock,
 } from 'lucide-react'
 
@@ -167,12 +168,20 @@ export default function Contact() {
                     <Instagram size={20} />
                   </a>
                   <a
-                    href="https://www.facebook.com/people/Wild-Path-Costa-Rica/61561795049271/"
+                    href="https://www.facebook.com/wildpath.cr/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-12 h-12 bg-wp-forest flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
                   >
                     <Facebook size={20} />
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@WildPathCostaRica"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-12 h-12 bg-wp-forest flex items-center justify-center text-white hover:bg-wp-yellow transition-colors"
+                  >
+                    <Youtube size={20} />
                   </a>
                   <a
                     href="https://www.tiktok.com/@wildpathcostarica"
