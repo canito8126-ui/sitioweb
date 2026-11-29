@@ -157,6 +157,39 @@ const pagesEn = {
           'Adjustable difficulty',
         ],
       },
+      blueFalls: {
+        title: 'Blue Falls of Costa Rica',
+        description:
+          'Explore six turquoise waterfalls, natural pools and forest trails in Bajos del Toro with a local naturalist guide.',
+        duration: 'Approximately 3–4 hours',
+        groupSize: 'Small groups',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Six turquoise waterfalls',
+          'Natural pools surrounded by tropical vegetation',
+          'Forest trails between the waterfalls',
+          'Swimming where conditions permit',
+          'Wildlife and forest biodiversity',
+          'Ecology, geology and natural history with a local guide',
+        ],
+      },
+      vuelta: {
+        title: 'Vuelta del Cañón Waterfall Hike',
+        description:
+          'A demanding guided hike with river crossings and canyon scenery. Follow mountain forest trails to a waterfall hidden in a natural canyon, with a local naturalist guide.',
+        duration: 'Approximately 5 hours',
+        groupSize: 'Small groups',
+        location: 'Bajos del Toro',
+        highlights: [
+          'River crossings',
+          'Canyon and waterfall scenery',
+          'Tropical mountain forest trails',
+          'Local naturalist guide',
+          'Approximately 9.8 km / 6.1 miles round trip',
+          'Approximately 300 m / 984 ft elevation gain',
+          'Away from crowded tourist attractions',
+        ],
+      },
       forest: {
         title: 'Mature forest hikes',
         description:
@@ -568,6 +601,39 @@ const pagesEs = {
           'Baño en pozas naturales',
           'Miradores de cataratas',
           'Nivel de dificultad adaptable',
+        ],
+      },
+      blueFalls: {
+        title: 'Cataratas Celestes de Costa Rica',
+        description:
+          'Explora seis cataratas turquesas, piscinas naturales y senderos de bosque en Bajos del Toro con un guía naturalista local.',
+        duration: 'Aproximadamente 3–4 horas',
+        groupSize: 'Grupos pequeños',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Seis cataratas turquesas',
+          'Piscinas naturales rodeadas de vegetación tropical',
+          'Senderos de bosque entre las cataratas',
+          'Natación cuando las condiciones lo permiten',
+          'Fauna y biodiversidad del bosque',
+          'Ecología, geología e historia natural con un guía local',
+        ],
+      },
+      vuelta: {
+        title: 'Caminata a la Catarata Vuelta del Cañón',
+        description:
+          'Una caminata exigente guiada con cruces de río y paisajes de cañón. Sigue senderos de bosque de montaña hasta una catarata escondida en un cañón natural, con un guía naturalista local.',
+        duration: 'Aproximadamente 5 horas',
+        groupSize: 'Grupos pequeños',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Cruces de río',
+          'Paisajes de cañón y catarata',
+          'Senderos de bosque tropical de montaña',
+          'Guía naturalista local',
+          'Aproximadamente 9,8 km / 6,1 millas ida y vuelta',
+          'Aproximadamente 300 m / 984 pies de ganancia de elevación',
+          'Lejos de las atracciones turísticas masivas',
         ],
       },
       forest: {
@@ -1322,6 +1388,39 @@ pagesFr.experiences.items.waterfalls = {
     'Difficulté adaptable',
   ],
 }
+pagesFr.experiences.items.blueFalls = {
+  title: 'Cataratas Celestes de Costa Rica',
+  description:
+    'Explorez six cascades turquoise, des piscines naturelles et des sentiers forestiers à Bajos del Toro avec un guide naturaliste local.',
+  duration: 'Environ 3–4 heures',
+  groupSize: 'Petits groupes',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Six cascades turquoise',
+    'Piscines naturelles entourées de végétation tropicale',
+    'Sentiers forestiers entre les cascades',
+    'Baignade lorsque les conditions le permettent',
+    'Faune et biodiversité de la forêt',
+    'Écologie, géologie et histoire naturelle avec un guide local',
+  ],
+}
+pagesFr.experiences.items.vuelta = {
+  title: 'Randonnée à la cascade Vuelta del Cañón',
+  description:
+    'Une randonnée guidée exigeante avec traversées de rivière et paysages de canyon. Suivez des sentiers de forêt de montagne jusqu’à une cascade cachée dans un canyon naturel, avec un guide naturaliste local.',
+  duration: 'Environ 5 heures',
+  groupSize: 'Petits groupes',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Traversées de rivière',
+    'Paysages de canyon et de cascade',
+    'Sentiers de forêt tropicale de montagne',
+    'Guide naturaliste local',
+    'Environ 9,8 km / 6,1 miles aller-retour',
+    'Environ 300 m / 984 pieds de dénivelé positif',
+    'Loin des sites touristiques bondés',
+  ],
+}
 pagesFr.experiences.items.forest = {
   title: 'Randonnées en forêt ancienne',
   description:
@@ -1472,6 +1571,39 @@ pagesDe.experiences.items.waterfalls = {
     'Schwimmen in natürlichen Becken',
     'Aussichtspunkte an den Wasserfällen',
     'Anpassbarer Schwierigkeitsgrad',
+  ],
+}
+pagesDe.experiences.items.blueFalls = {
+  title: 'Cataratas Celestes de Costa Rica',
+  description:
+    'Entdecken Sie sechs türkisblaue Wasserfälle, natürliche Pools und Waldwege in Bajos del Toro mit einem lokalen Naturkundeführer.',
+  duration: 'Etwa 3–4 Stunden',
+  groupSize: 'Kleine Gruppen',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Sechs türkisblaue Wasserfälle',
+    'Natürliche Pools in tropischer Vegetation',
+    'Waldwege zwischen den Wasserfällen',
+    'Schwimmen, wenn es die Bedingungen erlauben',
+    'Tierwelt und Waldvielfalt',
+    'Ökologie, Geologie und Naturgeschichte mit einem lokalen Führer',
+  ],
+}
+pagesDe.experiences.items.vuelta = {
+  title: 'Wanderung zum Vuelta-del-Cañón-Wasserfall',
+  description:
+    'Eine anspruchsvolle geführte Wanderung mit Flussüberquerungen und Canyonlandschaft. Folgen Sie Bergwaldpfaden zu einem Wasserfall, der in einem natürlichen Canyon verborgen ist – mit einem lokalen Naturkundeführer.',
+  duration: 'Etwa 5 Stunden',
+  groupSize: 'Kleine Gruppen',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Flussüberquerungen',
+    'Canyon- und Wasserfalllandschaft',
+    'Tropische Bergwaldpfade',
+    'Lokaler Naturkundeführer',
+    'Etwa 9,8 km / 6,1 Meilen hin und zurück',
+    'Etwa 300 m / 984 Fuß Höhengewinn',
+    'Abseits überfüllter Touristenattraktionen',
   ],
 }
 pagesDe.experiences.items.forest = {

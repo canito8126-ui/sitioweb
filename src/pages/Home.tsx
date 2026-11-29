@@ -260,7 +260,7 @@ export default function Home() {
           </div>
           <p className="inline-flex items-center gap-2 bg-wp-yellow/15 text-wp-yellow-light font-display font-bold text-sm px-4 py-2 mb-12">
             <Clock size={16} aria-hidden="true" />
-            {content.waterfalls.priceLabel}: {t('pricePerPerson', { price: EXPERIENCE_PRICES.waterfalls })}
+            {content.waterfalls.priceLabel}
           </p>
 
           <div className="grid md:grid-cols-3 gap-6">
@@ -282,6 +282,11 @@ export default function Home() {
                 <div className="p-6">
                   <h3 className="font-display font-bold text-xl text-white mb-3">{card.title}</h3>
                   <p className="text-sm leading-relaxed text-white/65 mb-5">{card.description}</p>
+                  {card.priceKey && (
+                    <p className="font-display font-bold text-wp-yellow text-sm mb-4">
+                      {t('pricePerPerson', { price: EXPERIENCE_PRICES[card.priceKey] })}
+                    </p>
+                  )}
                   <span className="inline-flex items-center gap-2 text-wp-yellow font-medium text-sm">
                     {content.things.cardCta}
                     <ArrowRight size={16} aria-hidden="true" />

@@ -10,6 +10,7 @@ import {
   Moon, 
   Bird, 
   Droplets, 
+  Mountain,
   Trees,
   UtensilsCrossed,
   MapPin,
@@ -25,7 +26,8 @@ type ExpKey = ExperienceKey
 const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
   { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon, tourSlug: 'caminata-nocturna' },
   { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
-  { key: 'waterfalls', priceKey: 'blueFalls', image: '/images/bluefalls-card.jpg', icon: Droplets, tourSlug: 'cataratas-celestes' },
+  { key: 'blueFalls', image: '/images/blue-falls-costa-rica-card.jpg', icon: Droplets, tourSlug: 'blue-falls-costa-rica' },
+  { key: 'vuelta', image: '/images/vuelta-del-canon-card.jpg', icon: Mountain, tourSlug: 'vuelta-del-canon-waterfall-hike' },
   { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'senderismo-naturaleza' },
   { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'guia-naturalista' },
   { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed, tourSlug: 'cocina-tradicional' },

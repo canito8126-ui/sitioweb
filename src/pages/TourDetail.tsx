@@ -67,11 +67,12 @@ function TourContent({ tour }: { tour: Tour }) {
       },
     }
 
-    if (tour.schema) {
+    const destinationName = tour.schema?.destinationName ?? tour.destinationName
+    if (destinationName) {
       trip.touristType = 'Hiking'
       trip.destination = {
         '@type': 'Place',
-        name: tour.schema.destinationName,
+        name: destinationName,
         address: {
           '@type': 'PostalAddress',
           addressLocality: 'Bajos del Toro',
@@ -79,18 +80,39 @@ function TourContent({ tour }: { tour: Tour }) {
           addressCountry: 'CR',
         },
       }
+    }
+
+    if (tour.schema) {
       trip.tripDuration = {
         '@type': 'QuantitativeValue',
         value: tour.schema.durationHours,
         unitCode: 'HUR',
       }
-      trip.additionalProperty = [
-        { '@type': 'PropertyValue', name: 'Distance', value: `${tour.schema.distanceKm} km` },
-        { '@type': 'PropertyValue', name: 'Elevation gain', value: `${tour.schema.elevationGainM} m` },
-        { '@type': 'PropertyValue', name: 'Elevation descent', value: `${tour.schema.elevationDescentM} m` },
-        { '@type': 'PropertyValue', name: 'Difficulty', value: tour.schema.difficulty },
-      ]
     }
+
+    const properties: Record<string, unknown>[] = []
+    if (tour.schema?.distanceKm !== undefined) {
+      properties.push({ '@type': 'PropertyValue', name: 'Distance', value: `${tour.schema.distanceKm} km` })
+    }
+    if (tour.schema?.elevationGainM !== undefined) {
+      properties.push({ '@type': 'PropertyValue', name: 'Elevation gain', value: `${tour.schema.elevationGainM} m` })
+    }
+    if (tour.schema?.elevationDescentM !== undefined) {
+      properties.push({ '@type': 'PropertyValue', name: 'Elevation descent', value: `${tour.schema.elevationDescentM} m` })
+    }
+    if (tour.schema?.difficulty) {
+      properties.push({ '@type': 'PropertyValue', name: 'Difficulty', value: tour.schema.difficulty })
+    }
+    if (tour.schemaFacts?.length) {
+      properties.push(
+        ...tour.schemaFacts.map((fact) => ({
+          '@type': 'PropertyValue',
+          name: fact.label,
+          value: fact.value,
+        }))
+      )
+    }
+    if (properties.length) trip.additionalProperty = properties
 
     return {
       '@context': 'https://schema.org',
@@ -195,6 +217,23 @@ function TourContent({ tour }: { tour: Tour }) {
               {copy.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
             </div>
 
+            {copy.storyPhoto && (
+              <figure className="mt-10 max-w-3xl overflow-hidden bg-wp-cream">
+                <div className="aspect-[16/10] overflow-hidden">
+                  <img
+                    src={copy.storyPhoto}
+                    alt={copy.storyImageAlt ?? copy.photoAlts[0]}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                {copy.storyCaption && (
+                  <figcaption className="px-5 py-4 text-sm text-graytext">{copy.storyCaption}</figcaption>
+                )}
+              </figure>
+            )}
+
             <h3 className="font-display font-bold text-xl text-wp-forest mt-12 mb-5">{ui.highlights}</h3>
             <ul className="grid sm:grid-cols-2 gap-3">
               {copy.highlights.map((highlight) => (
@@ -214,6 +253,11 @@ function TourContent({ tour }: { tour: Tour }) {
                 </li>
               ))}
             </ul>
+            {copy.whatToBringNote && (
+              <p className="mt-4 text-sm leading-relaxed text-graytext/80 max-w-3xl">
+                {copy.whatToBringNote}
+              </p>
+            )}
           </div>
 
           <aside className="lg:col-span-2">
@@ -422,6 +466,10 @@ export default function TourDetail() {
 
   if (slug === 'vuelta-del-canon') {
     return <Navigate to="/tours/vuelta-del-canon-waterfall-hike" replace />
+  }
+
+  if (slug === 'cataratas-celestes') {
+    return <Navigate to="/tours/blue-falls-costa-rica" replace />
   }
 
   const tour = getTourBySlug(slug)

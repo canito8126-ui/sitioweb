@@ -25,6 +25,10 @@ export interface TourCopy {
   heroTitle?: string
   heroIntro?: string
   heroImageAlt?: string
+  /** Optional inline photograph used inside the description section. */
+  storyPhoto?: string
+  storyImageAlt?: string
+  storyCaption?: string
   eyebrow: string
   shortDescription: string
   intro: string[]
@@ -37,6 +41,7 @@ export interface TourCopy {
   details?: TourFact[]
   factsNote?: string
   whatToBring: string[]
+  whatToBringNote?: string
   includedItems?: string[]
   notIncludedItems?: string[]
   bookLabel?: string
@@ -61,12 +66,15 @@ export interface Tour {
   /** Exactly three gallery image slots, in display order. */
   photos: [string, string, string]
   /** Factual fields used to enrich structured data. */
+  destinationName?: string
+  /** Additional factual properties for tours without verified distance/elevation data. */
+  schemaFacts?: TourFact[]
   schema?: {
     destinationName: string
     durationHours: number
-    distanceKm: number
-    elevationGainM: number
-    elevationDescentM: number
+    distanceKm?: number
+    elevationGainM?: number
+    elevationDescentM?: number
     difficulty: string
   }
   copy: {
@@ -79,58 +87,215 @@ export interface Tour {
 
 export const TOURS: Tour[] = [
   {
-    slug: 'cataratas-celestes',
+    slug: 'blue-falls-costa-rica',
     priceKey: 'blueFalls',
-    photos: ['/images/bluefalls-card.jpg', '/images/gal-catarata.jpg', '/images/adventure_waterfall_thumb.jpg'],
+    heroPhoto: '/images/blue-falls-costa-rica-hero.jpg',
+    heroSrcSet: '/images/blue-falls-costa-rica-hero-960.jpg 960w, /images/blue-falls-costa-rica-hero.jpg 1280w',
+    photoSrcSets: [
+      '/images/blue-falls-costa-rica-cascades-480.jpg 480w, /images/blue-falls-costa-rica-cascades.jpg 960w',
+      '/images/blue-falls-costa-rica-pools-480.jpg 480w, /images/blue-falls-costa-rica-pools.jpg 960w',
+      '/images/blue-falls-costa-rica-trail-480.jpg 480w, /images/blue-falls-costa-rica-trail.jpg 960w',
+    ],
+    photos: [
+      '/images/blue-falls-costa-rica-cascades.jpg',
+      '/images/blue-falls-costa-rica-pools.jpg',
+      '/images/blue-falls-costa-rica-trail.jpg',
+    ],
+    destinationName: 'Blue Falls of Costa Rica (Cataratas Celestes)',
+    schemaFacts: [
+      { label: 'Spanish name', value: 'Cataratas Celestes' },
+      { label: 'Waterfalls', value: 'Six turquoise waterfalls' },
+      { label: 'Duration', value: 'Approximately 3–4 hours' },
+      { label: 'Difficulty', value: 'Moderate' },
+      { label: 'Swimming', value: 'Possible in suitable natural pools, subject to conditions' },
+    ],
     copy: {
       en: {
         name: 'Blue Falls of Costa Rica (Cataratas Celestes)',
-        eyebrow: 'WATERFALL EXPERIENCE · BAJOS DEL TORO',
-        shortDescription: 'Walk forest trails to a series of turquoise cascades hidden in the Bajos del Toro mountains.',
+        heroTitle: 'Blue Falls of Costa Rica: Explore 6 Turquoise Waterfalls in Bajos del Toro',
+        heroIntro: "Discover the Blue Falls of Costa Rica, a spectacular waterfall destination in Bajos del Toro, Alajuela. Explore a series of turquoise waterfalls, natural pools and forest trails surrounded by the lush landscapes of Costa Rica's Central Mountain Range. Experience the region with a local naturalist guide and discover the biodiversity, geology and natural beauty that make Bajos del Toro such a remarkable destination.",
+        heroImageAlt: 'Turquoise waterfall at Blue Falls of Costa Rica in Bajos del Toro',
+        storyPhoto: '/images/blue-falls-costa-rica-visitors.jpg',
+        storyImageAlt: 'Visitors at the natural pools of Blue Falls of Costa Rica in Bajos del Toro',
+        storyCaption: 'Visitors enjoy the turquoise pools at Blue Falls of Costa Rica.',
+        eyebrow: 'WATERFALL HIKE · BAJOS DEL TORO',
+        shortDescription: 'Explore six turquoise waterfalls, natural pools and forest trails with a local naturalist guide in Bajos del Toro.',
         intro: [
-          'Blue Falls, also known as Cataratas Celestes, is one of the most photographed natural landmarks in Bajos del Toro. Its turquoise water and successive cascades make the walk as rewarding as the destination.',
-          'A local naturalist guide accompanies you along the trail, explaining the forest, the volcanic landscape and the wildlife you may encounter on the way.',
+          'Discover the Blue Falls of Costa Rica, a collection of spectacular turquoise waterfalls and natural pools hidden within the mountainous landscapes of Bajos del Toro, Alajuela.',
+          'This experience takes you along forest trails connecting several waterfalls, river sections and natural swimming pools. The distinctive blue tones of the water, surrounded by lush vegetation, volcanic landscapes and the richness of the local ecosystem, make this an extraordinary place to explore.',
+          'During the hike, you will discover different waterfalls and landscapes while enjoying the opportunity to swim in natural pools where conditions permit, observe the surrounding biodiversity and experience the forest at your own pace.',
+          'With a local naturalist guide, the visit becomes more than a walk between waterfalls. Learn about the region\'s natural history, local ecology, plants, wildlife, geology and the ecosystems that make this mountainous region of Costa Rica unique.',
+          'Whether you are visiting Costa Rica for adventure, photography, nature or simply to experience its spectacular waterfalls, Blue Falls offers an opportunity to explore the natural beauty of Bajos del Toro.',
         ],
-        highlights: ['Guided walk through the forest to the cascades', 'Turquoise pools and several viewpoints', 'Interpretation of the local flora and geology', 'Time for photographs at the falls'],
-        duration: 'Half day',
-        difficulty: 'Easy to moderate',
-        meetingPoint: 'Bajos del Toro, Alajuela (confirmed when you book)',
+        highlights: [
+          'Explore six spectacular turquoise waterfalls.',
+          'Discover natural pools surrounded by lush tropical vegetation.',
+          'Hike through beautiful forest landscapes in Bajos del Toro.',
+          'Enjoy opportunities for swimming where conditions permit.',
+          'Experience the beauty of Costa Rica\'s mountainous landscapes.',
+          'Observe local wildlife and forest biodiversity.',
+          'Learn about the ecology, geology and natural history of the region with a local naturalist guide.',
+          'Explore a distinctive waterfall experience in Bajos del Toro.',
+        ],
+        duration: 'Approximately 3–4 hours',
+        difficulty: 'Moderate',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (confirmed when you book)',
         groupSize: 'Small groups',
-        whatToBring: ['Comfortable hiking shoes', 'Rain jacket', 'Camera', 'Water and insect repellent'],
-        photoAlts: ['Turquoise cascades of Blue Falls in Bajos del Toro', 'Waterfall viewpoint on the Blue Falls trail', 'Forest stream near the cascades'],
-        photoCaptions: ['The turquoise water of Blue Falls', 'Along the waterfall trail', 'Mountain forest around the falls'],
-        faqs: [
-          { q: 'Is this a guided experience?', a: 'Yes. A local guide walks with you and interprets the trail, the waterfall and the surrounding forest.' },
-          { q: 'Is food included?', a: 'No. Meals and drinks are not included in the tour price.' },
+        details: [
+          { label: 'Destination', value: 'Blue Falls of Costa Rica / Cataratas Celestes' },
+          { label: 'Location', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Waterfalls', value: 'Six turquoise waterfalls' },
+          { label: 'Duration', value: 'Approximately 3–4 hours' },
+          { label: 'Difficulty', value: 'Moderate, subject to trail conditions' },
+          { label: 'Activity', value: 'Hiking, nature observation, waterfall exploration and swimming where conditions permit' },
+          { label: 'Group size', value: 'Small groups' },
         ],
-        seoTitle: 'Blue Falls of Costa Rica Tour | Wild Path',
-        seoDescription: 'Guided walk to the turquoise Blue Falls (Cataratas Celestes) in Bajos del Toro with local naturalist guides. Book with Wild Path.',
+        factsNote: 'Routes, conditions and swimming access can change with rainfall. Your guide will confirm the safest option on the day.',
+        whatToBring: [
+          'Hiking shoes or trail shoes with good grip',
+          'Water shoes or footwear appropriate for wet conditions and slippery surfaces',
+          'Swimsuit',
+          'Towel',
+          'Comfortable clothing suitable for hiking',
+          'Extra clothes',
+          'Water bottle',
+          'Snacks',
+          'Waterproof bag or dry bag for electronics and personal belongings',
+          'Sunscreen',
+          'Insect repellent',
+        ],
+        whatToBringNote: 'Footwear deserves special attention: trails, rocks and pool edges can be slippery, and you may walk through wet sections.',
+        bookLabel: 'Book Now',
+        contactLabel: 'Contact for more info',
+        ctaText: 'Explore the Blue Falls with a local naturalist guide.',
+        galleryTitle: 'Blue Falls of Costa Rica gallery',
+        photoAlts: [
+          'Turquoise waterfall at Blue Falls of Costa Rica in Bajos del Toro',
+          'Natural pool surrounded by tropical forest at Blue Falls Costa Rica',
+          'Forest trail connecting waterfalls in Bajos del Toro',
+        ],
+        photoCaptions: [
+          'One of the turquoise cascades at Blue Falls',
+          'A natural pool along the route',
+          'Forest trail between the waterfalls',
+        ],
+        faqs: [
+          { q: 'Where are the Blue Falls of Costa Rica located?', a: 'The Blue Falls of Costa Rica are located in Bajos del Toro, Alajuela, in the mountainous region of Costa Rica\'s Central Valley, surrounded by forests, rivers and volcanic landscapes.' },
+          { q: 'How many waterfalls are there at the Blue Falls of Costa Rica?', a: 'The Blue Falls experience features six turquoise waterfalls, along with natural pools and other scenic areas throughout the property.' },
+          { q: 'How long does it take to visit the Blue Falls?', a: 'A guided exploration generally takes approximately 3–4 hours, depending on the route, hiking pace, trail conditions and time spent at the waterfalls.' },
+          { q: 'Can you swim at the Blue Falls of Costa Rica?', a: 'Swimming is possible in designated or suitable natural pools, depending on current conditions and safety. Your guide will advise you about the safest places to enter the water.' },
+          { q: 'How difficult is the hike at the Blue Falls?', a: 'The hike involves forest trails, uneven terrain, wet and potentially slippery sections, and walking between different waterfalls. A moderate level of physical fitness is recommended. The difficulty may vary depending on the route and current conditions.' },
+          { q: 'Is the Blue Falls hike suitable for children?', a: 'Families with children may enjoy the experience, but suitability depends on the children\'s age, physical ability, hiking experience and the current trail and water conditions. Some sections may be challenging for younger children.' },
+          { q: 'What should I bring to the Blue Falls?', a: 'Bring hiking shoes with good grip, footwear suitable for wet conditions, a swimsuit, towel, water, snacks, sunscreen, insect repellent, extra clothes and a waterproof bag for personal belongings.' },
+          { q: 'Do I need a guide to visit the Blue Falls?', a: 'A local naturalist guide can enhance the experience by helping you navigate the trails, understand the surrounding ecosystems, identify wildlife and plants, and make the most of your visit while paying attention to changing conditions.' },
+          { q: 'What happens if it rains?', a: 'Rain is common in Bajos del Toro. Trails, rocks and river sections can become slippery, and water levels may change quickly. The route or activity may be adjusted, postponed or cancelled if conditions become unsafe.' },
+          { q: 'What other waterfalls can I visit in Bajos del Toro?', a: 'Bajos del Toro is home to several spectacular waterfalls and outdoor experiences, including Catarata del Toro, Vuelta del Cañón Waterfall, Río Agrio and other nature and hiking destinations. Explore our other tours to discover more of the region.' },
+        ],
+        relatedLinks: [
+          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Cloud Forest Night Walk', to: '/tours/caminata-nocturna' },
+          { label: 'Hiking and nature tours in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
+        ],
+        seoTitle: 'Blue Falls of Costa Rica Hike | 6 Waterfalls in Bajos del Toro',
+        seoDescription: 'Explore the Blue Falls of Costa Rica in Bajos del Toro. Discover six turquoise waterfalls, natural pools, forest trails and local naturalist-guided experiences.',
       },
       es: {
         name: 'Cataratas Celestes de Costa Rica (Blue Falls)',
-        eyebrow: 'EXPERIENCIA DE CATARATAS · BAJOS DEL TORO',
-        shortDescription: 'Camina por senderos de bosque hasta una serie de cascadas turquesas escondidas en la montaña.',
+        heroTitle: 'Cataratas Celestes de Costa Rica: explora 6 cataratas turquesas en Bajos del Toro',
+        heroIntro: 'Descubre las Cataratas Celestes de Costa Rica, un destino de cataratas en Bajos del Toro, Alajuela. Explora una serie de cataratas turquesas, piscinas naturales y senderos de bosque rodeados de los paisajes de la Cordillera Central de Costa Rica. Vive la región con un guía naturalista local y descubre la biodiversidad, la geología y la belleza natural que hacen de Bajos del Toro un destino tan especial.',
+        heroImageAlt: 'Catarata turquesa en las Cataratas Celestes de Costa Rica, Bajos del Toro',
+        storyPhoto: '/images/blue-falls-costa-rica-visitors.jpg',
+        storyImageAlt: 'Visitantes en las piscinas naturales de las Cataratas Celestes de Costa Rica',
+        storyCaption: 'Los visitantes disfrutan de las piscinas turquesas de las Cataratas Celestes.',
+        eyebrow: 'CAMINATA A CATARATAS · BAJOS DEL TORO',
+        shortDescription: 'Explora seis cataratas turquesas, piscinas naturales y senderos de bosque con un guía naturalista local en Bajos del Toro.',
         intro: [
-          'Las Cataratas Celestes, conocidas como Blue Falls, son uno de los lugares naturales más fotografiados de Bajos del Toro. Su agua turquesa y sus cascadas sucesivas hacen que el camino sea tan valioso como el destino.',
-          'Un guía naturalista local te acompaña en el sendero y te explica el bosque, el paisaje volcánico y la fauna que puedes encontrar en el camino.',
+          'Descubre las Cataratas Celestes de Costa Rica, un conjunto de cataratas turquesas y piscinas naturales escondidas entre los paisajes montañosos de Bajos del Toro, Alajuela.',
+          'Esta experiencia recorre senderos de bosque que conectan varias cataratas, tramos de río y piscinas naturales. Los tonos azules del agua, rodeados de vegetación exuberante, paisajes volcánicos y la riqueza del ecosistema local, hacen de este lugar un destino excepcional.',
+          'Durante la caminata descubrirás diferentes cataratas y paisajes, con la oportunidad de nadar en piscinas naturales cuando las condiciones lo permiten, observar la biodiversidad del entorno y disfrutar del bosque a tu ritmo.',
+          'Con un guía naturalista local, la visita es mucho más que un paseo entre cataratas. Aprende sobre la historia natural de la región, la ecología local, las plantas, la fauna, la geología y los ecosistemas que hacen única esta zona montañosa de Costa Rica.',
+          'Ya sea que viajes a Costa Rica por aventura, fotografía, naturaleza o simplemente para conocer sus cataratas, las Cataratas Celestes ofrecen una oportunidad para explorar la belleza natural de Bajos del Toro.',
         ],
-        highlights: ['Caminata guiada por el bosque hasta las cascadas', 'Piscinas turquesa y varios miradores', 'Interpretación de la flora y la geología locales', 'Tiempo para fotografías en las cataratas'],
-        duration: 'Media jornada',
-        difficulty: 'Fácil a moderada',
-        meetingPoint: 'Bajos del Toro, Alajuela (se confirma al reservar)',
+        highlights: [
+          'Explora seis cataratas turquesas.',
+          'Descubre piscinas naturales rodeadas de vegetación tropical exuberante.',
+          'Camina por hermosos paisajes de bosque en Bajos del Toro.',
+          'Disfruta oportunidades de natación cuando las condiciones lo permiten.',
+          'Conoce la belleza de los paisajes montañosos de Costa Rica.',
+          'Observa la fauna local y la biodiversidad del bosque.',
+          'Aprende sobre la ecología, la geología y la historia natural de la región con un guía naturalista local.',
+          'Explora una experiencia de cataratas distintiva en Bajos del Toro.',
+        ],
+        duration: 'Aproximadamente 3–4 horas',
+        difficulty: 'Moderada',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (se confirma al reservar)',
         groupSize: 'Grupos pequeños',
-        whatToBring: ['Zapatos cómodos para caminar', 'Impermeable', 'Cámara', 'Agua y repelente de insectos'],
-        photoAlts: ['Cascadas turquesas de Blue Falls en Bajos del Toro', 'Mirador en el sendero de Blue Falls', 'Arroyo de montaña cerca de las cascadas'],
-        photoCaptions: ['El agua turquesa de Blue Falls', 'En el sendero de las cataratas', 'Bosque de montaña alrededor de las cataratas'],
-        faqs: [
-          { q: '¿Es una experiencia guiada?', a: 'Sí. Un guía local te acompaña e interpreta el sendero, la catarata y el bosque.' },
-          { q: '¿La comida está incluida?', a: 'No. Las comidas y bebidas no están incluidas en el precio del tour.' },
+        details: [
+          { label: 'Destino', value: 'Cataratas Celestes / Blue Falls of Costa Rica' },
+          { label: 'Ubicación', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Cataratas', value: 'Seis cataratas turquesas' },
+          { label: 'Duración', value: 'Aproximadamente 3–4 horas' },
+          { label: 'Dificultad', value: 'Moderada, según las condiciones del sendero' },
+          { label: 'Actividad', value: 'Senderismo, observación de naturaleza, exploración de cataratas y natación cuando las condiciones lo permiten' },
+          { label: 'Tamaño del grupo', value: 'Grupos pequeños' },
         ],
-        seoTitle: 'Tour a las Cataratas Celestes | Wild Path',
-        seoDescription: 'Caminata guiada a las Cataratas Celestes (Blue Falls) en Bajos del Toro con guías naturalistas locales. Reserva con Wild Path.',
+        factsNote: 'Las rutas, las condiciones y el acceso a las piscinas pueden cambiar con la lluvia. Tu guía confirmará la opción más segura el día de la visita.',
+        whatToBring: [
+          'Zapatos de senderismo o zapatillas con buen agarre',
+          'Zapatos de agua o calzado adecuado para condiciones húmedas y superficies resbaladizas',
+          'Traje de baño',
+          'Toalla',
+          'Ropa cómoda adecuada para caminar',
+          'Ropa extra',
+          'Botella de agua',
+          'Meriendas',
+          'Bolsa impermeable o bolsa seca para objetos personales',
+          'Protector solar',
+          'Repelente de insectos',
+        ],
+        whatToBringNote: 'El calzado merece especial atención: los senderos, las rocas y los bordes de las piscinas pueden ser resbaladizos y es posible caminar por tramos húmedos.',
+        bookLabel: 'Reservar ahora',
+        contactLabel: 'Contactar para más información',
+        ctaText: 'Explora las Cataratas Celestes con un guía naturalista local.',
+        galleryTitle: 'Galería de las Cataratas Celestes de Costa Rica',
+        photoAlts: [
+          'Catarata turquesa en las Cataratas Celestes de Costa Rica, Bajos del Toro',
+          'Piscina natural rodeada de bosque tropical en las Cataratas Celestes',
+          'Sendero de bosque que conecta cataratas en Bajos del Toro',
+        ],
+        photoCaptions: [
+          'Una de las cascadas turquesas de las Cataratas Celestes',
+          'Una piscina natural en el recorrido',
+          'Sendero de bosque entre las cataratas',
+        ],
+        faqs: [
+          { q: '¿Dónde están las Cataratas Celestes de Costa Rica?', a: 'Las Cataratas Celestes de Costa Rica están en Bajos del Toro, Alajuela, en la región montañosa del Valle Central de Costa Rica, rodeadas de bosques, ríos y paisajes volcánicos.' },
+          { q: '¿Cuántas cataratas hay en las Cataratas Celestes?', a: 'La experiencia de las Cataratas Celestes incluye seis cataratas turquesas, además de piscinas naturales y otras áreas paisajísticas.' },
+          { q: '¿Cuánto dura la visita a las Cataratas Celestes?', a: 'Una exploración guiada dura aproximadamente 3–4 horas, según la ruta, el ritmo de caminata, las condiciones del sendero y el tiempo dedicado a las cataratas.' },
+          { q: '¿Se puede nadar en las Cataratas Celestes?', a: 'La natación es posible en piscinas naturales designadas o adecuadas, según las condiciones actuales y la seguridad. Tu guía te indicará los lugares más seguros para entrar al agua.' },
+          { q: '¿Qué tan difícil es la caminata en las Cataratas Celestes?', a: 'La caminata incluye senderos de bosque, terreno irregular, tramos húmedos y potencialmente resbaladizos, y desplazamientos entre cataratas. Se recomienda una condición física moderada. La dificultad puede variar según la ruta y las condiciones actuales.' },
+          { q: '¿Es la caminata adecuada para niños?', a: 'Las familias con niños pueden disfrutar la experiencia, pero la idoneidad depende de la edad, la condición física, la experiencia en senderismo y las condiciones actuales del sendero y del agua. Algunos tramos pueden ser difíciles para los niños más pequeños.' },
+          { q: '¿Qué debo llevar a las Cataratas Celestes?', a: 'Lleva zapatos con buen agarre, calzado adecuado para condiciones húmedas, traje de baño, toalla, agua, meriendas, protector solar, repelente de insectos, ropa extra y una bolsa impermeable para objetos personales.' },
+          { q: '¿Necesito guía para visitar las Cataratas Celestes?', a: 'Un guía naturalista local puede mejorar la experiencia al ayudarte a recorrer los senderos, comprender los ecosistemas, identificar fauna y plantas y aprovechar la visita, prestando atención a las condiciones cambiantes.' },
+          { q: '¿Qué pasa si llueve?', a: 'La lluvia es común en Bajos del Toro. Los senderos, las rocas y los tramos de río pueden volverse resbaladizos y los niveles de agua pueden cambiar rápidamente. La ruta o la actividad pueden ajustarse, posponerse o cancelarse si las condiciones no son seguras.' },
+          { q: '¿Qué otras cataratas puedo visitar en Bajos del Toro?', a: 'Bajos del Toro cuenta con varias cataratas y experiencias al aire libre, como la Catarata del Toro, la catarata Vuelta del Cañón, Río Agrio y otros destinos de naturaleza y senderismo. Explora nuestros otros tours para conocer más de la región.' },
+        ],
+        relatedLinks: [
+          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Caminata nocturna en bosque nublado', to: '/tours/caminata-nocturna' },
+          { label: 'Tours de senderismo y naturaleza en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
+        ],
+        seoTitle: 'Caminata a las Cataratas Celestes | 6 cataratas en Bajos del Toro',
+        seoDescription: 'Explora las Cataratas Celestes de Costa Rica en Bajos del Toro. Descubre seis cataratas turquesas, piscinas naturales, senderos de bosque y experiencias guiadas por naturalistas locales.',
       },
-      fr: { name: 'Cataratas Celestes (Blue Falls)', shortDescription: 'Une marche en forêt vers des cascades turquoise cachées dans les montagnes de Bajos del Toro.' },
-      de: { name: 'Cataratas Celestes (Blue Falls)', shortDescription: 'Ein Waldspaziergang zu türkisblauen Kaskaden in den Bergen von Bajos del Toro.' },
+      fr: { name: 'Blue Falls of Costa Rica (Cataratas Celestes)', shortDescription: 'Explorez six cascades turquoise, des piscines naturelles et des sentiers forestiers avec un guide naturaliste à Bajos del Toro.' },
+      de: { name: 'Blue Falls of Costa Rica (Cataratas Celestes)', shortDescription: 'Entdecken Sie sechs türkisblaue Wasserfälle, natürliche Pools und Waldwege mit einem Naturkundeführer in Bajos del Toro.' },
     },
   },
   {
@@ -264,7 +429,7 @@ export const TOURS: Tour[] = [
         ctaText: 'Explore Vuelta del Cañón Waterfall with a local naturalist guide.',
         galleryTitle: 'Vuelta del Cañón Waterfall gallery',
         relatedLinks: [
-          { label: 'Blue Falls of Costa Rica (Cataratas Celestes)', to: '/tours/cataratas-celestes' },
+          { label: 'Blue Falls of Costa Rica (Cataratas Celestes)', to: '/tours/blue-falls-costa-rica' },
           { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
           { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
           { label: 'Cloud Forest Night Walk', to: '/tours/caminata-nocturna' },
@@ -346,7 +511,7 @@ export const TOURS: Tour[] = [
         ctaText: 'Explora la catarata Vuelta del Cañón con un guía naturalista local.',
         galleryTitle: 'Galería de la catarata Vuelta del Cañón',
         relatedLinks: [
-          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/cataratas-celestes' },
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
           { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
           { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
           { label: 'Caminata nocturna en el bosque de niebla', to: '/tours/caminata-nocturna' },

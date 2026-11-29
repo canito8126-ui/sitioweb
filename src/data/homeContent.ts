@@ -9,6 +9,8 @@ export type ExperienceKey =
   | 'nocturnal'
   | 'birds'
   | 'waterfalls'
+  | 'vuelta'
+  | 'blueFalls'
   | 'forest'
   | 'naturalist'
   | 'cooking'
@@ -61,7 +63,7 @@ export interface HomeContent {
     h2: string
     paragraphs: string[]
     priceLabel: string
-    cards: { title: string; description: string; image: string; imageAlt: string; href: string; tourSlug: string }[]
+    cards: { title: string; description: string; image: string; imageAlt: string; href: string; tourSlug: string; priceKey?: ExperienceKey }[]
   }
   wildlife: {
     eyebrow: string
@@ -115,7 +117,7 @@ export interface HomeContent {
 
 const IMAGES = {
   hero: '/images/hero_cloud_forest.jpg',
-  blueFalls: '/images/bluefalls-card.jpg',
+  blueFalls: '/images/blue-falls-costa-rica-card.jpg',
   vueltaCard: '/images/vuelta-del-canon-card.jpg',
   catarata: '/images/gal-catarata.jpg',
   canyon: '/images/adventure_hiker.jpg',
@@ -169,8 +171,9 @@ const en: HomeContent = {
           'Follow forest trails to turquoise cascades hidden in the mountains. A local guide helps you read the landscape, the forest and the wildlife along the way.',
         image: IMAGES.blueFalls,
         imageAlt: 'Turquoise waterfall in the forest near Bajos del Toro, Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
         meta: 'Waterfalls · Guided hike',
       },
       {
@@ -302,8 +305,9 @@ const en: HomeContent = {
           'Turquoise water, several cascades and a forest walk. A favourite for photography and for travelers who want a gentler introduction to the area.',
         image: IMAGES.blueFalls,
         imageAlt: 'Turquoise cascades of Blue Falls in Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
       },
       {
         title: 'Catarata del Toro',
@@ -313,6 +317,7 @@ const en: HomeContent = {
         imageAlt: 'Catarata del Toro waterfall in its volcanic crater',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'waterfalls',
       },
       {
         title: 'Vuelta del Cañón',
@@ -322,6 +327,7 @@ const en: HomeContent = {
         imageAlt: 'Vuelta del Cañón Waterfall surrounded by canyon landscape in Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
       },
     ],
   },
@@ -482,8 +488,9 @@ const es: HomeContent = {
           'Sigue senderos forestales hasta cascadas de agua turquesa escondidas en la montaña. Un guía local te ayuda a interpretar el paisaje, el bosque y la fauna del camino.',
         image: IMAGES.blueFalls,
         imageAlt: 'Catarata de agua turquesa cerca de Bajos del Toro, Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
         meta: 'Cataratas · Caminata guiada',
       },
       {
@@ -615,8 +622,9 @@ const es: HomeContent = {
           'Agua turquesa, varias cascadas y una caminata por el bosque. Ideal para fotografía y para quienes buscan una introducción más suave a la zona.',
         image: IMAGES.blueFalls,
         imageAlt: 'Cascadas turquesas de Blue Falls en Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
       },
       {
         title: 'Catarata del Toro',
@@ -626,6 +634,7 @@ const es: HomeContent = {
         imageAlt: 'Catarata del Toro en su cráter volcánico',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'waterfalls',
       },
       {
         title: 'Vuelta del Cañón',
@@ -635,6 +644,7 @@ const es: HomeContent = {
         imageAlt: 'Catarata Vuelta del Cañón rodeada por el cañón en Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
       },
     ],
   },
@@ -795,8 +805,9 @@ const fr: HomeContent = {
           'Suivez des sentiers forestiers jusqu’à des cascades turquoise cachées dans la montagne. Un guide local vous aide à lire le paysage, la forêt et la faune en chemin.',
         image: IMAGES.blueFalls,
         imageAlt: 'Cascade turquoise près de Bajos del Toro, Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
         meta: 'Cascades · Randonnée guidée',
       },
       {
@@ -928,8 +939,9 @@ const fr: HomeContent = {
           'Eau turquoise, plusieurs cascades et marche en forêt. Un favori pour la photographie et pour une introduction plus douce à la région.',
         image: IMAGES.blueFalls,
         imageAlt: 'Cascades turquoise des Blue Falls au Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
       },
       {
         title: 'Catarata del Toro',
@@ -939,6 +951,7 @@ const fr: HomeContent = {
         imageAlt: 'Catarata del Toro dans son cratère volcanique',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'waterfalls',
       },
       {
         title: 'Vuelta del Cañón',
@@ -948,6 +961,7 @@ const fr: HomeContent = {
         imageAlt: 'Cascade Vuelta del Cañón entourée du canyon à Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
       },
     ],
   },
@@ -1108,8 +1122,9 @@ const de: HomeContent = {
           'Folgen Sie Waldpfaden zu türkisblauen Kaskaden in den Bergen. Ein lokaler Führer hilft Ihnen, Landschaft, Wald und Tierwelt unterwegs zu verstehen.',
         image: IMAGES.blueFalls,
         imageAlt: 'Türkisblauer Wasserfall in der Nähe von Bajos del Toro, Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
         meta: 'Wasserfälle · Geführte Wanderung',
       },
       {
@@ -1241,8 +1256,9 @@ const de: HomeContent = {
           'Türkisblaues Wasser, mehrere Kaskaden und ein Waldspaziergang. Ideal für Fotos und einen sanften Einstieg in die Region.',
         image: IMAGES.blueFalls,
         imageAlt: 'Türkisblaue Kaskaden der Blue Falls in Costa Rica',
-        tourSlug: 'cataratas-celestes',
-        href: '/tours/cataratas-celestes',
+        tourSlug: 'blue-falls-costa-rica',
+        href: '/tours/blue-falls-costa-rica',
+        priceKey: 'blueFalls',
       },
       {
         title: 'Catarata del Toro',
@@ -1252,6 +1268,7 @@ const de: HomeContent = {
         imageAlt: 'Catarata del Toro in ihrem Vulkankrater',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'waterfalls',
       },
       {
         title: 'Vuelta del Cañón',
@@ -1261,6 +1278,7 @@ const de: HomeContent = {
         imageAlt: 'Vuelta-del-Cañón-Wasserfall im Canyon in Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
       },
     ],
   },
