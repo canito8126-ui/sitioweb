@@ -3,8 +3,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
-  Binoculars,
-  Camera,
+  Bird,
   Clock,
   Compass,
   HandHeart,
@@ -31,11 +30,17 @@ const WHATSAPP_URL = 'https://wa.me/50689857750'
 const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
 
 const HERO_ACTIVITY_ICONS: Record<HeroActivityKey, LucideIcon> = {
+  birdwatching: Bird,
   waterfalls: Waves,
-  wildlife: Binoculars,
   night: MoonStar,
-  photography: Camera,
   volunteering: HandHeart,
+}
+
+const HERO_ACTIVITY_LINKS: Record<HeroActivityKey, string> = {
+  birdwatching: '/experiencias',
+  waterfalls: '/experiencias',
+  night: '/experiencias',
+  volunteering: '/experiencias',
 }
 
 function SectionHeader({
@@ -191,21 +196,22 @@ export default function Home() {
             <p className="font-display font-semibold text-xl lg:text-2xl text-wp-yellow-light mb-7">
               {content.hero.headline}
             </p>
-            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 max-w-3xl">
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 max-w-3xl">
               {content.hero.activities.map((activity) => {
                 const Icon = HERO_ACTIVITY_ICONS[activity.key]
                 return (
-                  <div
+                  <Link
                     key={activity.key}
-                    className="flex flex-col items-center gap-2.5 text-center sm:items-start sm:text-left"
+                    to={HERO_ACTIVITY_LINKS[activity.key]}
+                    className="group flex flex-col items-center gap-2.5 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-wp-yellow focus-visible:ring-offset-4 focus-visible:ring-offset-wp-forest rounded-sm"
                   >
-                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-wp-yellow">
-                      <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/5 text-wp-yellow transition-colors duration-200 group-hover:border-wp-yellow group-hover:bg-wp-yellow group-hover:text-wp-forest">
+                      <Icon size={21} strokeWidth={1.5} aria-hidden="true" />
                     </span>
-                    <span className="font-display text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/85">
+                    <span className="font-display text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/85 transition-colors duration-200 group-hover:text-white">
                       {activity.label}
                     </span>
-                  </div>
+                  </Link>
                 )
               })}
             </div>

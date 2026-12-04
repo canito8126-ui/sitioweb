@@ -6,10 +6,9 @@
 export type HomeLang = 'en' | 'es' | 'fr' | 'de'
 
 export type HeroActivityKey =
+  | 'birdwatching'
   | 'waterfalls'
-  | 'wildlife'
   | 'night'
-  | 'photography'
   | 'volunteering'
 
 export interface HeroActivity {
@@ -158,11 +157,10 @@ const en: HomeContent = {
     h1: 'Things to Do in Bajos del Toro, Costa Rica',
     headline: 'Discover Bajos del Toro with Local Naturalist Guides',
     activities: [
-      { key: 'waterfalls', label: 'Waterfall hikes' },
-      { key: 'wildlife', label: 'Wildlife & birds' },
+      { key: 'birdwatching', label: 'Birdwatching' },
+      { key: 'waterfalls', label: 'Waterfall Hikes' },
       { key: 'night', label: 'Night walks' },
-      { key: 'photography', label: 'Photo tours' },
-      { key: 'volunteering', label: 'Park volunteering' },
+      { key: 'volunteering', label: 'National Park Volunteering' },
     ],
     interpretationNote:
       'Every experience is led with local naturalist interpretation.',
@@ -479,11 +477,10 @@ const es: HomeContent = {
     h1: 'Cosas que hacer en Bajos del Toro, Costa Rica',
     headline: 'Descubre Bajos del Toro con guías naturalistas locales',
     activities: [
+      { key: 'birdwatching', label: 'Avistamiento de aves' },
       { key: 'waterfalls', label: 'Caminatas a cataratas' },
-      { key: 'wildlife', label: 'Fauna y aves' },
       { key: 'night', label: 'Caminatas nocturnas' },
-      { key: 'photography', label: 'Tours de foto' },
-      { key: 'volunteering', label: 'Voluntariado' },
+      { key: 'volunteering', label: 'Voluntariado en el parque nacional' },
     ],
     interpretationNote:
       'Todas las experiencias incluyen interpretación naturalista local.',
@@ -800,11 +797,10 @@ const fr: HomeContent = {
     h1: 'Que faire à Bajos del Toro, Costa Rica',
     headline: 'Découvrez Bajos del Toro avec des guides naturalistes locaux',
     activities: [
-      { key: 'waterfalls', label: 'Randonnées cascades' },
-      { key: 'wildlife', label: 'Faune & oiseaux' },
+      { key: 'birdwatching', label: 'Observation des oiseaux' },
+      { key: 'waterfalls', label: 'Randonnées aux cascades' },
       { key: 'night', label: 'Marches nocturnes' },
-      { key: 'photography', label: 'Tours photo' },
-      { key: 'volunteering', label: 'Bénévolat' },
+      { key: 'volunteering', label: 'Bénévolat dans le parc national' },
     ],
     interpretationNote:
       'Chaque expérience est guidée avec une interprétation naturaliste locale.',
@@ -1121,11 +1117,10 @@ const de: HomeContent = {
     h1: 'Dinge, die man in Bajos del Toro, Costa Rica, tun kann',
     headline: 'Entdecken Sie Bajos del Toro mit lokalen Naturführern',
     activities: [
-      { key: 'waterfalls', label: 'Wasserfallwandern' },
-      { key: 'wildlife', label: 'Tiere & Vögel' },
+      { key: 'birdwatching', label: 'Vogelbeobachtung' },
+      { key: 'waterfalls', label: 'Wasserfallwanderungen' },
       { key: 'night', label: 'Nachtwanderungen' },
-      { key: 'photography', label: 'Fototouren' },
-      { key: 'volunteering', label: 'Ehrenamt im Park' },
+      { key: 'volunteering', label: 'Freiwilligenarbeit im Nationalpark' },
     ],
     interpretationNote:
       'Jedes Erlebnis wird mit lokaler naturkundlicher Interpretation begleitet.',
