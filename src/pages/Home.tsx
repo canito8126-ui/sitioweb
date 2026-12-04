@@ -3,21 +3,40 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import {
   ArrowRight,
-  MapPin,
+  Binoculars,
+  Camera,
   Clock,
-  Users,
-  Leaf,
   Compass,
+  HandHeart,
+  Leaf,
+  MapPin,
+  MoonStar,
+  Users,
+  Waves,
 } from 'lucide-react'
+import type { LucideIcon } from 'lucide-react'
 import useSeo from '../hooks/useSeo'
 import JsonLd from '../components/JsonLd'
 import ReviewWidgets from '../components/ReviewWidgets'
 import { EXPERIENCE_PRICES } from '../data/experiencePrices'
-import { HOME_CONTENT, resolveHomeLang, type ActivityCard } from '../data/homeContent'
+import {
+  HOME_CONTENT,
+  resolveHomeLang,
+  type ActivityCard,
+  type HeroActivityKey,
+} from '../data/homeContent'
 import { getTourBySlug, getTourCopy } from '../data/tours'
 
 const WHATSAPP_URL = 'https://wa.me/50689857750'
 const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
+
+const HERO_ACTIVITY_ICONS: Record<HeroActivityKey, LucideIcon> = {
+  waterfalls: Waves,
+  wildlife: Binoculars,
+  night: MoonStar,
+  photography: Camera,
+  volunteering: HandHeart,
+}
 
 function SectionHeader({
   eyebrow,
@@ -172,7 +191,28 @@ export default function Home() {
             <p className="font-display font-semibold text-xl lg:text-2xl text-wp-yellow-light mb-7">
               {content.hero.headline}
             </p>
-            <Paragraphs items={content.hero.copy} light />
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-5 max-w-3xl">
+              {content.hero.activities.map((activity) => {
+                const Icon = HERO_ACTIVITY_ICONS[activity.key]
+                return (
+                  <div
+                    key={activity.key}
+                    className="flex flex-col items-center gap-2.5 text-center sm:items-start sm:text-left"
+                  >
+                    <span className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/5 text-wp-yellow">
+                      <Icon size={20} strokeWidth={1.5} aria-hidden="true" />
+                    </span>
+                    <span className="font-display text-[11px] font-semibold uppercase leading-snug tracking-[0.12em] text-white/85">
+                      {activity.label}
+                    </span>
+                  </div>
+                )
+              })}
+            </div>
+            <p className="mt-6 flex items-center gap-2 text-xs text-white/60">
+              <Leaf size={14} className="text-wp-yellow shrink-0" aria-hidden="true" />
+              {content.hero.interpretationNote}
+            </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-9">
               <Link to="/experiencias" className="btn-primary inline-flex items-center justify-center gap-2">
                 {content.hero.primaryCta}
