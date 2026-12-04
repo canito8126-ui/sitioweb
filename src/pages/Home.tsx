@@ -97,7 +97,7 @@ export default function Home() {
   useSeo({
     title: content.seo.title,
     description: content.seo.description,
-    image: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
+    image: 'https://wildpath.lat/images/hero-1.jpeg',
     canonicalPath: '/',
   })
 
@@ -115,7 +115,7 @@ export default function Home() {
           isPartOf: { '@id': 'https://wildpath.lat/#website' },
           primaryImageOfPage: {
             '@type': 'ImageObject',
-            url: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
+            url: 'https://wildpath.lat/images/hero-1.jpeg',
           },
           about: {
             '@type': 'Place',
@@ -154,7 +154,7 @@ export default function Home() {
       <section className="relative flex items-center overflow-hidden bg-wp-forest pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div className="absolute inset-0">
           <img
-            src="/images/hero_cloud_forest.jpg"
+            src="/images/hero-1.jpeg"
             alt={content.hero.imageAlt}
             fetchPriority="high"
             decoding="async"

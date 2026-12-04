@@ -19,7 +19,7 @@ export function getHead(url: string): PrerenderHead {
     return {
       title: HOME_CONTENT.en.seo.title,
       description: HOME_CONTENT.en.seo.description,
-      image: 'https://wildpath.lat/images/hero_cloud_forest.jpg',
+      image: 'https://wildpath.lat/images/hero-1.jpeg',
       imageAlt: HOME_CONTENT.en.hero.imageAlt,
       canonical: 'https://wildpath.lat/',
     }

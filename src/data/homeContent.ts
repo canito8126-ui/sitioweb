@@ -116,7 +116,7 @@ export interface HomeContent {
 }
 
 const IMAGES = {
-  hero: '/images/hero_cloud_forest.jpg',
+  hero: '/images/hero-1.jpeg',
   blueFalls: '/images/blue-falls-costa-rica-card.jpg',
   vueltaCard: '/images/vuelta-del-canon-card.jpg',
   catarata: '/images/gal-catarata.jpg',
