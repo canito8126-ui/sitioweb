@@ -96,7 +96,7 @@ export default function BlogPost() {
         
         <Link 
           to="/blog"
-          className="absolute top-6 left-6 text-white flex items-center gap-2 hover:text-wp-yellow transition-colors"
+          className="absolute top-6 left-6 text-white flex items-center gap-2 hover:text-wp-gold transition-colors"
         >
           <ArrowLeft size={20} />
           {t('pages.blogPost.backToBlog')}
@@ -106,7 +106,7 @@ export default function BlogPost() {
       <article className="py-16 lg:py-24 px-6 lg:px-12 bg-wp-cream">
         <div className="max-w-3xl mx-auto">
           <div className="flex flex-wrap items-center gap-4 mb-6">
-            <span className="bg-wp-yellow text-white text-sm px-4 py-1">
+            <span className="bg-wp-yellow on-gold text-sm px-4 py-1">
               {post.category}
             </span>
             <span className="text-graytext text-sm flex items-center gap-1">
@@ -146,7 +146,7 @@ export default function BlogPost() {
                 <Link
                   key={tag}
                   to={`/blog?tag=${encodeURIComponent(tag)}`}
-                  className="bg-wp-cream text-wp-forest text-sm px-3 py-1 border border-wp-forest/20 hover:bg-wp-yellow hover:text-white transition-colors"
+                  className="bg-wp-cream text-wp-forest text-sm px-3 py-1 border border-wp-forest/20 hover:bg-wp-yellow hover:text-[#1B3A20] transition-colors"
                 >
                   #{tag}
                 </Link>

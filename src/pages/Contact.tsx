@@ -84,7 +84,7 @@ export default function Contact() {
                   className="flex items-center gap-4 p-4 bg-white shadow-card hover:shadow-hover transition-shadow group"
                 >
                   <div className="w-14 h-14 bg-wp-yellow flex items-center justify-center flex-shrink-0">
-                    <Phone size={28} className="text-white" />
+                    <Phone size={28} className="text-[#1B3A20]" />
                   </div>
                   <div>
                     <p className="font-display font-semibold text-wp-forest group-hover:text-wp-yellow transition-colors">
@@ -236,7 +236,7 @@ export default function Contact() {
                   </div>
                   <button
                     type="submit"
-                    className="w-full rounded-full bg-wp-forest px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white shadow-card transition duration-200 hover:bg-wp-yellow hover:text-wp-forest"
+                    className="w-full rounded-full bg-wp-forest px-6 py-4 text-sm font-semibold uppercase tracking-[0.12em] text-white shadow-card transition duration-200 hover:bg-wp-yellow hover:text-[#1B3A20]"
                   >
                     {t('pages.contact.formButton')}
                   </button>

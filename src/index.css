@@ -6,34 +6,65 @@
 
 @layer base {
   :root {
-    /* Wild Path Brand Colors from Logo */
-    --wp-green: 132 165 110;
-    --wp-green-dark: 85 120 70;
-    --wp-yellow: 212 175 55;
-    --wp-yellow-light: 240 210 120;
+    /* Wild Path Brand Colors */
+    --wp-green: 86 163 111;
+    --wp-green-dark: 45 105 52;
+    --wp-yellow: 234 212 76;
+    --wp-yellow-light: 242 230 139;
     --wp-cream: 250 248 244;
-    --wp-forest: 35 55 40;
-    
-    --background: 45 20% 97%;
-    --foreground: 0 0% 7%;
-    --card: 45 20% 97%;
-    --card-foreground: 0 0% 7%;
-    --popover: 45 20% 97%;
-    --popover-foreground: 0 0% 7%;
-    --primary: 0 0% 7%;
-    --primary-foreground: 45 20% 97%;
-    --secondary: 100 25% 25%;
-    --secondary-foreground: 45 20% 97%;
-    --muted: 45 15% 92%;
-    --muted-foreground: 0 0% 43%;
-    --accent: 45 60% 52%;
-    --accent-foreground: 0 0% 100%;
+    --wp-forest: 45 105 52;
+
+    --background: 40 33% 98%;
+    --foreground: 140 22% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 140 22% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 140 22% 10%;
+    --primary: 130 40% 29%;
+    --primary-foreground: 40 33% 98%;
+    --secondary: 63 51% 38%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 45 20% 94%;
+    --muted-foreground: 105 5% 38%;
+    --accent: 50 78% 61%;
+    --accent-foreground: 130 35% 15%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 85%;
-    --input: 0 0% 85%;
-    --ring: 45 60% 52%;
+    --border: 60 8% 86%;
+    --input: 60 8% 78%;
+    --ring: 130 40% 35%;
     --radius: 0px;
+    color-scheme: light;
+  }
+
+  .dark {
+    --wp-green: 86 163 111;
+    --wp-green-dark: 45 105 52;
+    --wp-yellow: 234 212 76;
+    --wp-yellow-light: 242 230 139;
+    --wp-cream: 11 23 16;
+    --wp-forest: 45 105 52;
+
+    --background: 138 30% 6%;
+    --foreground: 100 30% 94%;
+    --card: 140 22% 9%;
+    --card-foreground: 100 30% 94%;
+    --popover: 140 22% 9%;
+    --popover-foreground: 100 30% 94%;
+    --primary: 50 78% 61%;
+    --primary-foreground: 130 35% 12%;
+    --secondary: 130 40% 29%;
+    --secondary-foreground: 40 33% 98%;
+    --muted: 140 18% 14%;
+    --muted-foreground: 100 10% 68%;
+    --accent: 50 78% 61%;
+    --accent-foreground: 130 35% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 140 15% 18%;
+    --input: 140 15% 22%;
+    --ring: 50 78% 61%;
+    color-scheme: dark;
   }
 }
 
@@ -48,6 +79,7 @@
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
     overflow-x: hidden;
+    transition: background-color 0.25s ease, color 0.25s ease;
   }
 }
 
@@ -116,27 +148,111 @@
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
-/* Button styles - Updated with brand colors */
+/* Button styles */
 .btn-primary {
   @apply px-8 py-4 font-display font-semibold text-sm tracking-wide transition-all duration-300;
-  background-color: #D4AF37;
-  color: white;
+  background-color: #2D6934;
+  color: #FAF8F4;
+  box-shadow: 0 10px 24px rgba(45, 105, 52, 0.18);
 }
 
 .btn-primary:hover {
-  background-color: #B8942E;
+  background-color: #245A2B;
+  color: #FFFFFF;
   transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(45, 105, 52, 0.26);
+}
+
+/* Primary CTAs on dark imagery and in dark mode use the golden accent */
+.bg-wp-forest .btn-primary,
+.mobile-menu-bg .btn-primary,
+.dark .btn-primary {
+  background-color: #EAD44C;
+  color: #1B3A20;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+}
+
+.bg-wp-forest .btn-primary:hover,
+.mobile-menu-bg .btn-primary:hover,
+.dark .btn-primary:hover,
+.btn-on-dark:hover {
+  background-color: #DDE673;
+  color: #1B3A20;
+}
+
+.btn-on-dark {
+  background-color: #EAD44C;
+  color: #1B3A20;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
 }
 
 .btn-secondary {
   @apply px-8 py-4 font-display font-semibold text-sm tracking-wide transition-all duration-300;
-  background-color: #84A56E;
-  color: white;
+  background-color: transparent;
+  color: #2D6934;
+  border: 1px solid rgba(45, 105, 52, 0.55);
 }
 
 .btn-secondary:hover {
-  background-color: #6B8E5E;
+  background-color: #2D6934;
+  color: #FAF8F4;
   transform: translateY(-2px);
+}
+
+.dark .btn-secondary {
+  color: #EAD44C;
+  border-color: rgba(234, 212, 76, 0.55);
+}
+
+.dark .btn-secondary:hover {
+  background-color: #EAD44C;
+  color: #1B3A20;
+}
+
+/* Content that always sits on a golden surface needs dark, high-contrast text */
+.on-gold {
+  color: #1B3A20;
+}
+
+/* Golden text needs a deeper gold tone on light surfaces to stay readable */
+.text-wp-yellow {
+  color: #75650F;
+}
+
+.bg-wp-forest .text-wp-yellow,
+.mobile-menu-bg .text-wp-yellow {
+  color: #F0DD5F;
+}
+
+.dark .text-wp-yellow {
+  color: #EAD44C;
+}
+
+/* Hovering onto gold always needs dark content, in both modes */
+.hover\:bg-wp-yellow:hover {
+  color: #1B3A20;
+}
+
+.group:hover .group-hover\:bg-wp-yellow {
+  color: #1B3A20;
+}
+
+/* Hover text uses the deeper olive on light surfaces, gold on dark ones */
+.hover\:text-wp-yellow:hover,
+.group:hover .group-hover\:text-wp-yellow {
+  color: #75650F;
+}
+
+.bg-wp-forest .hover\:text-wp-yellow:hover,
+.bg-wp-forest .group:hover .group-hover\:text-wp-yellow,
+.mobile-menu-bg .hover\:text-wp-yellow:hover,
+.mobile-menu-bg .group:hover .group-hover\:text-wp-yellow {
+  color: #F0DD5F;
+}
+
+.dark .hover\:text-wp-yellow:hover,
+.dark .group:hover .group-hover\:text-wp-yellow {
+  color: #EAD44C;
 }
 
 /* Link underline animation */
@@ -186,38 +302,76 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #557846;
+  background: #8B912F;
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3D5A32;
+  background: #2D6934;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #0B1710;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: #5F7A4A;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #EAD44C;
 }
 
 /* Form styles */
 input, textarea, select {
   @apply bg-transparent border-b py-3 px-0 focus:outline-none transition-colors;
-  border-color: #111;
+  border-color: rgba(45, 105, 52, 0.45);
 }
 
 input:focus, textarea:focus, select:focus {
-  border-color: #D4AF37;
+  border-color: #8B912F;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  border-color: rgba(250, 248, 244, 0.3);
+  color: #F0F4EC;
+}
+
+.dark input:focus,
+.dark textarea:focus,
+.dark select:focus {
+  border-color: #EAD44C;
 }
 
 /* Checkbox styles */
 .checkbox-custom {
   @apply w-5 h-5 border rounded-none appearance-none cursor-pointer relative;
-  border-color: #111;
+  border-color: rgba(45, 105, 52, 0.5);
 }
 
 .checkbox-custom:checked {
-  background-color: #D4AF37;
-  border-color: #D4AF37;
+  background-color: #2D6934;
+  border-color: #2D6934;
 }
 
 .checkbox-custom:checked::after {
   content: '✓';
   @apply absolute inset-0 flex items-center justify-center text-white text-sm;
+}
+
+.dark .checkbox-custom {
+  border-color: rgba(250, 248, 244, 0.4);
+}
+
+.dark .checkbox-custom:checked {
+  background-color: #EAD44C;
+  border-color: #EAD44C;
+}
+
+.dark .checkbox-custom:checked::after {
+  color: #1B3A20;
 }
 
 /* Language selector */
@@ -231,25 +385,40 @@ input:focus, textarea:focus, select:focus {
 
 .lang-selector button.active {
   @apply font-bold;
-  color: #D4AF37;
+  color: #75650F;
+}
+
+.dark .lang-selector button.active {
+  color: #EAD44C;
 }
 
 /* Map styles */
 .province-path {
   @apply cursor-pointer transition-all duration-300;
-  fill: #84A56E;
-  stroke: #557846;
+  fill: #56A36F;
+  stroke: #2D6934;
   stroke-width: 1;
 }
 
 .province-path:hover {
-  fill: #D4AF37;
+  fill: #EAD44C;
 }
 
 .province-path.selected {
-  fill: #D4AF37;
-  stroke: #B8942E;
+  fill: #EAD44C;
+  stroke: #8B912F;
   stroke-width: 2;
+}
+
+.dark .province-path {
+  fill: #2D6934;
+  stroke: #56A36F;
+}
+
+.dark .province-path:hover,
+.dark .province-path.selected {
+  fill: #EAD44C;
+  stroke: #DDE673;
 }
 
 /* Package card */
@@ -279,6 +448,11 @@ input:focus, textarea:focus, select:focus {
   @apply bg-white rounded-lg shadow-lg p-4;
 }
 
+.dark .review-widget {
+  background-color: #13231A;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
   * {
@@ -289,9 +463,143 @@ input:focus, textarea:focus, select:focus {
 
 /* Mobile menu backdrop fix (adds -webkit- prefix for iOS and a fallback color) */
 .mobile-menu-bg {
-  background-color: rgba(35,55,40,0.98);
+  background-color: rgba(14, 34, 19, 0.98);
   -webkit-backdrop-filter: blur(8px);
   backdrop-filter: blur(8px);
   transform: translateZ(0);
   will-change: backdrop-filter;
+}
+
+/* ---------------------------------------------------------------------------
+   Dark mode surface + typography overrides
+   The site uses a small set of shared utilities for surfaces, so these
+   overrides keep every page consistent without duplicating dark: variants.
+   Glass utilities such as bg-white/5 are intentionally left untouched.
+--------------------------------------------------------------------------- */
+.dark body {
+  background-color: #0B1710;
+  color: #F0F4EC;
+}
+
+.dark .bg-wp-cream {
+  background-color: #0B1710;
+}
+
+.dark .bg-white {
+  background-color: #13231A;
+}
+
+.dark .bg-wp-forest {
+  background-color: #0E2213;
+}
+
+.dark .bg-white\/95 {
+  background-color: rgba(11, 23, 16, 0.92);
+}
+
+.dark .bg-white\/90 {
+  background-color: rgba(250, 248, 244, 0.92);
+  color: #1B3A20;
+}
+
+.dark .text-wp-forest,
+.dark .text-wp-forest\/80,
+.dark .text-wp-forest\/70,
+.dark .text-wp-forest\/60 {
+  color: #EAF2E6;
+}
+
+.dark .text-graytext,
+.dark .text-graytext\/80,
+.dark .text-graytext\/70,
+.dark .text-graytext\/60 {
+  color: #A9B8AA;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-500 {
+  color: #CBD6CB;
+}
+
+.dark .text-gray-400 {
+  color: #8E9C90;
+}
+
+.dark .border-wp-forest\/10,
+.dark .border-wp-forest\/20,
+.dark .border-wp-forest\/25,
+.dark .border-wp-forest\/30 {
+  border-color: rgba(234, 242, 230, 0.14);
+}
+
+.dark .border-gray-100,
+.dark .border-gray-200 {
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.dark .shadow-card {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38);
+}
+
+.dark .shadow-hover {
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.48);
+}
+
+.dark .grain-overlay {
+  opacity: 0.03;
+  mix-blend-mode: screen;
+}
+
+.dark ::selection {
+  background-color: rgba(234, 212, 76, 0.85);
+  color: #1B3A20;
+}
+
+.dark .bg-wp-yellow {
+  color: #1B3A20;
+}
+
+/* Keep light-mode glass panels readable over dark imagery */
+.dark .mobile-menu-bg {
+  background-color: rgba(8, 18, 11, 0.98);
+}
+
+/* Blog article typography */
+.dark .blog-content {
+  color: #DDE7DB;
+}
+
+.dark .blog-content h2,
+.dark .blog-content hr,
+.dark .blog-content th,
+.dark .blog-content td {
+  border-color: rgba(234, 242, 230, 0.15);
+}
+
+.dark .blog-content a {
+  color: #EAD44C;
+}
+
+.dark .blog-content blockquote {
+  border-color: #8B912F;
+  color: #A9B8AA;
+}
+
+.dark .blog-content th {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.dark .blog-content pre {
+  background-color: #07110A;
+  color: #EAF2E6;
+}
+
+.dark .blog-content code {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #F2E68B;
 }

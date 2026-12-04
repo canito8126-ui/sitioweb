@@ -147,14 +147,14 @@ const IMAGES = {
 
 const en: HomeContent = {
   seo: {
-    title: 'Things to Do in Bajos del Toro, Costa Rica | Wild Path',
+    title: 'Experience the Wild Side of Costa Rica | Wild Path',
     description:
       'Discover waterfalls, cloud forest hikes, birdwatching and wildlife in Bajos del Toro, Costa Rica. Explore with local naturalist guides at Wild Path Costa Rica.',
     imageAlt: 'Cloud forest in Bajos del Toro, Costa Rica',
   },
   hero: {
     eyebrow: 'BAJOS DEL TORO, ALAJUELA · COSTA RICA',
-    h1: 'Things to Do in Bajos del Toro, Costa Rica',
+    h1: 'Experience the Wild Side of Costa Rica',
     headline: 'Discover Bajos del Toro with Local Naturalist Guides',
     activities: [
       { key: 'birdwatching', label: 'Birdwatching' },
@@ -467,14 +467,14 @@ const en: HomeContent = {
 
 const es: HomeContent = {
   seo: {
-    title: 'Cosas que hacer en Bajos del Toro, Costa Rica | Wild Path',
+    title: 'Vive el lado salvaje de Costa Rica | Wild Path',
     description:
       'Descubre cataratas, caminatas en bosque nublado, avistamiento de aves y vida silvestre en Bajos del Toro, Costa Rica. Explora con guías naturalistas locales de Wild Path.',
     imageAlt: 'Bosque nublado en Bajos del Toro, Costa Rica',
   },
   hero: {
     eyebrow: 'BAJOS DEL TORO, ALAJUELA · COSTA RICA',
-    h1: 'Cosas que hacer en Bajos del Toro, Costa Rica',
+    h1: 'Vive el lado salvaje de Costa Rica',
     headline: 'Descubre Bajos del Toro con guías naturalistas locales',
     activities: [
       { key: 'birdwatching', label: 'Avistamiento de aves' },
@@ -787,14 +787,14 @@ const es: HomeContent = {
 
 const fr: HomeContent = {
   seo: {
-    title: 'Que faire à Bajos del Toro, Costa Rica | Wild Path',
+    title: 'Vivez le côté sauvage du Costa Rica | Wild Path',
     description:
       'Découvrez cascades, randonnées en forêt de nuage, observation des oiseaux et faune à Bajos del Toro, Costa Rica, avec les guides naturalistes locaux de Wild Path.',
     imageAlt: 'Forêt de nuage à Bajos del Toro, Costa Rica',
   },
   hero: {
     eyebrow: 'BAJOS DEL TORO, ALAJUELA · COSTA RICA',
-    h1: 'Que faire à Bajos del Toro, Costa Rica',
+    h1: 'Vivez le côté sauvage du Costa Rica',
     headline: 'Découvrez Bajos del Toro avec des guides naturalistes locaux',
     activities: [
       { key: 'birdwatching', label: 'Observation des oiseaux' },
@@ -1107,14 +1107,14 @@ const fr: HomeContent = {
 
 const de: HomeContent = {
   seo: {
-    title: 'Dinge, die man in Bajos del Toro, Costa Rica, tun kann | Wild Path',
+    title: 'Erlebe die wilde Seite Costa Ricas | Wild Path',
     description:
       'Entdecken Sie Wasserfälle, Wanderungen im Nebelwald, Vogelbeobachtung und Tierwelt in Bajos del Toro, Costa Rica – mit lokalen Naturführern von Wild Path.',
     imageAlt: 'Nebelwald in Bajos del Toro, Costa Rica',
   },
   hero: {
     eyebrow: 'BAJOS DEL TORO, ALAJUELA · COSTA RICA',
-    h1: 'Dinge, die man in Bajos del Toro, Costa Rica, tun kann',
+    h1: 'Erlebe die wilde Seite Costa Ricas',
     headline: 'Entdecken Sie Bajos del Toro mit lokalen Naturführern',
     activities: [
       { key: 'birdwatching', label: 'Vogelbeobachtung' },

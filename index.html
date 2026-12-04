@@ -9,7 +9,7 @@
     <meta name="robots" content="index, follow" />
 
     <!-- Primary Meta Tags -->
-    <title>Things to Do in Bajos del Toro, Costa Rica | Wild Path</title>
+    <title>Experience the Wild Side of Costa Rica | Wild Path</title>
     <meta name="description" content="Discover waterfalls, cloud forest hikes, birdwatching and wildlife in Bajos del Toro, Costa Rica. Explore with local naturalist guides at Wild Path Costa Rica." />
     <meta name="author" content="Wild Path Costa Rica" />
     <link rel="canonical" href="https://wildpath.lat/" />
@@ -22,7 +22,7 @@
     <!-- Open Graph (Facebook, WhatsApp, LinkedIn) -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://wildpath.lat/" />
-    <meta property="og:title" content="Things to Do in Bajos del Toro, Costa Rica | Wild Path" />
+    <meta property="og:title" content="Experience the Wild Side of Costa Rica | Wild Path" />
     <meta property="og:description" content="Discover waterfalls, cloud forest hikes, birdwatching and wildlife in Bajos del Toro, Costa Rica. Explore with local naturalist guides at Wild Path Costa Rica." />
     <meta property="og:image" content="https://wildpath.lat/images/hero-1.jpeg" />
     <meta property="og:image:alt" content="Cloud forest in Bajos del Toro, Costa Rica" />
@@ -31,7 +31,7 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Things to Do in Bajos del Toro, Costa Rica | Wild Path" />
+    <meta name="twitter:title" content="Experience the Wild Side of Costa Rica | Wild Path" />
     <meta name="twitter:description" content="Discover waterfalls, cloud forest hikes, birdwatching and wildlife in Bajos del Toro, Costa Rica. Explore with local naturalist guides at Wild Path Costa Rica." />
     <meta name="twitter:image" content="https://wildpath.lat/images/hero-1.jpeg" />
 
@@ -41,6 +41,19 @@
     <meta property="og:locale:alternate" content="de_DE" />
 
     <link rel="icon" type="image/x-icon" href="/images/favicon.ico" />
+
+    <!-- Apply the saved theme before first paint to avoid a flash of light mode -->
+    <script>
+      (function () {
+        try {
+          if (window.localStorage.getItem('theme') === 'dark') {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (error) {
+          /* localStorage unavailable */
+        }
+      })();
+    </script>
 
     <!-- Sitewide structured data: factual details already published on this website -->
     <script type="application/ld+json">

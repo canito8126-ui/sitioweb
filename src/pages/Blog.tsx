@@ -106,7 +106,7 @@ export default function Blog() {
             </div>
             <div>
               <div className="flex items-center gap-3 mb-4">
-                <span className="bg-wp-yellow text-white text-xs px-3 py-1">
+                <span className="bg-wp-yellow on-gold text-xs px-3 py-1">
                   {featuredPost.category}
                 </span>
                 <span className="text-graytext text-sm flex items-center gap-1">
@@ -177,7 +177,7 @@ export default function Blog() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4">
-                    <span className="bg-wp-yellow text-white text-xs px-3 py-1">
+                    <span className="bg-wp-yellow on-gold text-xs px-3 py-1">
                       {post.category}
                     </span>
                   </div>

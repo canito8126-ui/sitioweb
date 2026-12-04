@@ -1,6 +1,7 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { useTranslation } from 'react-i18next'
+import ThemeToggle from './ThemeToggle'
 import { 
   Phone, 
   Mail, 
@@ -102,7 +103,9 @@ export default function Layout() {
                 to={link.path}
                 className={`text-sm font-medium transition-colors ${
                   isActive(link.path)
-                    ? 'text-wp-yellow'
+                    ? useLightHeader
+                      ? 'text-wp-yellow'
+                      : 'text-wp-gold'
                     : (useLightHeader
                         ? 'text-wp-forest/80 hover:text-wp-forest'
                         : 'text-white/80 hover:text-white')
@@ -114,7 +117,9 @@ export default function Layout() {
           </div>
 
           {/* Right Section */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2.5 sm:gap-4">
+            <ThemeToggle inverted={!useLightHeader} />
+
             {/* Language Selector */}
             <div className="relative">
               <button
@@ -132,7 +137,7 @@ export default function Layout() {
               </button>
 
               {showLangMenu && (
-                <div className="absolute right-0 mt-2 w-36 rounded-lg border border-black/10 bg-white/95 p-2 shadow-lg backdrop-blur-sm">
+                <div className="absolute right-0 mt-2 w-36 rounded-lg border border-black/10 bg-white/95 p-2 shadow-lg backdrop-blur-sm dark:border-white/10">
                   {languageOptions.map(opt => (
                     <button
                       key={opt.code}
@@ -152,7 +157,7 @@ export default function Layout() {
             {/* CTA Button Desktop */}
             <Link 
               to="/contacto"
-              className="hidden lg:block btn-primary text-xs py-3 px-5"
+              className={`hidden lg:block btn-primary text-xs py-3 px-5 ${!useLightHeader ? 'btn-on-dark' : ''}`}
             >
               {t('nav.cta')}
             </Link>
@@ -253,7 +258,7 @@ export default function Layout() {
         {/* Phone */}
         <a
           href="tel:+50689857750"
-          className="w-12 h-12 bg-wp-yellow rounded-full flex items-center justify-center text-white shadow-lg hover:scale-110 transition-transform"
+          className="w-12 h-12 bg-wp-yellow rounded-full flex items-center justify-center text-[#1B3A20] shadow-lg hover:scale-110 transition-transform"
           aria-label="Llamar"
         >
           <Phone size={20} />

@@ -438,10 +438,10 @@ const ReviewWidgets = () => {
                   {t('reviews.tripadvisor')}
                 </h3>
                 <div className="flex items-center gap-1">
-                  <span className="text-[#00AF87] font-bold">5.0</span>
+                  <span className="text-[#007A60] dark:text-[#00AF87] font-bold">5.0</span>
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
-                      <svg key={i} className="w-3.5 h-3.5 text-[#00AF87] fill-current" viewBox="0 0 20 20">
+                      <svg key={i} className="w-3.5 h-3.5 text-[#007A60] fill-current dark:text-[#00AF87]" viewBox="0 0 20 20">
                         <path d="M10 15l-5.878 3.09 1.123-6.545L.489 6.91l6.572-.955L10 0l2.939 5.955 6.572.955-4.756 4.635 1.123 6.545z"/>
                       </svg>
                     ))}
@@ -456,7 +456,7 @@ const ReviewWidgets = () => {
                 <div key={index} className="border-b border-gray-100 pb-4 mb-4 last:border-0 last:pb-0">
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-8 h-8 bg-[#00AF87]/10 rounded-full flex items-center justify-center">
-                      <span className="text-[#00AF87] font-bold text-sm">
+                      <span className="text-[#007A60] dark:text-[#00AF87] font-bold text-sm">
                         {review.name.charAt(0)}
                       </span>
                     </div>
@@ -487,7 +487,7 @@ const ReviewWidgets = () => {
               href="https://www.tripadvisor.co/Attraction_Review-g1048263-d25322418-Reviews-Wild_Path_Costa_Rica-Bajos_del_Toro_Province_of_Alajuela.html"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-[#00AF87] font-medium text-sm mt-4 hover:underline"
+              className="inline-flex items-center gap-2 text-[#007A60] dark:text-[#00AF87] font-medium text-sm mt-4 hover:underline"
             >
               {locale === 'en' ? 'View all TripAdvisor reviews' : 'Ver todas las reseñas'}
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

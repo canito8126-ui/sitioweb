@@ -161,7 +161,7 @@ export default function Inspiration() {
                   </div>
 
                   {/* Duration Badge */}
-                  <div className="absolute top-4 right-4 bg-wp-yellow text-white px-3 py-1 text-sm font-medium">
+                  <div className="absolute top-4 right-4 bg-wp-yellow on-gold px-3 py-1 text-sm font-medium">
                     <Clock size={14} className="inline mr-1" />
                     {pkg.duration}
                   </div>

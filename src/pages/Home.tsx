@@ -516,7 +516,7 @@ export default function Home() {
       </section>
 
       {/* 10. FINAL CTA */}
-      <section className="relative py-20 lg:py-28 px-6 lg:px-12 overflow-hidden">
+      <section className="relative py-20 lg:py-28 px-6 lg:px-12 overflow-hidden bg-wp-forest">
         <div className="absolute inset-0">
           <img
             src="/images/cta-naturaleza.jpg"

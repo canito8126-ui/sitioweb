@@ -209,7 +209,7 @@ export const es: BlogPostData = {
       <p><strong>¿Quieres explorar Costa Rica con expertos locales?</strong> Hablemos sobre cómo hacer tu viaje aún más especial.</p>
       
       <div style="text-align: center; margin: 40px 0;">
-        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2d7a3e; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
+        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2D6934; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
           Reserva Tu Aventura Ahora
         </a>
       </div>
@@ -429,7 +429,7 @@ export const en: BlogPostData = {
       <p><strong>Ready to explore Costa Rica with local experts?</strong> Let's talk about making your trip even more special.</p>
       
       <div style="text-align: center; margin: 40px 0;">
-        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2d7a3e; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
+        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2D6934; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">
           Book Your Adventure Today
         </a>
       </div>
@@ -541,7 +541,7 @@ export const fr: BlogPostData = {
       <p>Cet itinéraire de 7 jours est idéal, mais chaque voyageur est unique. Chez Wild Path Costa Rica, nous personnalisons les expériences afin que votre aventure corresponde exactement à vos rêves.</p>
       <p><strong>Envie d’explorer le Costa Rica avec des experts locaux ?</strong> Parlons de la façon de rendre votre voyage encore plus spécial.</p>
       <div style="text-align: center; margin: 40px 0;">
-        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2d7a3e; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Réservez votre aventure maintenant</a>
+        <a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2D6934; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Réservez votre aventure maintenant</a>
       </div>
     </article>
   `,
@@ -630,7 +630,7 @@ export const de: BlogPostData = {
       <h2>Kontaktieren Sie Wild Path, um Ihre Reise individuell zu gestalten</h2>
       <p>Diese 7-Tage-Route ist ideal, aber jeder Reisende ist anders. Bei Wild Path Costa Rica gestalten wir Erlebnisse so, dass Ihr Abenteuer genau Ihren Vorstellungen entspricht.</p>
       <p><strong>Möchten Sie Costa Rica mit lokalen Experten erkunden?</strong> Lassen Sie uns darüber sprechen, wie Ihre Reise noch besonderer wird.</p>
-      <div style="text-align: center; margin: 40px 0;"><a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2d7a3e; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Buchen Sie jetzt Ihr Abenteuer</a></div>
+      <div style="text-align: center; margin: 40px 0;"><a class="button" href="/contacto" style="display: inline-block; padding: 15px 40px; background-color: #2D6934; color: white; text-decoration: none; border-radius: 5px; font-weight: bold; font-size: 16px;">Buchen Sie jetzt Ihr Abenteuer</a></div>
     </article>
   `,
   image: '/images/7-day-costa-rica-itinerary-hero.jpg',

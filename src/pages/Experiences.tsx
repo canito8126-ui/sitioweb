@@ -126,7 +126,7 @@ export default function Experiences() {
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute top-4 left-4 w-12 h-12 bg-wp-yellow flex items-center justify-center">
-                    <exp.icon size={24} className="text-white" />
+                    <exp.icon size={24} className="text-[#1B3A20]" />
                   </div>
                 </div>
 
