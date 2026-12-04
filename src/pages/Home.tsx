@@ -215,10 +215,6 @@ export default function Home() {
                 )
               })}
             </div>
-            <p className="mt-6 flex items-center gap-2 text-xs text-white/60">
-              <Leaf size={14} className="text-wp-yellow shrink-0" aria-hidden="true" />
-              {content.hero.interpretationNote}
-            </p>
             <div className="flex flex-col sm:flex-row gap-4 mt-9">
               <Link to="/experiencias" className="btn-primary inline-flex items-center justify-center gap-2">
                 {content.hero.primaryCta}
@@ -231,10 +227,16 @@ export default function Home() {
                 {content.hero.secondaryCta}
               </Link>
             </div>
-            <p className="mt-8 text-sm text-white/60 flex items-center gap-2 flex-wrap">
-              <MapPin size={15} className="text-wp-yellow" aria-hidden="true" />
-              {content.hero.trust}
-            </p>
+            <div className="mt-8 space-y-3 text-sm text-white/60">
+              <p className="flex items-center gap-2 flex-wrap">
+                <Leaf size={15} className="text-wp-yellow shrink-0" aria-hidden="true" />
+                {content.hero.interpretationNote}
+              </p>
+              <p className="flex items-center gap-2 flex-wrap">
+                <MapPin size={15} className="text-wp-yellow shrink-0" aria-hidden="true" />
+                {content.hero.trust}
+              </p>
+            </div>
           </div>
         </div>
       </section>
