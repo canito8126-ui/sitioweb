@@ -255,7 +255,7 @@ const en: HomeContent = {
         meta: 'Nature · Local history',
       },
       {
-        title: 'Cloud Forest Night Walk',
+        title: 'Night Walk in Bajos del Toro',
         description:
           'When the sun goes down, the forest changes. Walk with flashlights and a naturalist guide to find frogs, insects, reptiles and other nocturnal species.',
         image: NIGHT_WALK_IMAGES[0],
@@ -268,8 +268,8 @@ const en: HomeContent = {
           'Spider in the cloud forest at night in Bajos del Toro',
         ],
         imageSrcSets: NIGHT_WALK_SRCSETS,
-        tourSlug: 'caminata-nocturna',
-        href: '/tours/caminata-nocturna',
+        tourSlug: 'night-walk-bajos-del-toro',
+        href: '/tours/night-walk-bajos-del-toro',
         meta: 'Night walk · 2 hours',
         priceKey: 'nocturnal',
       },
@@ -586,7 +586,7 @@ const es: HomeContent = {
         meta: 'Naturaleza · Historia local',
       },
       {
-        title: 'Caminata nocturna en bosque nublado',
+        title: 'Caminata nocturna en Bajos del Toro',
         description:
           'Cuando cae el sol, el bosque cambia. Camina con linternas y un guía naturalista para encontrar ranas, insectos, reptiles y otras especies nocturnas.',
         image: NIGHT_WALK_IMAGES[0],
@@ -599,8 +599,8 @@ const es: HomeContent = {
           'Araña en el bosque nublado de noche en Bajos del Toro',
         ],
         imageSrcSets: NIGHT_WALK_SRCSETS,
-        tourSlug: 'caminata-nocturna',
-        href: '/tours/caminata-nocturna',
+        tourSlug: 'night-walk-bajos-del-toro',
+        href: '/tours/night-walk-bajos-del-toro',
         meta: 'Caminata nocturna · 2 horas',
         priceKey: 'nocturnal',
       },
@@ -917,7 +917,7 @@ const fr: HomeContent = {
         meta: 'Nature · Histoire locale',
       },
       {
-        title: 'Marche nocturne en forêt de nuage',
+        title: 'Marche nocturne à Bajos del Toro',
         description:
           'Quand le soleil se couche, la forêt change. Marchez avec des lampes torches et un guide naturaliste pour observer grenouilles, insectes, reptiles et autres espèces nocturnes.',
         image: NIGHT_WALK_IMAGES[0],
@@ -930,8 +930,8 @@ const fr: HomeContent = {
           'Araignée dans la forêt de nuage la nuit à Bajos del Toro',
         ],
         imageSrcSets: NIGHT_WALK_SRCSETS,
-        tourSlug: 'caminata-nocturna',
-        href: '/tours/caminata-nocturna',
+        tourSlug: 'night-walk-bajos-del-toro',
+        href: '/tours/night-walk-bajos-del-toro',
         meta: 'Marche nocturne · 2 heures',
         priceKey: 'nocturnal',
       },
@@ -1248,7 +1248,7 @@ const de: HomeContent = {
         meta: 'Natur · Lokale Geschichte',
       },
       {
-        title: 'Nachtwanderung im Nebelwald',
+        title: 'Nachtwanderung in Bajos del Toro',
         description:
           'Wenn die Sonne untergeht, verändert sich der Wald. Gehen Sie mit Taschenlampen und einem Naturführer auf die Suche nach Fröschen, Insekten, Reptilien und anderen Nachttieren.',
         image: NIGHT_WALK_IMAGES[0],
@@ -1261,8 +1261,8 @@ const de: HomeContent = {
           'Spinne im Nebelwald bei Nacht in Bajos del Toro',
         ],
         imageSrcSets: NIGHT_WALK_SRCSETS,
-        tourSlug: 'caminata-nocturna',
-        href: '/tours/caminata-nocturna',
+        tourSlug: 'night-walk-bajos-del-toro',
+        href: '/tours/night-walk-bajos-del-toro',
         meta: 'Nachtwanderung · 2 Stunden',
         priceKey: 'nocturnal',
       },

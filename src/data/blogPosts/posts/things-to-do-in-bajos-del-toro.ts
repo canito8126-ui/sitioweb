@@ -215,7 +215,7 @@ export const es: BlogPostData = {
         <ul>
           <li><a href="/tours/blue-falls-costa-rica">Best Waterfalls in Bajos del Toro</a></li>
           <li><a href="/tours/avistamiento-de-aves">Birdwatching in Bajos del Toro</a></li>
-          <li><a href="/tours/caminata-nocturna">Cloud Forest Tours in Costa Rica</a></li>
+          <li><a href="/tours/night-walk-bajos-del-toro">Night Walk in Bajos del Toro</a></li>
           <li><a href="/tours/guia-naturalista">Why Hire a Private Guide in Bajos del Toro</a></li>
           <li><a href="/contacto">Customized Nature Tours in Costa Rica</a></li>
         </ul>

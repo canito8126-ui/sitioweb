@@ -533,6 +533,11 @@ export default function TourDetail() {
     return <Navigate to="/tours/tesoro-escondido" replace />
   }
 
+  // Legacy / alternate URLs for the night walk; keep old links working.
+  if (slug === 'caminata-nocturna' || slug === 'night-walk-in-bajos-del-toro') {
+    return <Navigate to="/tours/night-walk-bajos-del-toro" replace />
+  }
+
   const tour = getTourBySlug(slug)
 
   if (!tour) {

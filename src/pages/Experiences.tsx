@@ -24,7 +24,7 @@ gsap.registerPlugin(ScrollTrigger)
 type ExpKey = ExperienceKey
 
 const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
-  { key: 'nocturnal', image: '/images/night-walk-frog-960.jpg', icon: Moon, tourSlug: 'caminata-nocturna' },
+  { key: 'nocturnal', image: '/images/night-walk-frog-960.jpg', icon: Moon, tourSlug: 'night-walk-bajos-del-toro' },
   { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
   { key: 'blueFalls', image: '/images/blue-falls-costa-rica-card.jpg', icon: Droplets, tourSlug: 'blue-falls-costa-rica' },
   { key: 'catarata', image: '/images/catarata-del-toro-waterfall-hero-960.jpg', icon: Droplets, tourSlug: 'catarata-del-toro' },

@@ -116,17 +116,17 @@ const pagesEn = {
     },
     items: {
       nocturnal: {
-        title: 'Night hikes',
+        title: 'Night Walk in Bajos del Toro',
         description:
-          'Discover the world that wakes when the sun goes down. See frogs, bioluminescent insects, and nocturnal mammals in their natural habitat.',
+          'Guided night walk in the Bajos del Toro cloud forest. Look for frogs, insects, spiders and other nocturnal wildlife.',
         duration: '2 hours',
-        groupSize: '2–8 people',
+        groupSize: 'Small groups',
         location: 'Bajos del Toro',
         highlights: [
           'Nocturnal wildlife viewing',
-          'Specialized guide',
-          'Lighting equipment included',
           'Local naturalist guide',
+          'Flashlights provided',
+          'Day-tour combinations available',
         ],
       },
       birds: {
@@ -593,17 +593,17 @@ const pagesEs = {
     },
     items: {
       nocturnal: {
-        title: 'Caminatas Nocturnas',
+        title: 'Caminata nocturna en Bajos del Toro',
         description:
-          'Descubre el mundo que despierta cuando el sol se oculta. Observa ranas, insectos bioluminiscentes y mamíferos nocturnos en su hábitat natural.',
+          'Caminata nocturna guiada en el bosque nublado de Bajos del Toro. Busca ranas, insectos, arañas y otra fauna nocturna.',
         duration: '2 horas',
-        groupSize: '2-8 personas',
+        groupSize: 'Grupos pequeños',
         location: 'Bajos del Toro',
         highlights: [
           'Observación de fauna nocturna',
-          'Guía especializado',
-          'Equipo de iluminación incluido',
           'Guía naturalista local',
+          'Linternas incluidas',
+          'Combinación con tours de día',
         ],
       },
       birds: {
@@ -1409,17 +1409,17 @@ pagesDe.terms.updated = 'Letzte Aktualisierung: Februar 2025'
 pagesDe.terms.questions = 'Fragen zu diesen Bedingungen? Kontaktieren Sie uns unter'
 
 pagesFr.experiences.items.nocturnal = {
-  title: 'Randonnées nocturnes',
+  title: 'Marche nocturne à Bajos del Toro',
   description:
-    'Découvrez le monde qui s’éveille après le coucher du soleil : grenouilles, insectes bioluminescents et mammifères nocturnes dans leur habitat naturel.',
+    'Marche nocturne guidée dans la forêt de nuage de Bajos del Toro. Observez grenouilles, insectes, araignées et autres animaux nocturnes.',
   duration: '2 heures',
-  groupSize: '2–8 personnes',
+  groupSize: 'Petits groupes',
   location: 'Bajos del Toro',
   highlights: [
     'Observation de la faune nocturne',
-    'Guide spécialisé',
-    'Équipement d’éclairage inclus',
-    'Collation locale',
+    'Guide naturaliste local',
+    'Lampes torches fournies',
+    'Combinaison avec des visites de jour',
   ],
 }
 pagesFr.experiences.items.birds = {
@@ -1594,17 +1594,17 @@ pagesFr.terms.s4li = [
 ]
 
 pagesDe.experiences.items.nocturnal = {
-  title: 'Nachtwanderungen',
+  title: 'Nachtwanderung in Bajos del Toro',
   description:
-    'Entdecken Sie die Welt, die nach Sonnenuntergang erwacht: Frösche, biolumineszente Insekten und nachtaktive Säugetiere in ihrem natürlichen Lebensraum.',
+    'Geführte Nachtwanderung im Nebelwald von Bajos del Toro. Beobachten Sie Frösche, Insekten, Spinnen und andere nachtaktive Tiere.',
   duration: '2 Stunden',
-  groupSize: '2–8 Personen',
+  groupSize: 'Kleine Gruppen',
   location: 'Bajos del Toro',
   highlights: [
     'Beobachtung nachtaktiver Tiere',
-    'Spezialisierter Guide',
-    'Beleuchtung inklusive',
     'Lokaler Naturführer',
+    'Taschenlampen inklusive',
+    'Kombination mit Tagestouren',
   ],
 }
 pagesDe.experiences.items.birds = {
