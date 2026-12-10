@@ -24,6 +24,11 @@ const tourRoutes = Array.from(toursFile.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g))
   (match) => `/tours/${match[1]}`
 )
 
+// When the prerender script loads this config through a dev server, skip the
+// sitemap plugin. Otherwise closing that server regenerates the sitemap from
+// dist and duplicates every prerendered tour URL.
+const isPrerender = process.env.PRERENDER === 'true'
+
 export default defineConfig({
   base: './',
   build: {
@@ -50,32 +55,36 @@ export default defineConfig({
   plugins: [
     inspectAttr(),
     react(),
-    Sitemap({
-      hostname: 'https://wildpath.lat',
-      dynamicRoutes: [
-        // '/' is already declared in public/sitemap.xml; listing it here duplicates it.
-        '/experiencias',
-        '/inspiracion',
-        '/galeria',
-        '/blog',
-        '/testimonios',
-        '/nosotros',
-        '/contacto',
-        '/terminos',
-        '/cancelacion',
-        ...tourRoutes,
-        ...blogRoutes,
-      ],
-      generateRobotsTxt: false,
-      // When a custom public/robots.txt is present, prefer that file. If you prefer plugin-generated
-      // robots, set generateRobotsTxt: true and configure `robots` below.
-      robots: [
-        {
-          userAgent: '*',
-          allow: '/',
-        },
-      ],
-    }),
+    ...(isPrerender
+      ? []
+      : [
+          Sitemap({
+            hostname: 'https://wildpath.lat',
+            dynamicRoutes: [
+              // '/' is generated from dist/index.html; listing it here duplicates it.
+              '/experiencias',
+              '/inspiracion',
+              '/galeria',
+              '/blog',
+              '/testimonios',
+              '/nosotros',
+              '/contacto',
+              '/terminos',
+              '/cancelacion',
+              ...tourRoutes,
+              ...blogRoutes,
+            ],
+            generateRobotsTxt: false,
+            // When a custom public/robots.txt is present, prefer that file. If you prefer plugin-generated
+            // robots, set generateRobotsTxt: true and configure `robots` below.
+            robots: [
+              {
+                userAgent: '*',
+                allow: '/',
+              },
+            ],
+          }),
+        ]),
   ],
   resolve: {
     alias: {

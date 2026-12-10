@@ -173,6 +173,21 @@ const pagesEn = {
           'Ecology, geology and natural history with a local guide',
         ],
       },
+      catarata: {
+        title: 'Catarata del Toro Waterfall',
+        description:
+          'Visit a spectacular 90-metre waterfall in the cloud forests of Bajos del Toro, with forest trails, viewpoints and a steep staircase in a volcanic crater setting.',
+        duration: 'Approximately 1.5–2 hours',
+        groupSize: 'Small groups',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Approximately 90-metre waterfall',
+          'Volcanic crater setting',
+          'Cloud forest trails and viewpoints',
+          'More than 350 steps to the base',
+          'Local naturalist guide',
+        ],
+      },
       vuelta: {
         title: 'Vuelta del Cañón Waterfall Hike',
         description:
@@ -617,6 +632,21 @@ const pagesEs = {
           'Natación cuando las condiciones lo permiten',
           'Fauna y biodiversidad del bosque',
           'Ecología, geología e historia natural con un guía local',
+        ],
+      },
+      catarata: {
+        title: 'Catarata del Toro',
+        description:
+          'Visita una espectacular catarata de 90 metros en el bosque nublado de Bajos del Toro, con senderos, miradores y una escalera empinada en un entorno de cráter volcánico.',
+        duration: 'Aproximadamente 1,5–2 horas',
+        groupSize: 'Grupos pequeños',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Catarata de aproximadamente 90 metros',
+          'Entorno de cráter volcánico',
+          'Senderos y miradores en el bosque nublado',
+          'Más de 350 escalones hasta la base',
+          'Guía naturalista local',
         ],
       },
       vuelta: {

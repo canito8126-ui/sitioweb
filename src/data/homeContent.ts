@@ -20,6 +20,7 @@ export type ExperienceKey =
   | 'nocturnal'
   | 'birds'
   | 'waterfalls'
+  | 'catarata'
   | 'vuelta'
   | 'blueFalls'
   | 'forest'
@@ -131,7 +132,7 @@ const IMAGES = {
   hero: '/images/hero-1.jpeg',
   blueFalls: '/images/blue-falls-costa-rica-card.jpg',
   vueltaCard: '/images/vuelta-del-canon-card.jpg',
-  catarata: '/images/gal-catarata.jpg',
+  catarata: '/images/catarata-del-toro-waterfall-hero-960.jpg',
   canyon: '/images/adventure_hiker.jpg',
   tesoro: '/images/exp-bosque.jpg',
   rioAgrio: '/images/gal-rana.jpg',
@@ -199,6 +200,7 @@ const en: HomeContent = {
         imageAlt: 'Catarata del Toro plunging into a volcanic crater in Costa Rica',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'catarata',
         meta: 'Waterfalls · Viewpoints',
       },
       {
@@ -209,6 +211,7 @@ const en: HomeContent = {
         imageAlt: 'Vuelta del Cañón Waterfall surrounded by canyon landscape in Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
         meta: 'Hiking · River crossings',
       },
       {
@@ -332,7 +335,7 @@ const en: HomeContent = {
         imageAlt: 'Catarata del Toro waterfall in its volcanic crater',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
-        priceKey: 'waterfalls',
+        priceKey: 'catarata',
       },
       {
         title: 'Vuelta del Cañón',
@@ -519,6 +522,7 @@ const es: HomeContent = {
         imageAlt: 'Catarata del Toro en un cráter volcánico en Costa Rica',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'catarata',
         meta: 'Cataratas · Miradores',
       },
       {
@@ -529,6 +533,7 @@ const es: HomeContent = {
         imageAlt: 'Catarata Vuelta del Cañón rodeada por el cañón en Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
         meta: 'Senderismo · Cruces de río',
       },
       {
@@ -652,7 +657,7 @@ const es: HomeContent = {
         imageAlt: 'Catarata del Toro en su cráter volcánico',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
-        priceKey: 'waterfalls',
+        priceKey: 'catarata',
       },
       {
         title: 'Vuelta del Cañón',
@@ -839,6 +844,7 @@ const fr: HomeContent = {
         imageAlt: 'Catarata del Toro dans son cratère volcanique au Costa Rica',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'catarata',
         meta: 'Cascades · Points de vue',
       },
       {
@@ -849,6 +855,7 @@ const fr: HomeContent = {
         imageAlt: 'Cascade Vuelta del Cañón entourée du canyon à Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
         meta: 'Randonnée · Traversées de rivière',
       },
       {
@@ -972,7 +979,7 @@ const fr: HomeContent = {
         imageAlt: 'Catarata del Toro dans son cratère volcanique',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
-        priceKey: 'waterfalls',
+        priceKey: 'catarata',
       },
       {
         title: 'Vuelta del Cañón',
@@ -1159,6 +1166,7 @@ const de: HomeContent = {
         imageAlt: 'Catarata del Toro in einem Vulkankrater in Costa Rica',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
+        priceKey: 'catarata',
         meta: 'Wasserfälle · Aussichtspunkte',
       },
       {
@@ -1169,6 +1177,7 @@ const de: HomeContent = {
         imageAlt: 'Vuelta-del-Cañón-Wasserfall im Canyon in Bajos del Toro',
         tourSlug: 'vuelta-del-canon-waterfall-hike',
         href: '/tours/vuelta-del-canon-waterfall-hike',
+        priceKey: 'vuelta',
         meta: 'Wandern · Flussüberquerungen',
       },
       {
@@ -1292,7 +1301,7 @@ const de: HomeContent = {
         imageAlt: 'Catarata del Toro in ihrem Vulkankrater',
         tourSlug: 'catarata-del-toro',
         href: '/tours/catarata-del-toro',
-        priceKey: 'waterfalls',
+        priceKey: 'catarata',
       },
       {
         title: 'Vuelta del Cañón',

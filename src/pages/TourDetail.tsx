@@ -114,6 +114,48 @@ function TourContent({ tour }: { tour: Tour }) {
     }
     if (properties.length) trip.additionalProperty = properties
 
+    const imageUrls = schemaImages.map((photo) => `https://wildpath.lat${photo}`)
+    const address = {
+      '@type': 'PostalAddress',
+      addressLocality: 'Bajos del Toro',
+      addressRegion: 'Alajuela',
+      addressCountry: 'CR',
+    }
+
+    const webPage: Record<string, unknown> = {
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: copy.seoTitle,
+      description: copy.seoDescription,
+      inLanguage: language.split('-')[0],
+      isPartOf: { '@id': 'https://wildpath.lat/#website' },
+      breadcrumb: { '@id': `${pageUrl}#breadcrumb` },
+      primaryImageOfPage: {
+        '@type': 'ImageObject',
+        url: `https://wildpath.lat${heroPhoto}`,
+        caption: copy.heroImageAlt ?? copy.photoAlts[0],
+      },
+      mainEntity: { '@id': `${pageUrl}#trip` },
+    }
+
+    const attraction = destinationName
+      ? {
+          '@type': 'TouristAttraction',
+          '@id': `${pageUrl}#attraction`,
+          name: destinationName,
+          description: copy.shortDescription,
+          image: imageUrls,
+          address,
+          touristType: ['Nature lovers', 'Hikers', 'Photographers'],
+          isPartOf: {
+            '@type': 'Place',
+            name: 'Bajos del Toro',
+            address,
+          },
+        }
+      : null
+
     return {
       '@context': 'https://schema.org',
       '@graph': [
@@ -126,7 +168,9 @@ function TourContent({ tour }: { tour: Tour }) {
             { '@type': 'ListItem', position: 3, name: copy.name, item: pageUrl },
           ],
         },
+        webPage,
         trip,
+        ...(attraction ? [attraction] : []),
         {
           '@type': 'FAQPage',
           '@id': `${pageUrl}#faq`,
@@ -138,7 +182,7 @@ function TourContent({ tour }: { tour: Tour }) {
         },
       ],
     }
-  }, [copy, heroPhoto, numericPrice, price, tour, ui])
+  }, [copy, heroPhoto, language, numericPrice, price, tour, ui])
 
   const related = useMemo(() => {
     const group = tourGroup(tour.priceKey)
@@ -159,8 +203,11 @@ function TourContent({ tour }: { tour: Tour }) {
             src={heroPhoto}
             srcSet={tour.heroSrcSet}
             sizes="100vw"
+            width={1920}
+            height={1080}
             alt={copy.heroImageAlt ?? copy.photoAlts[0]}
             fetchPriority="high"
+            loading="eager"
             decoding="async"
             className="w-full h-full object-cover"
           />
@@ -223,6 +270,8 @@ function TourContent({ tour }: { tour: Tour }) {
                   <img
                     src={copy.storyPhoto}
                     alt={copy.storyImageAlt ?? copy.photoAlts[0]}
+                    width={1200}
+                    height={675}
                     loading="lazy"
                     decoding="async"
                     className="w-full h-full object-cover"
@@ -346,6 +395,8 @@ function TourContent({ tour }: { tour: Tour }) {
                     src={photo}
                     srcSet={tour.photoSrcSets?.[index]}
                     sizes="(min-width: 768px) 33vw, (min-width: 640px) 50vw, 100vw"
+                    width={960}
+                    height={540}
                     alt={copy.photoAlts[index]}
                     loading="lazy"
                     decoding="async"
@@ -470,6 +521,11 @@ export default function TourDetail() {
 
   if (slug === 'cataratas-celestes') {
     return <Navigate to="/tours/blue-falls-costa-rica" replace />
+  }
+
+  // Legacy / alternate URL for the Catarata del Toro page.
+  if (slug === 'catarata-del-toro-waterfall') {
+    return <Navigate to="/tours/catarata-del-toro" replace />
   }
 
   const tour = getTourBySlug(slug)

@@ -27,6 +27,7 @@ const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Mo
   { key: 'nocturnal', image: '/images/exp-nocturna.jpg', icon: Moon, tourSlug: 'caminata-nocturna' },
   { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
   { key: 'blueFalls', image: '/images/blue-falls-costa-rica-card.jpg', icon: Droplets, tourSlug: 'blue-falls-costa-rica' },
+  { key: 'catarata', image: '/images/catarata-del-toro-waterfall-hero-960.jpg', icon: Droplets, tourSlug: 'catarata-del-toro' },
   { key: 'vuelta', image: '/images/vuelta-del-canon-card.jpg', icon: Mountain, tourSlug: 'vuelta-del-canon-waterfall-hike' },
   { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'senderismo-naturaleza' },
   { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'guia-naturalista' },
