@@ -134,6 +134,17 @@
   text-transform: uppercase;
 }
 
+/* Horizontal swipe strips hide the scrollbar while keeping native scrolling. */
+.swipe-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  overscroll-behavior-x: contain;
+}
+
+.swipe-track::-webkit-scrollbar {
+  display: none;
+}
+
 /* Grain overlay */
 .grain-overlay {
   position: fixed;

@@ -387,9 +387,9 @@ function TourContent({ tour }: { tour: Tour }) {
         <div className="max-w-7xl mx-auto">
           <p className="micro-label text-wp-yellow mb-4">{ui.gallery}</p>
           <h2 className="headline-md text-wp-forest mb-10">{copy.galleryTitle ?? copy.name}</h2>
-          <div className={`grid gap-5 lg:gap-6 ${tour.photos.length === 1 ? 'md:grid-cols-1' : tour.photos.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
+          <div className={`swipe-track -mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-2 md:mx-0 md:grid md:overflow-visible md:px-0 md:pb-0 lg:gap-6 ${tour.photos.length === 1 ? 'md:grid-cols-1' : tour.photos.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
             {tour.photos.map((photo, index) => (
-              <figure key={photo} className="bg-white shadow-card overflow-hidden">
+              <figure key={photo} className="min-w-[85%] snap-center bg-white shadow-card overflow-hidden md:min-w-0">
                 <div className="aspect-[4/3] overflow-hidden">
                   <img
                     src={photo}

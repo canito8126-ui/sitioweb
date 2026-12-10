@@ -1009,11 +1009,26 @@ export const TOURS: Tour[] = [
   {
     slug: 'caminata-nocturna',
     priceKey: 'nocturnal',
-    photos: ['/images/exp-nocturna.jpg', '/images/gal-rana.jpg', '/images/gal-amanecer.jpg'],
+    heroPhoto: '/images/exp-nocturna.jpg',
+    photoSrcSets: [
+      '/images/night-walk-frog-480.jpg 480w, /images/night-walk-frog-960.jpg 960w',
+      '/images/night-walk-frog-leaf-480.jpg 480w, /images/night-walk-frog-leaf-960.jpg 960w',
+      '/images/night-walk-insect-480.jpg 480w, /images/night-walk-insect-960.jpg 960w',
+      '/images/night-walk-spider-480.jpg 480w, /images/night-walk-spider-960.jpg 960w',
+      '/images/gal-amanecer.jpg 1535w',
+    ],
+    photos: [
+      '/images/night-walk-frog-960.jpg',
+      '/images/night-walk-frog-leaf-960.jpg',
+      '/images/night-walk-insect-960.jpg',
+      '/images/night-walk-spider-960.jpg',
+      '/images/gal-amanecer.jpg',
+    ],
     copy: {
       en: {
         name: 'Cloud Forest Night Walk',
         eyebrow: 'NIGHT WALK · BAJOS DEL TORO',
+        heroImageAlt: 'Cloud forest night walk in Bajos del Toro, Costa Rica',
         shortDescription: 'Explore the cloud forest after dark with flashlights and a naturalist guide.',
         intro: [
           'At night the cloud forest becomes a different world. Frogs, insects, reptiles and other creatures that hide during the day become active after sunset.',
@@ -1025,8 +1040,20 @@ export const TOURS: Tour[] = [
         meetingPoint: 'Bajos del Toro, Alajuela (confirmed when you book)',
         groupSize: 'Small groups',
         whatToBring: ['Closed shoes', 'Warm layer and rain jacket', 'Insect repellent', 'Camera'],
-        photoAlts: ['Guided night walk in the cloud forest', 'Frog found during a night walk', 'Cloud forest at dawn'],
-        photoCaptions: ['Night walk with flashlights', 'A nocturnal frog', 'The forest after the walk'],
+        photoAlts: [
+          'Frog found during a guided night walk in the cloud forest',
+          'Frog on a leaf during a guided night walk',
+          'Insect spotted during a cloud forest night walk',
+          'Spider in the cloud forest at night',
+          'Cloud forest at dawn after a night walk',
+        ],
+        photoCaptions: [
+          'A nocturnal frog',
+          'Frog on a leaf',
+          'Insect on the trail',
+          'Spider at night',
+          'The forest after the walk',
+        ],
         faqs: [
           { q: 'Are flashlights provided?', a: 'Yes. Flashlights are provided for the night walk.' },
           { q: 'Is food included?', a: 'No. Meals and drinks are not included in the tour price.' },
@@ -1037,6 +1064,7 @@ export const TOURS: Tour[] = [
       es: {
         name: 'Caminata nocturna en bosque nublado',
         eyebrow: 'CAMINATA NOCTURNA · BAJOS DEL TORO',
+        heroImageAlt: 'Caminata nocturna en el bosque nublado de Bajos del Toro, Costa Rica',
         shortDescription: 'Explora el bosque nublado de noche con linternas y un guía naturalista.',
         intro: [
           'De noche, el bosque nublado se convierte en otro mundo. Ranas, insectos, reptiles y otras criaturas que se esconden de día se activan después del atardecer.',
@@ -1048,8 +1076,20 @@ export const TOURS: Tour[] = [
         meetingPoint: 'Bajos del Toro, Alajuela (se confirma al reservar)',
         groupSize: 'Grupos pequeños',
         whatToBring: ['Zapatos cerrados', 'Ropa abrigadora e impermeable', 'Repelente de insectos', 'Cámara'],
-        photoAlts: ['Caminata nocturna en el bosque nublado', 'Rana encontrada durante una caminata nocturna', 'Bosque nublado al amanecer'],
-        photoCaptions: ['Caminata con linternas', 'Una rana nocturna', 'El bosque después del recorrido'],
+        photoAlts: [
+          'Rana encontrada durante una caminata nocturna guiada en el bosque nublado',
+          'Rana sobre una hoja durante una caminata nocturna guiada',
+          'Insecto observado durante una caminata nocturna en el bosque nublado',
+          'Araña en el bosque nublado de noche',
+          'Bosque nublado al amanecer después de una caminata nocturna',
+        ],
+        photoCaptions: [
+          'Una rana nocturna',
+          'Rana sobre una hoja',
+          'Un insecto en el sendero',
+          'Araña de noche',
+          'El bosque después del recorrido',
+        ],
         faqs: [
           { q: '¿Se proporcionan linternas?', a: 'Sí. Las linternas se proporcionan para la caminata nocturna.' },
           { q: '¿La comida está incluida?', a: 'No. Las comidas y bebidas no están incluidas en el precio del tour.' },

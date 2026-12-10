@@ -78,20 +78,52 @@ function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string
   const { t, i18n } = useTranslation()
   const tour = getTourBySlug(card.tourSlug)
   const tourCopy = tour ? getTourCopy(tour, i18n.language || 'en') : null
+  const images = card.images?.length ? card.images : [card.image]
+  const imageAlts = card.imageAlts?.length ? card.imageAlts : [card.imageAlt]
 
   return (
     <Link
       to={`/tours/${card.tourSlug}`}
       className="group flex flex-col bg-white shadow-card hover:shadow-hover transition-shadow overflow-hidden"
     >
-      <div className="aspect-[4/3] overflow-hidden bg-wp-cream">
-        <img
-          src={card.image}
-          alt={card.imageAlt}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-        />
+      <div className="relative aspect-[4/3] overflow-hidden bg-wp-cream">
+        {images.length > 1 ? (
+          <>
+            <div className="swipe-track flex h-full w-full snap-x snap-mandatory overflow-x-auto">
+              {images.map((src, index) => (
+                <div key={src} className="h-full w-full shrink-0 snap-center overflow-hidden">
+                  <img
+                    src={src}
+                    srcSet={card.imageSrcSets?.[index]}
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    width={960}
+                    height={720}
+                    alt={imageAlts[index] ?? card.imageAlt}
+                    loading="lazy"
+                    decoding="async"
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  />
+                </div>
+              ))}
+            </div>
+            <div
+              className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5"
+              aria-hidden="true"
+            >
+              {images.map((src) => (
+                <span key={src} className="h-1.5 w-1.5 rounded-full bg-white/80 shadow-sm" />
+              ))}
+            </div>
+          </>
+        ) : (
+          <img
+            src={card.image}
+            alt={card.imageAlt}
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+          />
+        )}
       </div>
       <div className="flex flex-col flex-1 p-5 lg:p-6">
         <p className="micro-label text-wp-yellow mb-2">
