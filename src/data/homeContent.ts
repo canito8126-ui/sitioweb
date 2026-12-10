@@ -21,6 +21,7 @@ export type ExperienceKey =
   | 'birds'
   | 'waterfalls'
   | 'catarata'
+  | 'tesoro'
   | 'vuelta'
   | 'blueFalls'
   | 'forest'
@@ -134,7 +135,7 @@ const IMAGES = {
   vueltaCard: '/images/vuelta-del-canon-card.jpg',
   catarata: '/images/catarata-del-toro-waterfall-hero-960.jpg',
   canyon: '/images/adventure_hiker.jpg',
-  tesoro: '/images/exp-bosque.jpg',
+  tesoro: '/images/tesoro-escondido-hero-960.jpg',
   rioAgrio: '/images/gal-rana.jpg',
   night: '/images/exp-nocturna.jpg',
   birds: '/images/exp-aves.jpg',
@@ -215,14 +216,15 @@ const en: HomeContent = {
         meta: 'Hiking · River crossings',
       },
       {
-        title: 'Tesoro Escondido',
+        title: 'Catarata Tesoro Escondido',
         description:
-          'Explore a forest area rich in birds and wildlife. A guided walk reveals the small details that are easy to miss when you explore on your own.',
+          'A hidden blue waterfall in Bajos del Toro, reached by forest trails and wooden bridges, with natural pools and a private-reserve setting.',
         image: IMAGES.tesoro,
-        imageAlt: 'Mature forest trail in Bajos del Toro, Costa Rica',
+        imageAlt: 'Catarata Tesoro Escondido waterfall in Bajos del Toro, Costa Rica',
         tourSlug: 'tesoro-escondido',
         href: '/tours/tesoro-escondido',
-        meta: 'Nature reserve · Wildlife',
+        priceKey: 'tesoro',
+        meta: 'Waterfall · Natural pools',
       },
       {
         title: 'Río Agrio & Dino Land',
@@ -537,14 +539,15 @@ const es: HomeContent = {
         meta: 'Senderismo · Cruces de río',
       },
       {
-        title: 'Tesoro Escondido',
+        title: 'Catarata Tesoro Escondido',
         description:
-          'Explora un área de bosque rica en aves y vida silvestre. Una caminata guiada revela los pequeños detalles que pasan desapercibidos por tu cuenta.',
+          'Una catarata azul escondida en Bajos del Toro, a la que se llega por senderos de bosque y puentes de madera, con pozas naturales y un entorno de reserva privada.',
         image: IMAGES.tesoro,
-        imageAlt: 'Sendero de bosque maduro en Bajos del Toro, Costa Rica',
+        imageAlt: 'Catarata Tesoro Escondido en Bajos del Toro, Costa Rica',
         tourSlug: 'tesoro-escondido',
         href: '/tours/tesoro-escondido',
-        meta: 'Reserva natural · Vida silvestre',
+        priceKey: 'tesoro',
+        meta: 'Catarata · Pozas naturales',
       },
       {
         title: 'Río Agrio y Dino Land',
@@ -859,14 +862,15 @@ const fr: HomeContent = {
         meta: 'Randonnée · Traversées de rivière',
       },
       {
-        title: 'Tesoro Escondido',
+        title: 'Catarata Tesoro Escondido',
         description:
-          'Explorez une zone forestière riche en oiseaux et en faune. Une marche guidée révèle les petits détails faciles à manquer seul.',
+          'Une cascade bleue cachée à Bajos del Toro, accessible par des sentiers forestiers et des ponts en bois, avec des piscines naturelles et une réserve privée.',
         image: IMAGES.tesoro,
-        imageAlt: 'Sentier en forêt mature à Bajos del Toro, Costa Rica',
+        imageAlt: 'Cascade Catarata Tesoro Escondido à Bajos del Toro, Costa Rica',
         tourSlug: 'tesoro-escondido',
         href: '/tours/tesoro-escondido',
-        meta: 'Réserve naturelle · Faune',
+        priceKey: 'tesoro',
+        meta: 'Cascade · Piscines naturelles',
       },
       {
         title: 'Río Agrio & Dino Land',
@@ -1181,14 +1185,15 @@ const de: HomeContent = {
         meta: 'Wandern · Flussüberquerungen',
       },
       {
-        title: 'Tesoro Escondido',
+        title: 'Catarata Tesoro Escondido',
         description:
-          'Erkunden Sie ein Waldgebiet reich an Vögeln und Tierwelt. Ein geführter Spaziergang zeigt die kleinen Details, die man allein leicht übersieht.',
+          'Ein versteckter blauer Wasserfall in Bajos del Toro, erreichbar über Waldwege und Holzbrücken, mit natürlichen Becken und einem privaten Schutzgebiet.',
         image: IMAGES.tesoro,
-        imageAlt: 'Pfad durch einen alten Wald in Bajos del Toro, Costa Rica',
+        imageAlt: 'Wasserfall Catarata Tesoro Escondido in Bajos del Toro, Costa Rica',
         tourSlug: 'tesoro-escondido',
         href: '/tours/tesoro-escondido',
-        meta: 'Naturreservat · Tierwelt',
+        priceKey: 'tesoro',
+        meta: 'Wasserfall · Naturbecken',
       },
       {
         title: 'Río Agrio & Dino Land',

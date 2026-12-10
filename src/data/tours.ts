@@ -1,7 +1,7 @@
 /**
  * Dedicated tour pages.
  *
- * Each tour owns three gallery photos in `photos` and may define a separate
+ * Each tour owns a gallery of photos in `photos` and may define a separate
  * `heroPhoto`. To replace a picture, drop an optimized JPG into `public/images/`
  * and update the filename here. No upload backend is required.
  */
@@ -49,8 +49,8 @@ export interface TourCopy {
   ctaText?: string
   galleryTitle?: string
   relatedLinks?: TourLink[]
-  photoAlts: [string, string, string]
-  photoCaptions: [string, string, string]
+  photoAlts: string[]
+  photoCaptions: string[]
   faqs: { q: string; a: string }[]
   seoTitle: string
   seoDescription: string
@@ -62,9 +62,9 @@ export interface Tour {
   /** Hero image; defaults to the first gallery photo when omitted. */
   heroPhoto?: string
   heroSrcSet?: string
-  photoSrcSets?: [string, string, string]
-  /** Exactly three gallery image slots, in display order. */
-  photos: [string, string, string]
+  photoSrcSets?: string[]
+  /** Gallery image slots, in display order. */
+  photos: string[]
   /** Factual fields used to enrich structured data. */
   destinationName?: string
   /** Additional factual properties for tours without verified distance/elevation data. */
@@ -395,6 +395,7 @@ export const TOURS: Tour[] = [
         galleryTitle: 'Catarata del Toro waterfall gallery',
         relatedLinks: [
           { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-costa-rica' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
           { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
           { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
           { label: 'Cloud Forest Night Walk', to: '/tours/caminata-nocturna' },
@@ -494,6 +495,7 @@ export const TOURS: Tour[] = [
         galleryTitle: 'Galería de la Catarata del Toro',
         relatedLinks: [
           { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
           { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
           { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
           { label: 'Caminata nocturna en el bosque nublado', to: '/tours/caminata-nocturna' },
@@ -726,57 +728,227 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'tesoro-escondido',
-    priceKey: 'forest',
-    photos: ['/images/exp-bosque.jpg', '/images/gal-bosque.jpg', '/images/gal-helechos.jpg'],
+    priceKey: 'tesoro',
+    heroPhoto: '/images/tesoro-escondido-hero.jpg',
+    heroSrcSet: '/images/tesoro-escondido-hero-960.jpg 960w, /images/tesoro-escondido-hero.jpg 1067w',
+    photoSrcSets: [
+      '/images/tesoro-escondido-waterfall-480.jpg 480w, /images/tesoro-escondido-waterfall-800.jpg 800w, /images/tesoro-escondido-hero.jpg 1067w',
+      '/images/tesoro-escondido-pools.jpg 400w',
+    ],
+    photos: [
+      '/images/tesoro-escondido-hero.jpg',
+      '/images/tesoro-escondido-pools.jpg',
+    ],
+    destinationName: 'Catarata Tesoro Escondido',
+    schema: {
+      destinationName: 'Catarata Tesoro Escondido',
+      durationHours: 3,
+      distanceKm: 3.4,
+      elevationGainM: 175,
+      elevationDescentM: 175,
+      difficulty: 'Easy to moderate',
+    },
+    schemaFacts: [
+      { label: 'Spanish name', value: 'Catarata Tesoro Escondido' },
+      { label: 'Waterfall height', value: 'Reported at approximately 49–65 m / 160–213 ft; sources vary' },
+      { label: 'Location', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+      { label: 'Swimming', value: 'Allowed in natural pools, subject to conditions' },
+      { label: 'Entrance', value: 'Private reserve; entrance fee not included' },
+      { label: 'Accessibility', value: 'No wheelchair-accessible entrance or parking' },
+    ],
     copy: {
       en: {
-        name: 'Tesoro Escondido',
-        eyebrow: 'NATURE RESERVE · BAJOS DEL TORO',
-        shortDescription: 'Explore a forest area rich in birds and wildlife with a guide who knows where to look.',
+        name: 'Catarata Tesoro Escondido',
+        heroTitle: 'Catarata Tesoro Escondido: A Hidden Blue Waterfall in Bajos del Toro',
+        heroIntro: "Discover Catarata Tesoro Escondido, a striking blue waterfall hidden in the cloud forests of Bajos del Toro, Alajuela. Follow forest trails and wooden bridges through a private nature reserve, cool off beside natural pools and enjoy the scenery with a local naturalist guide. It is a quieter waterfall experience in Costa Rica's Central Mountain Range.",
+        heroImageAlt: 'Catarata Tesoro Escondido waterfall surrounded by forest in Bajos del Toro, Costa Rica',
+        eyebrow: 'WATERFALL EXPERIENCE · BAJOS DEL TORO',
+        shortDescription: 'A hidden blue waterfall with forest trails, natural pools and a private-reserve setting in Bajos del Toro.',
         intro: [
-          'Tesoro Escondido is a quiet forest area where the value is in the details: birds in the canopy, frogs in the understory and the small signs of wildlife that are easy to overlook.',
-          'A guided walk helps you slow down and understand the relationships between the forest, its animals and the landscape of Bajos del Toro.',
+          "Catarata Tesoro Escondido, also known as Tesoro Escondido Waterfall, is a private nature reserve in the mountains of Bajos del Toro, Alajuela. Its name means 'hidden treasure', and the waterfall is reached by a forest route that crosses the Río Desagüe and passes through farmland, secondary forest and wooden bridges.",
+          "The main waterfall is known for its blue-green water, a colour associated with minerals carried from the slopes of Poás volcano. Near the falls, natural pools offer places to cool off, and a short detour leads to the Mirador La Gota with views over the valley.",
+          "The trail is relatively approachable but not flat. Expect stairs, uneven steps, a river crossing and slippery rocks near the waterfall. Take your time and follow your guide's instructions.",
+          "With Wild Path Costa Rica, visit with a local naturalist guide who can explain the reserve's forest, rivers, geology and wildlife, and help you plan the walk around your pace and interests.",
+          "Whether you are looking for a scenic waterfall stop, a place to swim in natural pools or a quieter alternative to the region's busier attractions, Catarata Tesoro Escondido is a rewarding addition to a Bajos del Toro itinerary.",
         ],
-        highlights: ['Guided forest walk', 'Bird and amphibian observation', 'Native plants and forest ecology', 'Interpretation by a local naturalist'],
-        duration: '2–4 hours',
-        difficulty: 'Easy to moderate',
-        meetingPoint: 'Bajos del Toro, Alajuela (confirmed when you book)',
+        highlights: [
+          'See the blue-green Catarata Tesoro Escondido.',
+          'Walk through forest, farmland and wooden bridges.',
+          'Cross the Río Desagüe on foot.',
+          'Visit natural pools where swimming may be allowed.',
+          'Take in views from the Mirador La Gota.',
+          'Learn about the cloud forest, rivers and geology with a local guide.',
+          'Enjoy a quieter waterfall experience in Bajos del Toro.',
+        ],
+        duration: 'Approximately 2–3 hours',
+        difficulty: 'Easy to moderate, with stairs and uneven sections',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (confirmed when you book)',
         groupSize: 'Small groups',
-        whatToBring: ['Comfortable walking shoes', 'Rain jacket', 'Binoculars if you have them', 'Camera and insect repellent'],
-        photoAlts: ['Mature forest trail at Tesoro Escondido', 'Cloud forest interior near Bajos del Toro', 'Ferns along a forest trail'],
-        photoCaptions: ['Inside the forest', 'Cloud forest vegetation', 'Details of the understory'],
-        faqs: [
-          { q: 'Is it suitable for children?', a: 'Many walks can be adapted for families. Tell us the ages in your group and we will suggest the best option.' },
-          { q: 'Is food included?', a: 'No. Meals and drinks are not included in the tour price.' },
+        details: [
+          { label: 'Destination', value: 'Catarata Tesoro Escondido' },
+          { label: 'Location', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Waterfall height', value: 'Approximately 49–65 m / 160–213 ft (reported figures vary)' },
+          { label: 'Trail distance', value: 'Approximately 3.4 km / 2.1 mi round trip to the main waterfall' },
+          { label: 'Elevation gain', value: 'Approximately 175 m / 575 ft' },
+          { label: 'Duration', value: 'Approximately 2–3 hours' },
+          { label: 'Difficulty', value: 'Easy to moderate, with stairs, uneven steps and a river crossing' },
+          { label: 'Swimming', value: 'Allowed in natural pools, subject to conditions' },
+          { label: 'Entrance', value: 'Private reserve; entrance fee not included' },
+          { label: 'Accessibility', value: 'No wheelchair-accessible entrance or parking' },
+          { label: 'Experience type', value: 'Nature and waterfall excursion' },
         ],
-        seoTitle: 'Tesoro Escondido Nature Walk | Wild Path',
-        seoDescription: 'Guided nature walk at Tesoro Escondido in Bajos del Toro: birds, wildlife and cloud forest interpretation.',
+        factsNote: 'Distance and elevation figures are approximate and vary between sources, especially if you add the Mirador La Gota and the natural pools. The reserve is private, and opening hours, entrance fees and swimming conditions can change. Confirm current details when booking.',
+        whatToBring: [
+          'Comfortable walking or hiking shoes with good grip',
+          'Lightweight, quick-drying clothing',
+          'Swimsuit and towel if you plan to use the natural pools',
+          'Light rain jacket or waterproof layer',
+          'At least 1 litre of water per person',
+          'Snacks',
+          'Sunscreen and insect repellent',
+          'Cash for the reserve entrance fee',
+          'Dry bag or waterproof cover for your phone and valuables',
+          'A change of clothes and shoes for the drive back',
+        ],
+        whatToBringNote: 'The route includes stairs, uneven steps and a river crossing. Rocks near the waterfall and pools can be slippery. Wear shoes with good grip and follow the reserve staff’s safety instructions.',
+        includedItems: ['Local naturalist guide', 'Guided visit and naturalist interpretation', 'Planning and logistics support'],
+        notIncludedItems: ['Entrance fee to the private reserve', 'Meals and drinks', 'Private transfers', 'Optional activities offered on site'],
+        bookLabel: 'Book Now',
+        contactLabel: 'Contact for more info',
+        ctaText: 'Explore Catarata Tesoro Escondido with a local naturalist guide.',
+        galleryTitle: 'Catarata Tesoro Escondido gallery',
+        relatedLinks: [
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-costa-rica' },
+          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Cloud Forest Night Walk', to: '/tours/caminata-nocturna' },
+          { label: 'Hiking and nature experiences in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
+        ],
+        photoAlts: [
+          'Catarata Tesoro Escondido waterfall in Bajos del Toro, Costa Rica',
+          'Water and natural surroundings at Catarata Tesoro Escondido in Bajos del Toro, Costa Rica',
+        ],
+        photoCaptions: [
+          'Catarata Tesoro Escondido in its forest setting',
+          'The reserve’s water and natural surroundings',
+        ],
+        faqs: [
+          { q: 'Where is Catarata Tesoro Escondido located?', a: 'Catarata Tesoro Escondido is in Bajos del Toro, Sarchí, Alajuela, Costa Rica, in the mountains of the Central Valley. It is a private nature reserve, roughly two hours by road from San José depending on traffic and route.' },
+          { q: 'How tall is Catarata Tesoro Escondido?', a: 'Published figures vary: some sources list about 49 metres (160 feet), while others report around 65 metres (213 feet). Treat the height as approximate. The waterfall is known for its blue-green water and its setting in a forested canyon.' },
+          { q: 'How long is the trail to Catarata Tesoro Escondido?', a: 'The route to the main waterfall is approximately 3.4 km (2.1 miles) round trip, with about 175 metres (575 feet) of elevation gain. Most visitors walk for 1–1.5 hours without long stops; allow 2–3 hours for a guided visit that includes the waterfall and natural pools. Adding the Mirador La Gota makes the outing longer.' },
+          { q: 'How difficult is the hike?', a: 'The hike is generally easy to moderate. The trail includes stairs, uneven steps, a river crossing and slippery rocks near the waterfall. A reasonable level of fitness and shoes with good grip are recommended.' },
+          { q: 'Can you swim at Catarata Tesoro Escondido?', a: 'Swimming is allowed in the natural pools, subject to water levels, currents and the reserve’s current rules. The water is cold, and there may be no lifeguard. Follow staff instructions and never enter the water when conditions look unsafe.' },
+          { q: 'Is Catarata Tesoro Escondido suitable for children?', a: 'Active children can enjoy the visit, but the stairs, uneven steps, river crossing and deep natural pools require close supervision. Confirm current conditions with the reserve and tell us the ages in your group so we can plan accordingly.' },
+          { q: 'Is Catarata Tesoro Escondido accessible?', a: 'No. The reserve does not have a wheelchair-accessible entrance or parking, and the trail is not suitable for wheelchairs or strollers. The route includes stairs, uneven surfaces and a river crossing.' },
+          { q: 'How much is the entrance fee?', a: 'Catarata Tesoro Escondido is a private reserve, and its entrance fee is not included in the tour price. Recent visitor reports place general entry at roughly ₡5,000–7,500 (about US$10–15) per person, with package options available. Rates can change, so confirm the current fee when booking.' },
+          { q: 'What are the opening hours?', a: 'The reserve generally opens at 8 AM and closes between 3 PM and 4 PM, depending on the day. Hours can change, so confirm the current schedule before you visit.' },
+          { q: 'What should I bring?', a: 'Bring shoes with good grip, quick-drying clothing, a swimsuit and towel if you plan to use the pools, a rain jacket, water, snacks, sunscreen, insect repellent and cash for the entrance fee. A dry bag is useful for protecting your phone and valuables.' },
+          { q: 'What happens if it rains?', a: 'Rain is common in Bajos del Toro. Trail surfaces, stairs and rocks can become slippery, and river or pool conditions can change quickly. Follow your guide’s advice, and the reserve may restrict access to some areas if conditions are unsafe.' },
+          { q: 'Do I need a guide to visit Catarata Tesoro Escondido?', a: 'A guide is not required for general entry, but a local naturalist guide can enrich the visit by explaining the forest, rivers, geology and wildlife, and by helping you navigate the trail at a comfortable pace. Check the reserve’s current access requirements before visiting.' },
+          { q: 'Can I combine Catarata Tesoro Escondido with other waterfalls?', a: 'Yes, it can be combined with other Bajos del Toro attractions such as Catarata del Toro, Blue Falls or Vuelta del Cañón, depending on opening hours, trail conditions and your available time. Contact Wild Path Costa Rica to plan a realistic itinerary.' },
+        ],
+        seoTitle: 'Catarata Tesoro Escondido Costa Rica | Waterfall in Bajos del Toro',
+        seoDescription: 'Visit Catarata Tesoro Escondido in Bajos del Toro, Costa Rica. Discover its blue water, natural pools and forest trails with local naturalist guides.',
       },
       es: {
-        name: 'Tesoro Escondido',
-        eyebrow: 'RESERVA NATURAL · BAJOS DEL TORO',
-        shortDescription: 'Explora un área de bosque rica en aves y fauna con un guía que sabe dónde mirar.',
+        name: 'Catarata Tesoro Escondido',
+        heroTitle: 'Catarata Tesoro Escondido: una cascada azul escondida en Bajos del Toro',
+        heroIntro: 'Descubre la Catarata Tesoro Escondido, una llamativa catarata azul escondida en los bosques nublados de Bajos del Toro, Alajuela. Recorre senderos de bosque y puentes de madera en una reserva natural privada, disfruta de las pozas naturales y admira el paisaje con un guía naturalista local. Es una experiencia de catarata más tranquila en la Cordillera Central de Costa Rica.',
+        heroImageAlt: 'Catarata Tesoro Escondido rodeada de bosque en Bajos del Toro, Costa Rica',
+        eyebrow: 'EXPERIENCIA DE CATARATA · BAJOS DEL TORO',
+        shortDescription: 'Una catarata azul escondida con senderos de bosque, pozas naturales y un entorno de reserva privada en Bajos del Toro.',
         intro: [
-          'Tesoro Escondido es un área de bosque tranquila donde el valor está en los detalles: aves en el dosel, ranas en el sotobosque y pequeñas señales de fauna fáciles de pasar por alto.',
-          'Una caminata guiada te ayuda a bajar el ritmo y comprender las relaciones entre el bosque, sus animales y el paisaje de Bajos del Toro.',
+          'La Catarata Tesoro Escondido es una reserva natural privada en las montañas de Bajos del Toro, Alajuela. Su nombre significa "tesoro escondido", y se llega a la catarata por una ruta de bosque que cruza el Río Desagüe y atraviesa fincas, bosque secundario y puentes de madera.',
+          'La catarata principal es conocida por su agua azul verdosa, un color asociado con los minerales que arrastran las laderas del volcán Poás. Cerca de la caída, las pozas naturales ofrecen lugares para refrescarse, y un pequeño desvío lleva al Mirador La Gota, con vistas al valle.',
+          'El sendero es relativamente accesible, pero no es plano. Habrá escaleras, escalones irregulares, un cruce de río y piedras resbaladizas cerca de la catarata. Tómate tu tiempo y sigue las indicaciones de tu guía.',
+          'Con Wild Path Costa Rica, visita la catarata con un guía naturalista local que puede explicarte el bosque, los ríos, la geología y la fauna de la reserva, y ayudarte a planificar la caminata según tu ritmo e intereses.',
+          'Ya sea que busques una parada escénica, un lugar para nadar en pozas naturales o una alternativa más tranquila a las atracciones más concurridas de la zona, la Catarata Tesoro Escondido es una gran incorporación a tu itinerario en Bajos del Toro.',
         ],
-        highlights: ['Caminata guiada por el bosque', 'Observación de aves y anfibios', 'Plantas nativas y ecología forestal', 'Interpretación de un naturalista local'],
-        duration: '2–4 horas',
-        difficulty: 'Fácil a moderada',
-        meetingPoint: 'Bajos del Toro, Alajuela (se confirma al reservar)',
+        highlights: [
+          'Conoce la catarata azul verdosa Tesoro Escondido.',
+          'Camina entre bosque, fincas y puentes de madera.',
+          'Cruza el Río Desagüe a pie.',
+          'Visita pozas naturales donde el baño puede estar permitido.',
+          'Disfruta de las vistas desde el Mirador La Gota.',
+          'Aprende sobre el bosque nublado, los ríos y la geología con un guía local.',
+          'Vive una experiencia de catarata más tranquila en Bajos del Toro.',
+        ],
+        duration: 'Aproximadamente 2–3 horas',
+        difficulty: 'Fácil a moderada, con escaleras y secciones irregulares',
+        meetingPoint: 'Bajos del Toro, Alajuela, Costa Rica (se confirma al reservar)',
         groupSize: 'Grupos pequeños',
-        whatToBring: ['Zapatos cómodos', 'Impermeable', 'Binoculares si tienes', 'Cámara y repelente de insectos'],
-        photoAlts: ['Sendero de bosque maduro en Tesoro Escondido', 'Interior del bosque nublado cerca de Bajos del Toro', 'Helechos junto a un sendero'],
-        photoCaptions: ['Dentro del bosque', 'Vegetación de bosque nublado', 'Detalles del sotobosque'],
-        faqs: [
-          { q: '¿Es adecuado para niños?', a: 'Muchas caminatas se pueden adaptar para familias. Cuéntanos las edades y te sugeriremos la mejor opción.' },
-          { q: '¿La comida está incluida?', a: 'No. Las comidas y bebidas no están incluidas en el precio del tour.' },
+        details: [
+          { label: 'Destino', value: 'Catarata Tesoro Escondido' },
+          { label: 'Ubicación', value: 'Bajos del Toro, Alajuela, Costa Rica' },
+          { label: 'Altura de la catarata', value: 'Aproximadamente 49–65 m / 160–213 pies (las cifras varían)' },
+          { label: 'Distancia del sendero', value: 'Aproximadamente 3,4 km / 2,1 millas ida y vuelta hasta la catarata principal' },
+          { label: 'Ganancia de elevación', value: 'Aproximadamente 175 m / 575 pies' },
+          { label: 'Duración', value: 'Aproximadamente 2–3 horas' },
+          { label: 'Dificultad', value: 'Fácil a moderada, con escaleras, escalones irregulares y un cruce de río' },
+          { label: 'Natación', value: 'Permitida en las pozas naturales, según las condiciones' },
+          { label: 'Entrada', value: 'Reserva privada; la entrada no está incluida' },
+          { label: 'Accesibilidad', value: 'Sin entrada ni parqueo accesibles para sillas de ruedas' },
+          { label: 'Tipo de experiencia', value: 'Excursión de naturaleza y cataratas' },
         ],
-        seoTitle: 'Caminata natural en Tesoro Escondido | Wild Path',
-        seoDescription: 'Caminata guiada en Tesoro Escondido, Bajos del Toro: aves, fauna e interpretación del bosque nublado.',
+        factsNote: 'Las distancias y elevaciones son aproximadas y varían entre fuentes, especialmente si se añaden el Mirador La Gota y las pozas naturales. La reserva es privada y los horarios, las tarifas de entrada y las condiciones para nadar pueden cambiar. Confirma los detalles actuales al reservar.',
+        whatToBring: [
+          'Zapatos cómodos para caminar o de senderismo con buen agarre',
+          'Ropa ligera de secado rápido',
+          'Traje de baño y toalla si planeas usar las pozas naturales',
+          'Chaqueta ligera o capa impermeable',
+          'Al menos 1 litro de agua por persona',
+          'Meriendas',
+          'Protector solar y repelente de insectos',
+          'Efectivo para la entrada a la reserva',
+          'Bolsa seca o funda impermeable para el teléfono y los objetos de valor',
+          'Ropa y zapatos extra para el regreso',
+        ],
+        whatToBringNote: 'La ruta incluye escaleras, escalones irregulares y un cruce de río. Las rocas cerca de la catarata y las pozas pueden estar resbaladizas. Usa zapatos con buen agarre y sigue las instrucciones de seguridad del personal de la reserva.',
+        includedItems: ['Guía naturalista local', 'Visita guiada e interpretación naturalista', 'Apoyo con la planificación y la logística'],
+        notIncludedItems: ['Entrada a la reserva privada', 'Comidas y bebidas', 'Traslados privados', 'Actividades opcionales ofrecidas en el lugar'],
+        bookLabel: 'Reservar ahora',
+        contactLabel: 'Consultar por este tour',
+        ctaText: 'Explora la Catarata Tesoro Escondido con un guía naturalista local.',
+        galleryTitle: 'Galería de la Catarata Tesoro Escondido',
+        relatedLinks: [
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
+          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
+          { label: 'Caminata nocturna en el bosque nublado', to: '/tours/caminata-nocturna' },
+          { label: 'Caminatas y naturaleza en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
+        ],
+        photoAlts: [
+          'Catarata Tesoro Escondido en Bajos del Toro, Costa Rica',
+          'Agua y entorno natural de la Catarata Tesoro Escondido en Bajos del Toro, Costa Rica',
+        ],
+        photoCaptions: [
+          'La Catarata Tesoro Escondido en su entorno de bosque',
+          'El agua y el entorno natural de la reserva',
+        ],
+        faqs: [
+          { q: '¿Dónde está la Catarata Tesoro Escondido?', a: 'La Catarata Tesoro Escondido está en Bajos del Toro, Sarchí, Alajuela, Costa Rica, en las montañas del Valle Central. Es una reserva natural privada, a unas dos horas por carretera de San José según el tráfico y la ruta.' },
+          { q: '¿Qué altura tiene la Catarata Tesoro Escondido?', a: 'Las cifras publicadas varían: algunas fuentes indican unos 49 metros (160 pies), mientras que otras reportan alrededor de 65 metros (213 pies). Considera la altura como aproximada. La catarata es conocida por su agua azul verdosa y su entorno en un cañón boscoso.' },
+          { q: '¿Cuánto mide el sendero a la Catarata Tesoro Escondido?', a: 'La ruta hasta la catarata principal es de aproximadamente 3,4 km (2,1 millas) ida y vuelta, con unos 175 metros (575 pies) de ganancia de elevación. La mayoría camina entre 1 y 1,5 horas sin paradas largas; calcula 2–3 horas para una visita guiada que incluya la catarata y las pozas naturales. Añadir el Mirador La Gota alarga la salida.' },
+          { q: '¿Qué tan difícil es la caminata?', a: 'La caminata es generalmente fácil a moderada. El sendero incluye escaleras, escalones irregulares, un cruce de río y rocas resbaladizas cerca de la catarata. Se recomienda una condición física razonable y zapatos con buen agarre.' },
+          { q: '¿Se puede nadar en la Catarata Tesoro Escondido?', a: 'El baño está permitido en las pozas naturales, según los niveles de agua, las corrientes y las reglas actuales de la reserva. El agua es fría y puede no haber salvavidas. Sigue las instrucciones del personal y no entres al agua cuando las condiciones no sean seguras.' },
+          { q: '¿Es adecuada para niños?', a: 'Niños activos pueden disfrutar la visita, pero las escaleras, los escalones irregulares, el cruce de río y las pozas naturales profundas requieren supervisión cercana. Confirma las condiciones actuales con la reserva y cuéntanos las edades de tu grupo para planificar.' },
+          { q: '¿Es accesible la Catarata Tesoro Escondido?', a: 'No. La reserva no tiene entrada ni parqueo accesibles para sillas de ruedas, y el sendero no es apto para sillas de ruedas ni coches de bebé. La ruta incluye escaleras, superficies irregulares y un cruce de río.' },
+          { q: '¿Cuánto cuesta la entrada?', a: 'La Catarata Tesoro Escondido es una reserva privada y la entrada no está incluida en el precio del tour. Reportes recientes de visitantes sitúan la entrada general entre ₡5.000 y ₡7.500 (aproximadamente US$10–15) por persona, con opciones de paquetes. Las tarifas pueden cambiar, así que confirma la tarifa actual al reservar.' },
+          { q: '¿Cuáles son los horarios?', a: 'La reserva generalmente abre a las 8 a. m. y cierra entre las 3 p. m. y las 4 p. m., según el día. Los horarios pueden cambiar, así que confirma el horario actual antes de visitar.' },
+          { q: '¿Qué debo llevar?', a: 'Lleva zapatos con buen agarre, ropa de secado rápido, traje de baño y toalla si planeas usar las pozas, impermeable, agua, meriendas, protector solar, repelente de insectos y efectivo para la entrada. Una bolsa seca es útil para proteger el teléfono y los objetos de valor.' },
+          { q: '¿Qué pasa si llueve?', a: 'La lluvia es común en Bajos del Toro. Las superficies del sendero, las escaleras y las rocas pueden volverse resbaladizas, y las condiciones del río o las pozas pueden cambiar rápidamente. Sigue las indicaciones de tu guía, y la reserva puede restringir el acceso a algunas áreas si las condiciones no son seguras.' },
+          { q: '¿Necesito un guía para visitar la Catarata Tesoro Escondido?', a: 'No se exige guía para la entrada general, pero un guía naturalista local puede enriquecer la visita al explicar el bosque, los ríos, la geología y la fauna, y al ayudarte a recorrer el sendero a un ritmo cómodo. Verifica los requisitos de acceso actuales de la reserva antes de visitar.' },
+          { q: '¿Puedo combinar la Catarata Tesoro Escondido con otras cataratas?', a: 'Sí, se puede combinar con otras atracciones de Bajos del Toro como la Catarata del Toro, las Cataratas Celestes o Vuelta del Cañón, según los horarios, las condiciones del sendero y el tiempo disponible. Contacta a Wild Path Costa Rica para planificar un itinerario realista.' },
+        ],
+        seoTitle: 'Catarata Tesoro Escondido Costa Rica | Catarata en Bajos del Toro',
+        seoDescription: 'Visita la Catarata Tesoro Escondido en Bajos del Toro, Costa Rica. Descubre su agua azul, pozas naturales y senderos de bosque con guías naturalistas.',
       },
-      fr: { name: 'Tesoro Escondido', shortDescription: 'Explorer une zone forestière riche en oiseaux et en faune avec un guide local.' },
-      de: { name: 'Tesoro Escondido', shortDescription: 'Ein Waldgebiet reich an Vögeln und Tierwelt – mit einem ortskundigen Führer.' },
+      fr: { name: 'Catarata Tesoro Escondido', shortDescription: 'Une cascade bleue cachée, avec sentiers forestiers, piscines naturelles et réserve privée à Bajos del Toro.' },
+      de: { name: 'Catarata Tesoro Escondido', shortDescription: 'Ein versteckter blauer Wasserfall mit Waldwegen, natürlichen Becken und einem privaten Schutzgebiet in Bajos del Toro.' },
     },
   },
   {

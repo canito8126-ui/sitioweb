@@ -188,6 +188,22 @@ const pagesEn = {
           'Local naturalist guide',
         ],
       },
+      tesoro: {
+        title: 'Catarata Tesoro Escondido',
+        description:
+          'Discover a hidden blue waterfall in Bajos del Toro, with forest trails, wooden bridges, natural pools and a private-reserve setting.',
+        duration: 'Approximately 2–3 hours',
+        groupSize: 'Small groups',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Blue-green waterfall in a forested canyon',
+          'Forest trails and wooden bridges',
+          'Río Desagüe crossing',
+          'Natural pools where swimming may be allowed',
+          'Mirador La Gota viewpoint',
+          'Local naturalist guide',
+        ],
+      },
       vuelta: {
         title: 'Vuelta del Cañón Waterfall Hike',
         description:
@@ -646,6 +662,22 @@ const pagesEs = {
           'Entorno de cráter volcánico',
           'Senderos y miradores en el bosque nublado',
           'Más de 350 escalones hasta la base',
+          'Guía naturalista local',
+        ],
+      },
+      tesoro: {
+        title: 'Catarata Tesoro Escondido',
+        description:
+          'Descubre una catarata azul escondida en Bajos del Toro, con senderos de bosque, puentes de madera, pozas naturales y un entorno de reserva privada.',
+        duration: 'Aproximadamente 2–3 horas',
+        groupSize: 'Grupos pequeños',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Catarata azul verdosa en un cañón boscoso',
+          'Senderos de bosque y puentes de madera',
+          'Cruce del Río Desagüe',
+          'Pozas naturales donde el baño puede estar permitido',
+          'Mirador La Gota',
           'Guía naturalista local',
         ],
       },

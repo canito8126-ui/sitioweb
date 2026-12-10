@@ -387,7 +387,7 @@ function TourContent({ tour }: { tour: Tour }) {
         <div className="max-w-7xl mx-auto">
           <p className="micro-label text-wp-yellow mb-4">{ui.gallery}</p>
           <h2 className="headline-md text-wp-forest mb-10">{copy.galleryTitle ?? copy.name}</h2>
-          <div className="grid md:grid-cols-3 gap-5 lg:gap-6">
+          <div className={`grid gap-5 lg:gap-6 ${tour.photos.length === 1 ? 'md:grid-cols-1' : tour.photos.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
             {tour.photos.map((photo, index) => (
               <figure key={photo} className="bg-white shadow-card overflow-hidden">
                 <div className="aspect-[4/3] overflow-hidden">
@@ -526,6 +526,11 @@ export default function TourDetail() {
   // Legacy / alternate URL for the Catarata del Toro page.
   if (slug === 'catarata-del-toro-waterfall') {
     return <Navigate to="/tours/catarata-del-toro" replace />
+  }
+
+  // Alternate URL using the full "Catarata Tesoro Escondido" name.
+  if (slug === 'catarata-tesoro-escondido') {
+    return <Navigate to="/tours/tesoro-escondido" replace />
   }
 
   const tour = getTourBySlug(slug)
