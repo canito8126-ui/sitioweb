@@ -586,6 +586,7 @@ const es: HomeContent = {
         tourSlug: 'rio-agrio-dino-land-tour-bajos-del-toro',
         href: '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
         meta: 'Naturaleza · Historia local',
+        priceKey: 'rioAgrio',
       },
       {
         title: 'Caminata nocturna en Bajos del Toro',
@@ -917,6 +918,7 @@ const fr: HomeContent = {
         tourSlug: 'rio-agrio-dino-land-tour-bajos-del-toro',
         href: '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
         meta: 'Nature · Histoire locale',
+        priceKey: 'rioAgrio',
       },
       {
         title: 'Marche nocturne à Bajos del Toro',
@@ -1248,6 +1250,7 @@ const de: HomeContent = {
         tourSlug: 'rio-agrio-dino-land-tour-bajos-del-toro',
         href: '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
         meta: 'Natur · Lokale Geschichte',
+        priceKey: 'rioAgrio',
       },
       {
         title: 'Nachtwanderung in Bajos del Toro',
