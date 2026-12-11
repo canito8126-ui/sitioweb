@@ -108,6 +108,8 @@ const pagesEn = {
       alt: 'Experiences',
     },
     bookCta: 'Book this experience',
+    viewImage: 'View full image',
+    closeImage: 'Close image',
     cta: {
       title: 'Want something more personalized?',
       subtitle:
@@ -585,6 +587,8 @@ const pagesEs = {
       alt: 'Experiencias',
     },
     bookCta: 'Reservar esta experiencia',
+    viewImage: 'Ver imagen completa',
+    closeImage: 'Cerrar imagen',
     cta: {
       title: '¿Quieres algo más personalizado?',
       subtitle:
@@ -1063,6 +1067,8 @@ pagesFr.experiences.hero.subtitle =
   'Découvrez les merveilles naturelles du Costa Rica grâce à des expériences conçues pour vous connecter de manière authentique à la nature.'
 pagesFr.experiences.hero.alt = 'Expériences'
 pagesFr.experiences.bookCta = 'Réserver cette expérience'
+pagesFr.experiences.viewImage = 'Voir l’image en grand'
+pagesFr.experiences.closeImage = 'Fermer l’image'
 pagesFr.experiences.cta.title = 'Vous cherchez quelque chose de plus personnalisé ?'
 pagesFr.experiences.cta.subtitle =
   'Nous pouvons combiner plusieurs expériences ou créer quelque chose de complètement nouveau selon vos intérêts et votre temps disponible.'
@@ -1239,6 +1245,8 @@ pagesDe.experiences.hero.subtitle =
   'Entdecken Sie die Naturwunder Costa Ricas mit Erlebnissen, die Ihnen helfen, authentisch mit der Natur in Verbindung zu treten.'
 pagesDe.experiences.hero.alt = 'Erlebnisse'
 pagesDe.experiences.bookCta = 'Dieses Erlebnis buchen'
+pagesDe.experiences.viewImage = 'Bild in voller Größe ansehen'
+pagesDe.experiences.closeImage = 'Bild schließen'
 pagesDe.experiences.cta.title = 'Möchten Sie etwas Persönlicheres?'
 pagesDe.experiences.cta.subtitle =
   'Wir können mehrere Erlebnisse kombinieren oder etwas völlig Neues basierend auf Ihren Interessen und Ihrer Zeit gestalten.'

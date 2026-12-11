@@ -87,9 +87,17 @@ function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string
       className="group flex flex-col bg-white shadow-card hover:shadow-hover transition-shadow overflow-hidden"
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-wp-cream">
+        <img
+          src={images[0]}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
+          className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
+        />
         {images.length > 1 ? (
           <>
-            <div className="swipe-track flex h-full w-full snap-x snap-mandatory overflow-x-auto">
+            <div className="swipe-track relative z-10 flex h-full w-full snap-x snap-mandatory overflow-x-auto">
               {images.map((src, index) => (
                 <div key={src} className="h-full w-full shrink-0 snap-center overflow-hidden">
                   <img
@@ -101,13 +109,13 @@ function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string
                     alt={imageAlts[index] ?? card.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    className="h-full w-full object-contain"
                   />
                 </div>
               ))}
             </div>
             <div
-              className="pointer-events-none absolute bottom-3 left-1/2 flex -translate-x-1/2 gap-1.5"
+              className="pointer-events-none absolute bottom-3 left-1/2 z-10 flex -translate-x-1/2 gap-1.5"
               aria-hidden="true"
             >
               {images.map((src) => (
@@ -121,7 +129,7 @@ function ActivityTile({ card, ctaLabel }: { card: ActivityCard; ctaLabel: string
             alt={card.imageAlt}
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+            className="relative z-10 h-full w-full object-contain"
           />
         )}
       </div>
@@ -350,13 +358,21 @@ export default function Home() {
                 to={card.href}
                 className="group bg-white/5 border border-white/10 hover:border-wp-yellow/60 transition-colors overflow-hidden"
               >
-                <div className="aspect-[16/10] overflow-hidden bg-wp-forest">
+                <div className="relative aspect-[16/10] overflow-hidden bg-wp-forest">
+                  <img
+                    src={card.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
+                  />
                   <img
                     src={card.image}
                     alt={card.imageAlt}
                     loading="lazy"
                     decoding="async"
-                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                    className="relative z-10 h-full w-full object-contain"
                   />
                 </div>
                 <div className="p-6">

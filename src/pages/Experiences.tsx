@@ -1,9 +1,10 @@
-import { useEffect, useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import ImageLightbox from '../components/ImageLightbox'
 import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
 import { getTourUi } from '../data/tours'
 import { 
@@ -16,7 +17,8 @@ import {
   MapPin,
   ArrowRight,
   Clock,
-  Users
+  Users,
+  ZoomIn
 } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -37,6 +39,7 @@ const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Mo
 
 export default function Experiences() {
   const { t, i18n } = useTranslation()
+  const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null)
 
   useSeo({
     title: t('pages.experiences.hero.title'),
@@ -121,13 +124,44 @@ export default function Experiences() {
                 id={exp.key}
                 className="experience-card scroll-mt-28 bg-white shadow-card overflow-hidden group hover:shadow-hover transition-shadow"
               >
-                <div className="relative h-64 overflow-hidden">
-                  <img 
-                    src={exp.image} 
-                    alt={exp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                <div className="relative aspect-[4/3] overflow-hidden bg-wp-forest">
+                  <img
+                    src={exp.image}
+                    alt=""
+                    aria-hidden="true"
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl"
                   />
-                  <div className="absolute top-4 left-4 w-12 h-12 bg-wp-yellow flex items-center justify-center">
+                  <button
+                    type="button"
+                    className="group/image absolute inset-0 flex h-full w-full cursor-zoom-in items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-wp-yellow"
+                    aria-label={`${t('pages.experiences.viewImage')}: ${exp.title}`}
+                    onClick={() => setSelectedImage({ src: exp.image, alt: exp.title })}
+                  >
+                    <img
+                      src={exp.image}
+                      alt={exp.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-contain"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute inset-0 flex items-center justify-center bg-wp-forest/0 transition-colors duration-300 group-hover/image:bg-wp-forest/20"
+                    >
+                      <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/90 text-wp-forest opacity-0 shadow-lg transition-opacity duration-300 group-hover/image:opacity-100 group-focus-visible/image:opacity-100">
+                        <ZoomIn size={20} />
+                      </span>
+                    </span>
+                  </button>
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute bottom-4 right-4 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-wp-forest shadow-md"
+                  >
+                    <ZoomIn size={16} />
+                  </span>
+                  <div className="pointer-events-none absolute top-4 left-4 z-10 w-12 h-12 bg-wp-yellow flex items-center justify-center">
                     <exp.icon size={24} className="text-[#1B3A20]" />
                   </div>
                 </div>
@@ -204,6 +238,15 @@ export default function Experiences() {
           </Link>
         </div>
       </section>
+
+      {selectedImage && (
+        <ImageLightbox
+          src={selectedImage.src}
+          alt={selectedImage.alt}
+          closeLabel={t('pages.experiences.closeImage')}
+          onClose={() => setSelectedImage(null)}
+        />
+      )}
     </div>
   )
 }
