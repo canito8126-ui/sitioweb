@@ -1,5 +1,10 @@
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import {
+  WILD_PATH_DIRECTIONS_URL,
+  WILD_PATH_MAP_EMBED_URL,
+  WILD_PATH_MAP_LINK,
+} from '../data/location'
 import { 
   Phone, 
   Mail, 
@@ -9,6 +14,8 @@ import {
   Facebook,
   Youtube,
   Clock,
+  ExternalLink,
+  Navigation,
 } from 'lucide-react'
 
 const TikTokIcon = () => (
@@ -112,7 +119,7 @@ export default function Contact() {
 
               <div className="flex items-start gap-4 mb-10">
                 <a
-                  href="https://share.google/J5r0jYtvQVgZMQ4v7"
+                  href={WILD_PATH_MAP_LINK}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex-shrink-0"
@@ -125,7 +132,7 @@ export default function Contact() {
                   </p>
                   <p className="text-graytext">
                     <a
-                      href="https://share.google/J5r0jYtvQVgZMQ4v7"
+                      href={WILD_PATH_MAP_LINK}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:underline"
@@ -249,6 +256,66 @@ export default function Contact() {
                   {t('pages.contact.privacyLink')}
                 </a>
               </p>
+            </div>
+          </div>
+
+          <div className="mt-12 lg:mt-20 grid overflow-hidden border border-wp-forest/10 bg-white shadow-card lg:grid-cols-5">
+            <div className="flex flex-col justify-between bg-wp-forest p-8 text-white lg:col-span-2 lg:p-10">
+              <div>
+                <p className="micro-label text-wp-yellow mb-3 tracking-[0.15em]">
+                  {t('pages.contact.mapEyebrow')}
+                </p>
+                <h3 className="font-display font-bold text-2xl lg:text-3xl mb-4">
+                  {t('pages.contact.mapTitle')}
+                </h3>
+                <p className="text-sm leading-relaxed text-white/70 mb-7">
+                  {t('pages.contact.mapDescription')}
+                </p>
+                <div className="flex items-start gap-3 border-l-2 border-wp-yellow/70 pl-4">
+                  <MapPin size={18} className="mt-0.5 shrink-0 text-wp-yellow" aria-hidden="true" />
+                  <div>
+                    <p className="micro-label text-wp-yellow/90 mb-1">
+                      {t('pages.contact.mapBaseLabel')}
+                    </p>
+                    <p className="font-display font-semibold">
+                      {t('pages.contact.locationLine')}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a
+                  href={WILD_PATH_DIRECTIONS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 bg-wp-yellow px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#1B3A20] transition-colors hover:bg-white"
+                >
+                  <Navigation size={16} aria-hidden="true" />
+                  {t('pages.contact.mapDirections')}
+                </a>
+                <a
+                  href={WILD_PATH_MAP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white/10"
+                >
+                  <ExternalLink size={16} aria-hidden="true" />
+                  {t('pages.contact.mapOpen')}
+                </a>
+              </div>
+            </div>
+
+            <div className="relative min-h-[320px] lg:col-span-3 lg:min-h-[420px]">
+              <iframe
+                title={`${t('pages.contact.mapTitle')} - Wild Path Costa Rica`}
+                src={WILD_PATH_MAP_EMBED_URL}
+                className="absolute inset-0 h-full w-full"
+                style={{ border: 0 }}
+                loading="lazy"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
             </div>
           </div>
         </div>

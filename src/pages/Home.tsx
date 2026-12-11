@@ -25,9 +25,9 @@ import {
   type HeroActivityKey,
 } from '../data/homeContent'
 import { getTourBySlug, getTourCopy } from '../data/tours'
+import { WILD_PATH_DIRECTIONS_URL, WILD_PATH_MAP_EMBED_URL } from '../data/location'
 
 const WHATSAPP_URL = 'https://wa.me/50689857750'
-const DIRECTIONS_URL = 'https://share.google/iHZijzNVzEOdAo1wp'
 
 const HERO_ACTIVITY_ICONS: Record<HeroActivityKey, LucideIcon> = {
   birdwatching: Bird,
@@ -549,7 +549,7 @@ export default function Home() {
           <div className="mt-16 overflow-hidden border border-wp-forest/10 shadow-card">
             <iframe
               title={`${t('home.mapTitle')} - Wild Path Costa Rica`}
-              src="https://www.google.com/maps?q=10.2332253,-84.3037033&z=15&output=embed"
+              src={WILD_PATH_MAP_EMBED_URL}
               className="block h-72 w-full sm:h-80"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
@@ -557,7 +557,7 @@ export default function Home() {
             />
           </div>
           <div className="mt-6 text-center">
-            <a href={DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
+            <a href={WILD_PATH_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer" className="btn-primary inline-flex items-center gap-2">
               {t('home.mapDirections')}
               <ArrowRight size={18} aria-hidden="true" />
             </a>

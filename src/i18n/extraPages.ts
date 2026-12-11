@@ -343,6 +343,13 @@ const pagesEn = {
     formDisclaimer:
       'This form is handled by FormSubmit.co. By submitting, you accept our privacy policy.',
     privacyLink: 'privacy policy',
+    mapEyebrow: 'FIND US',
+    mapTitle: 'How to get to our base',
+    mapDescription:
+      'Our operations base is in Bajos del Toro, in the heart of the cloud forest. Use the map to plan your arrival or open the route in Google Maps.',
+    mapBaseLabel: 'Operations base',
+    mapDirections: 'GET DIRECTIONS',
+    mapOpen: 'OPEN IN GOOGLE MAPS',
   },
   about: {
     hero: {
@@ -821,6 +828,13 @@ const pagesEs = {
     formDisclaimer:
       'Este formulario es gestionado por FormSubmit.co. Al enviar, aceptas nuestra',
     privacyLink: 'política de privacidad',
+    mapEyebrow: 'ENCUÉNTRANOS',
+    mapTitle: 'Cómo llegar a nuestra base',
+    mapDescription:
+      'Nuestra base de operaciones está en Bajos del Toro, en el corazón del bosque nublado. Usa el mapa para planificar tu llegada o abre la ruta en Google Maps.',
+    mapBaseLabel: 'Base de operaciones',
+    mapDirections: 'CÓMO LLEGAR',
+    mapOpen: 'ABRIR EN GOOGLE MAPS',
   },
   about: {
     hero: {
@@ -1126,6 +1140,13 @@ pagesFr.contact.formLoading = 'Chargement…'
 pagesFr.contact.formDisclaimer =
   'Ce formulaire est géré par FormSubmit.co. En soumettant, vous acceptez notre politique de confidentialité.'
 pagesFr.contact.privacyLink = 'politique de confidentialité'
+pagesFr.contact.mapEyebrow = 'NOUS TROUVER'
+pagesFr.contact.mapTitle = 'Comment rejoindre notre base'
+pagesFr.contact.mapDescription =
+  'Notre base d’opérations se trouve à Bajos del Toro, au cœur de la forêt nuageuse. Utilisez la carte pour préparer votre arrivée ou ouvrez l’itinéraire dans Google Maps.'
+pagesFr.contact.mapBaseLabel = 'Base d’opérations'
+pagesFr.contact.mapDirections = 'ITINÉRAIRE'
+pagesFr.contact.mapOpen = 'OUVRIR DANS GOOGLE MAPS'
 pagesFr.about.hero.badge = 'NOTRE ESSENCE'
 pagesFr.about.hero.title = 'À propos'
 pagesFr.about.hero.subtitle =
@@ -1304,6 +1325,13 @@ pagesDe.contact.formLoading = 'Lädt…'
 pagesDe.contact.formDisclaimer =
   'Dieses Formular wird von FormSubmit.co verarbeitet. Durch das Absenden akzeptieren Sie unsere Datenschutzerklärung.'
 pagesDe.contact.privacyLink = 'Datenschutzerklärung'
+pagesDe.contact.mapEyebrow = 'SO FINDEN SIE UNS'
+pagesDe.contact.mapTitle = 'So erreichen Sie unsere Basis'
+pagesDe.contact.mapDescription =
+  'Unsere Basis liegt in Bajos del Toro, mitten im Nebelwald. Nutzen Sie die Karte, um Ihre Anreise zu planen, oder öffnen Sie die Route in Google Maps.'
+pagesDe.contact.mapBaseLabel = 'Betriebsbasis'
+pagesDe.contact.mapDirections = 'ROUTE ANZEIGEN'
+pagesDe.contact.mapOpen = 'IN GOOGLE MAPS ÖFFNEN'
 pagesDe.about.hero.badge = 'UNSERE ESSENZ'
 pagesDe.about.hero.title = 'Über uns'
 pagesDe.about.hero.subtitle =
