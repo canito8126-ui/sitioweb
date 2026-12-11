@@ -64,7 +64,7 @@
             "@type": "Organization",
             "@id": "https://wildpath.lat/#organization",
             "name": "Wild Path Costa Rica",
-            "alternateName": "Wild Path Tours",
+            "alternateName": ["Wild Path - Naturalist Guides", "Wild Path Tours"],
             "url": "https://wildpath.lat/",
             "logo": "https://wildpath.lat/images/logo-wildpath.png",
             "image": "https://wildpath.lat/images/about-team.jpg",
@@ -78,8 +78,10 @@
             ],
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "Bajos del Toro Amarillo, 100 mts antes de la estación biológica Volcán Viejo, Parque Nacional del Agua Juan Castro Blanco",
               "addressLocality": "Bajos del Toro",
               "addressRegion": "Alajuela",
+              "postalCode": "21203",
               "addressCountry": "CR"
             }
           },
@@ -94,16 +96,21 @@
           {
             "@type": ["LocalBusiness", "TravelAgency"],
             "@id": "https://wildpath.lat/#business",
-            "name": "Wild Path Costa Rica",
+            "name": "Wild Path - Naturalist Guides",
+            "alternateName": ["Wild Path Costa Rica", "Wild Path - Wildlife Tours"],
             "description": "Local naturalist guides offering guided waterfall hikes, cloud forest night walks, birdwatching and nature tours in Bajos del Toro, Alajuela, Costa Rica.",
             "url": "https://wildpath.lat/",
             "telephone": "+506 8985 7750",
             "email": "wildpathcr@gmail.com",
             "image": "https://wildpath.lat/images/about-team.jpg",
+            "logo": "https://wildpath.lat/images/logo-wildpath.png",
+            "hasMap": "https://www.google.com/maps/place/Wild+Path/@10.2332253,-84.3037033,17z/data=!3m1!4b1!4m6!3m5!1s0x8fa061136b4852f3:0xfcd6099c2483f145!8m2!3d10.2332253!4d-84.3037033!16s%2Fg%2F11wb9_lzfs",
             "address": {
               "@type": "PostalAddress",
+              "streetAddress": "Bajos del Toro Amarillo, 100 mts antes de la estación biológica Volcán Viejo, Parque Nacional del Agua Juan Castro Blanco",
               "addressLocality": "Bajos del Toro",
               "addressRegion": "Alajuela",
+              "postalCode": "21203",
               "addressCountry": "CR"
             },
             "geo": {
@@ -111,7 +118,23 @@
               "latitude": 10.2332253,
               "longitude": -84.3037033
             },
-            "areaServed": ["Bajos del Toro", "Alajuela", "Costa Rica"],
+            "openingHoursSpecification": [
+              {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": [
+                  "Monday",
+                  "Tuesday",
+                  "Wednesday",
+                  "Thursday",
+                  "Friday",
+                  "Saturday",
+                  "Sunday"
+                ],
+                "opens": "07:00",
+                "closes": "20:00"
+              }
+            ],
+            "areaServed": ["Bajos del Toro", "Sarchí", "Alajuela", "Costa Rica"],
             "parentOrganization": { "@id": "https://wildpath.lat/#organization" },
             "sameAs": [
               "https://www.instagram.com/wildpath.cr/",

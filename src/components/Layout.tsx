@@ -63,7 +63,7 @@ export default function Layout() {
 
   const navLinks = [
     { path: '/', label: t('nav.home') },
-    { path: '/experiencias', label: t('nav.experiences') },
+    { path: '/tours', label: t('nav.experiences') },
     { path: '/inspiracion', label: t('nav.inspiration') },
     { path: '/galeria', label: t('nav.gallery') },
     { path: '/blog', label: t('nav.blog') },

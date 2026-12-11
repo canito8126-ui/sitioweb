@@ -28,6 +28,31 @@ const WHATSAPP_URL = 'https://wa.me/50689857750'
 /** Blue Falls has its own price but stays grouped with the other waterfall tours. */
 const tourGroup = (priceKey: string) => (priceKey === 'blueFalls' ? 'waterfalls' : priceKey)
 
+/**
+ * Old and alternate tour URLs kept as client-side fallbacks. The production
+ * site also returns real 301 redirects from public/_redirects.
+ */
+const LEGACY_TOUR_REDIRECTS: Record<string, string> = {
+  'vuelta-del-canon': '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro',
+  'cataratas-celestes': '/tours/blue-falls-waterfall-tour-bajos-del-toro',
+  'catarata-del-toro-waterfall': '/tours/catarata-del-toro-waterfall-tour',
+  'catarata-tesoro-escondido': '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro',
+  'caminata-nocturna': '/tours/night-walk-tour-bajos-del-toro',
+  'night-walk-in-bajos-del-toro': '/tours/night-walk-tour-bajos-del-toro',
+
+  // Previous canonical slugs.
+  'blue-falls-costa-rica': '/tours/blue-falls-waterfall-tour-bajos-del-toro',
+  'catarata-del-toro': '/tours/catarata-del-toro-waterfall-tour',
+  'vuelta-del-canon-waterfall-hike': '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro',
+  'tesoro-escondido': '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro',
+  'rio-agrio-dino-land': '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
+  'night-walk-bajos-del-toro': '/tours/night-walk-tour-bajos-del-toro',
+  'avistamiento-de-aves': '/tours/birdwatching-tour-bajos-del-toro',
+  'senderismo-naturaleza': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
+  'guia-naturalista': '/tours/private-naturalist-guide-bajos-del-toro',
+  'cocina-tradicional': '/tours/traditional-cooking-experience-bajos-del-toro',
+}
+
 function TourContent({ tour }: { tour: Tour }) {
   const { i18n } = useTranslation()
   const language = i18n.language || 'en'
@@ -57,7 +82,7 @@ function TourContent({ tour }: { tour: Tour }) {
       name: copy.name,
       description: copy.shortDescription,
       image: schemaImages.map((photo) => `https://wildpath.lat${photo}`),
-      tourOperator: { '@id': 'https://wildpath.lat/#business' },
+      provider: { '@id': 'https://wildpath.lat/#business' },
       offers: {
         '@type': 'Offer',
         url: pageUrl,
@@ -164,7 +189,7 @@ function TourContent({ tour }: { tour: Tour }) {
           '@id': `${pageUrl}#breadcrumb`,
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: ui.breadcrumbHome, item: 'https://wildpath.lat/' },
-            { '@type': 'ListItem', position: 2, name: ui.breadcrumbExperiences, item: 'https://wildpath.lat/experiencias' },
+            { '@type': 'ListItem', position: 2, name: ui.breadcrumbExperiences, item: 'https://wildpath.lat/tours' },
             { '@type': 'ListItem', position: 3, name: copy.name, item: pageUrl },
           ],
         },
@@ -217,7 +242,7 @@ function TourContent({ tour }: { tour: Tour }) {
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-white/60 mb-8">
             <Link to="/" className="hover:text-white">{ui.breadcrumbHome}</Link>
             <ChevronRight size={12} aria-hidden="true" />
-            <Link to="/experiencias" className="hover:text-white">{ui.breadcrumbExperiences}</Link>
+            <Link to="/tours" className="hover:text-white">{ui.breadcrumbExperiences}</Link>
             <ChevronRight size={12} aria-hidden="true" />
             <span className="text-wp-yellow">{copy.name}</span>
           </nav>
@@ -463,7 +488,7 @@ function TourContent({ tour }: { tour: Tour }) {
             })}
           </div>
           <div className="text-center mt-12">
-            <Link to="/experiencias" className="btn-primary inline-flex items-center gap-2">
+            <Link to="/tours" className="btn-primary inline-flex items-center gap-2">
               {ui.allTours}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -515,33 +540,15 @@ function TourContent({ tour }: { tour: Tour }) {
 export default function TourDetail() {
   const { slug } = useParams()
 
-  if (slug === 'vuelta-del-canon') {
-    return <Navigate to="/tours/vuelta-del-canon-waterfall-hike" replace />
-  }
-
-  if (slug === 'cataratas-celestes') {
-    return <Navigate to="/tours/blue-falls-costa-rica" replace />
-  }
-
-  // Legacy / alternate URL for the Catarata del Toro page.
-  if (slug === 'catarata-del-toro-waterfall') {
-    return <Navigate to="/tours/catarata-del-toro" replace />
-  }
-
-  // Alternate URL using the full "Catarata Tesoro Escondido" name.
-  if (slug === 'catarata-tesoro-escondido') {
-    return <Navigate to="/tours/tesoro-escondido" replace />
-  }
-
-  // Legacy / alternate URLs for the night walk; keep old links working.
-  if (slug === 'caminata-nocturna' || slug === 'night-walk-in-bajos-del-toro') {
-    return <Navigate to="/tours/night-walk-bajos-del-toro" replace />
+  const legacyTarget = slug ? LEGACY_TOUR_REDIRECTS[slug] : undefined
+  if (legacyTarget) {
+    return <Navigate to={legacyTarget} replace />
   }
 
   const tour = getTourBySlug(slug)
 
   if (!tour) {
-    return <Navigate to="/experiencias" replace />
+    return <Navigate to="/tours" replace />
   }
 
   return <TourContent tour={tour} />

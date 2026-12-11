@@ -87,7 +87,7 @@ export interface Tour {
 
 export const TOURS: Tour[] = [
   {
-    slug: 'blue-falls-costa-rica',
+    slug: 'blue-falls-waterfall-tour-bajos-del-toro',
     priceKey: 'blueFalls',
     heroPhoto: '/images/blue-falls-costa-rica-hero.jpg',
     heroSrcSet: '/images/blue-falls-costa-rica-hero-960.jpg 960w, /images/blue-falls-costa-rica-hero.jpg 1280w',
@@ -192,11 +192,11 @@ export const TOURS: Tour[] = [
           { q: 'What other waterfalls can I visit in Bajos del Toro?', a: 'Bajos del Toro is home to several spectacular waterfalls and outdoor experiences, including Catarata del Toro, Vuelta del Cañón Waterfall, Río Agrio and other nature and hiking destinations. Explore our other tours to discover more of the region.' },
         ],
         relatedLinks: [
-          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Hiking and nature tours in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Hiking and nature tours in Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
         ],
         seoTitle: 'Blue Falls of Costa Rica Hike | 6 Waterfalls in Bajos del Toro',
@@ -284,11 +284,11 @@ export const TOURS: Tour[] = [
           { q: '¿Qué otras cataratas puedo visitar en Bajos del Toro?', a: 'Bajos del Toro cuenta con varias cataratas y experiencias al aire libre, como la Catarata del Toro, la catarata Vuelta del Cañón, Río Agrio y otros destinos de naturaleza y senderismo. Explora nuestros otros tours para conocer más de la región.' },
         ],
         relatedLinks: [
-          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Tours de senderismo y naturaleza en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Tours de senderismo y naturaleza en Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
         ],
         seoTitle: 'Caminata a las Cataratas Celestes | 6 cataratas en Bajos del Toro',
@@ -299,7 +299,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'catarata-del-toro',
+    slug: 'catarata-del-toro-waterfall-tour',
     priceKey: 'catarata',
     heroPhoto: '/images/catarata-del-toro-waterfall-hero.jpg',
     heroSrcSet: '/images/catarata-del-toro-waterfall-hero-960.jpg 960w, /images/catarata-del-toro-waterfall-hero-1440.jpg 1440w, /images/catarata-del-toro-waterfall-hero.jpg 1920w',
@@ -394,13 +394,13 @@ export const TOURS: Tour[] = [
         ctaText: 'Explore Catarata del Toro with a local naturalist guide.',
         galleryTitle: 'Catarata del Toro waterfall gallery',
         relatedLinks: [
-          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
-          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Hiking and nature experiences in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
-          { label: 'Birdwatching in Bajos del Toro', to: '/tours/avistamiento-de-aves' },
+          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro' },
+          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Hiking and nature experiences in Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
+          { label: 'Birdwatching in Bajos del Toro', to: '/tours/birdwatching-tour-bajos-del-toro' },
           { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -494,13 +494,13 @@ export const TOURS: Tour[] = [
         ctaText: 'Explora la Catarata del Toro con un guía naturalista local.',
         galleryTitle: 'Galería de la Catarata del Toro',
         relatedLinks: [
-          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
-          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Caminatas y naturaleza en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
-          { label: 'Avistamiento de aves en Bajos del Toro', to: '/tours/avistamiento-de-aves' },
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Caminatas y naturaleza en Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
+          { label: 'Avistamiento de aves en Bajos del Toro', to: '/tours/birdwatching-tour-bajos-del-toro' },
           { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -535,7 +535,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'vuelta-del-canon-waterfall-hike',
+    slug: 'vuelta-del-canon-waterfall-hike-bajos-del-toro',
     priceKey: 'vuelta',
     heroPhoto: '/images/vuelta-del-canon-waterfall-hero.jpg',
     heroSrcSet: '/images/vuelta-del-canon-waterfall-hero-960.jpg 960w, /images/vuelta-del-canon-waterfall-hero-1440.jpg 1440w, /images/vuelta-del-canon-waterfall-hero.jpg 1920w',
@@ -610,11 +610,11 @@ export const TOURS: Tour[] = [
         ctaText: 'Explore Vuelta del Cañón Waterfall with a local naturalist guide.',
         galleryTitle: 'Vuelta del Cañón Waterfall gallery',
         relatedLinks: [
-          { label: 'Blue Falls of Costa Rica (Cataratas Celestes)', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Hiking experiences in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Blue Falls of Costa Rica (Cataratas Celestes)', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Hiking experiences in Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -692,11 +692,11 @@ export const TOURS: Tour[] = [
         ctaText: 'Explora la catarata Vuelta del Cañón con un guía naturalista local.',
         galleryTitle: 'Galería de la catarata Vuelta del Cañón',
         relatedLinks: [
-          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Caminatas en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Caminatas en Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -727,7 +727,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'tesoro-escondido',
+    slug: 'tesoro-escondido-waterfall-tour-bajos-del-toro',
     priceKey: 'tesoro',
     heroPhoto: '/images/tesoro-escondido-hero.jpg',
     heroSrcSet: '/images/tesoro-escondido-hero-960.jpg 960w, /images/tesoro-escondido-hero.jpg 1067w',
@@ -818,12 +818,12 @@ export const TOURS: Tour[] = [
         ctaText: 'Explore Catarata Tesoro Escondido with a local naturalist guide.',
         galleryTitle: 'Catarata Tesoro Escondido gallery',
         relatedLinks: [
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Hiking and nature experiences in Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Vuelta del Cañón Waterfall', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Río Agrio and Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Night Walk in Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Hiking and nature experiences in Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Things to do in Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -913,12 +913,12 @@ export const TOURS: Tour[] = [
         ctaText: 'Explora la Catarata Tesoro Escondido con un guía naturalista local.',
         galleryTitle: 'Galería de la Catarata Tesoro Escondido',
         relatedLinks: [
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike' },
-          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land' },
-          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-bajos-del-toro' },
-          { label: 'Caminatas y naturaleza en Bajos del Toro', to: '/tours/senderismo-naturaleza' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Cataratas Celestes de Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata Vuelta del Cañón', to: '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+          { label: 'Río Agrio y Dino Land', to: '/tours/rio-agrio-dino-land-tour-bajos-del-toro' },
+          { label: 'Caminata nocturna en Bajos del Toro', to: '/tours/night-walk-tour-bajos-del-toro' },
+          { label: 'Caminatas y naturaleza en Bajos del Toro', to: '/tours/nature-wildlife-hiking-tour-bajos-del-toro' },
           { label: 'Qué hacer en Bajos del Toro', to: '/#things-to-do' },
         ],
         photoAlts: [
@@ -952,7 +952,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'rio-agrio-dino-land',
+    slug: 'rio-agrio-dino-land-tour-bajos-del-toro',
     priceKey: 'naturalist',
     photos: ['/images/gal-rana.jpg', '/images/wildlife_jungle_thumb.jpg', '/images/gal-sendero.jpg'],
     copy: {
@@ -1007,7 +1007,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'night-walk-bajos-del-toro',
+    slug: 'night-walk-tour-bajos-del-toro',
     priceKey: 'nocturnal',
     heroPhoto: '/images/exp-nocturna.jpg',
     photoSrcSets: [
@@ -1077,9 +1077,9 @@ export const TOURS: Tour[] = [
         contactLabel: 'ASK ABOUT COMBINED PRICING',
         ctaText: 'Book the Night Walk for $38 per person. Pay in person or reserve in advance by PayPal, and ask about special combined pricing with a day tour.',
         relatedLinks: [
-          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
+          { label: 'Blue Falls of Costa Rica', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro' },
         ],
         photoAlts: [
           'Frog found during a guided night walk in the cloud forest',
@@ -1155,9 +1155,9 @@ export const TOURS: Tour[] = [
         contactLabel: 'CONSULTAR PRECIO COMBINADO',
         ctaText: 'Reserva la caminata nocturna por $38 por persona. Paga en persona o reserva con anticipación por PayPal, y pregunta por el precio especial al combinarla con un tour de día.',
         relatedLinks: [
-          { label: 'Cataratas Celestes', to: '/tours/blue-falls-costa-rica' },
-          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro' },
-          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido' },
+          { label: 'Cataratas Celestes', to: '/tours/blue-falls-waterfall-tour-bajos-del-toro' },
+          { label: 'Catarata del Toro', to: '/tours/catarata-del-toro-waterfall-tour' },
+          { label: 'Catarata Tesoro Escondido', to: '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro' },
         ],
         photoAlts: [
           'Rana encontrada durante una caminata nocturna guiada en el bosque nublado',
@@ -1191,7 +1191,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'avistamiento-de-aves',
+    slug: 'birdwatching-tour-bajos-del-toro',
     priceKey: 'birds',
     photos: ['/images/exp-aves.jpg', '/images/gal-quetzal.jpg', '/images/gal-colibri.jpg'],
     copy: {
@@ -1246,7 +1246,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'senderismo-naturaleza',
+    slug: 'nature-wildlife-hiking-tour-bajos-del-toro',
     priceKey: 'forest',
     photos: ['/images/gal-sendero.jpg', '/images/exp-bosque.jpg', '/images/gal-bosque.jpg'],
     copy: {
@@ -1301,7 +1301,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'guia-naturalista',
+    slug: 'private-naturalist-guide-bajos-del-toro',
     priceKey: 'naturalist',
     photos: ['/images/exp-naturalista.jpg', '/images/gal-orquidea.jpg', '/images/gal-mono.jpg'],
     copy: {
@@ -1356,7 +1356,7 @@ export const TOURS: Tour[] = [
     },
   },
   {
-    slug: 'cocina-tradicional',
+    slug: 'traditional-cooking-experience-bajos-del-toro',
     priceKey: 'cooking',
     photos: ['/images/exp-cocina.jpg', '/images/culture_cooking.jpg', '/images/culture_town_thumb.jpg'],
     copy: {

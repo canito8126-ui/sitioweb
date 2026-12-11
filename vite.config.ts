@@ -31,7 +31,7 @@ const isPrerender = process.env.PRERENDER === 'true'
 
 export default defineConfig({
   // Absolute asset URLs so prerendered pages still load CSS/JS when served
-  // from nested routes such as /tours/night-walk-bajos-del-toro.
+  // from nested routes such as /tours/night-walk-tour-bajos-del-toro.
   base: '/',
   build: {
     rollupOptions: {
@@ -64,7 +64,7 @@ export default defineConfig({
             hostname: 'https://wildpath.lat',
             dynamicRoutes: [
               // '/' is generated from dist/index.html; listing it here duplicates it.
-              '/experiencias',
+              '/tours',
               '/inspiracion',
               '/galeria',
               '/blog',

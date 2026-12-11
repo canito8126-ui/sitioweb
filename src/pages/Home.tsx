@@ -37,10 +37,10 @@ const HERO_ACTIVITY_ICONS: Record<HeroActivityKey, LucideIcon> = {
 }
 
 const HERO_ACTIVITY_LINKS: Record<HeroActivityKey, string> = {
-  birdwatching: '/experiencias',
-  waterfalls: '/experiencias',
-  night: '/experiencias',
-  volunteering: '/experiencias',
+  birdwatching: '/tours',
+  waterfalls: '/tours',
+  night: '/tours',
+  volunteering: '/tours',
 }
 
 function SectionHeader({
@@ -256,7 +256,7 @@ export default function Home() {
               })}
             </div>
             <div className="flex flex-col sm:flex-row gap-4 mt-9">
-              <Link to="/experiencias" className="btn-primary inline-flex items-center justify-center gap-2">
+              <Link to="/tours" className="btn-primary inline-flex items-center justify-center gap-2">
                 {content.hero.primaryCta}
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
@@ -295,7 +295,7 @@ export default function Home() {
             ))}
           </div>
           <div className="text-center mt-12">
-            <Link to="/experiencias" className="btn-primary inline-flex items-center gap-2">
+            <Link to="/tours" className="btn-primary inline-flex items-center gap-2">
               {content.things.cta}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
@@ -412,12 +412,12 @@ export default function Home() {
               <Paragraphs items={content.wildlife.paragraphs} />
             </div>
             <div className="flex flex-col sm:flex-row gap-4 mt-9">
-              <Link to="/experiencias#birds" className="btn-primary inline-flex items-center gap-2">
+              <Link to="/tours#birds" className="btn-primary inline-flex items-center gap-2">
                 {content.wildlife.primaryCta}
                 <ArrowRight size={18} aria-hidden="true" />
               </Link>
               <Link
-                to="/experiencias#naturalist"
+                to="/tours#naturalist"
                 className="inline-flex items-center justify-center px-6 py-4 border border-wp-forest/30 font-display font-semibold text-sm text-wp-forest hover:bg-wp-forest/5 transition-colors"
               >
                 {content.wildlife.secondaryCta}
@@ -445,7 +445,7 @@ export default function Home() {
           <div className="max-w-3xl mx-auto">
             <Paragraphs items={content.night.paragraphs} light />
           </div>
-          <Link to="/experiencias#nocturnal" className="btn-primary inline-flex items-center gap-2 mt-9">
+          <Link to="/tours#nocturnal" className="btn-primary inline-flex items-center gap-2 mt-9">
             {content.night.cta}
             <ArrowRight size={18} aria-hidden="true" />
           </Link>

@@ -25,6 +25,17 @@ export function getHead(url: string): PrerenderHead {
     }
   }
 
+  if (url === '/tours') {
+    return {
+      title: 'Tours in Bajos del Toro, Costa Rica | Wild Path',
+      description:
+        'Explore waterfalls, cloud forest hikes, birdwatching, night walks and cultural experiences in Bajos del Toro, Costa Rica with local naturalist guides.',
+      image: 'https://wildpath.lat/images/exp-bosque.jpg',
+      imageAlt: 'Cloud forest in Bajos del Toro, Costa Rica',
+      canonical: 'https://wildpath.lat/tours',
+    }
+  }
+
   const slug = url.split('/')[2]
   const tour = getTourBySlug(slug)
   if (!tour) throw new Error(`No tour found for ${url}`)

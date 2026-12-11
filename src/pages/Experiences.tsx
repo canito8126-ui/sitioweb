@@ -26,15 +26,15 @@ gsap.registerPlugin(ScrollTrigger)
 type ExpKey = ExperienceKey
 
 const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Moon; tourSlug: string }[] = [
-  { key: 'nocturnal', image: '/images/night-walk-frog-960.jpg', icon: Moon, tourSlug: 'night-walk-bajos-del-toro' },
-  { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'avistamiento-de-aves' },
-  { key: 'blueFalls', image: '/images/blue-falls-costa-rica-card.jpg', icon: Droplets, tourSlug: 'blue-falls-costa-rica' },
-  { key: 'catarata', image: '/images/catarata-del-toro-waterfall-hero-960.jpg', icon: Droplets, tourSlug: 'catarata-del-toro' },
-  { key: 'tesoro', image: '/images/tesoro-escondido-hero-960.jpg', icon: Droplets, tourSlug: 'tesoro-escondido' },
-  { key: 'vuelta', image: '/images/vuelta-del-canon-card.jpg', icon: Mountain, tourSlug: 'vuelta-del-canon-waterfall-hike' },
-  { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'senderismo-naturaleza' },
-  { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'guia-naturalista' },
-  { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed, tourSlug: 'cocina-tradicional' },
+  { key: 'nocturnal', image: '/images/night-walk-frog-960.jpg', icon: Moon, tourSlug: 'night-walk-tour-bajos-del-toro' },
+  { key: 'birds', image: '/images/exp-aves.jpg', icon: Bird, tourSlug: 'birdwatching-tour-bajos-del-toro' },
+  { key: 'blueFalls', image: '/images/blue-falls-costa-rica-card.jpg', icon: Droplets, tourSlug: 'blue-falls-waterfall-tour-bajos-del-toro' },
+  { key: 'catarata', image: '/images/catarata-del-toro-waterfall-hero-960.jpg', icon: Droplets, tourSlug: 'catarata-del-toro-waterfall-tour' },
+  { key: 'tesoro', image: '/images/tesoro-escondido-hero-960.jpg', icon: Droplets, tourSlug: 'tesoro-escondido-waterfall-tour-bajos-del-toro' },
+  { key: 'vuelta', image: '/images/vuelta-del-canon-card.jpg', icon: Mountain, tourSlug: 'vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+  { key: 'forest', image: '/images/exp-bosque.jpg', icon: Trees, tourSlug: 'nature-wildlife-hiking-tour-bajos-del-toro' },
+  { key: 'naturalist', image: '/images/exp-naturalista.jpg', icon: MapPin, tourSlug: 'private-naturalist-guide-bajos-del-toro' },
+  { key: 'cooking', image: '/images/exp-cocina.jpg', icon: UtensilsCrossed, tourSlug: 'traditional-cooking-experience-bajos-del-toro' },
 ]
 
 export default function Experiences() {
@@ -45,7 +45,7 @@ export default function Experiences() {
     title: t('pages.experiences.hero.title'),
     description: t('pages.experiences.hero.subtitle'),
     image: 'https://wildpath.lat/images/exp-bosque.jpg',
-    canonicalPath: '/experiencias',
+    canonicalPath: '/tours',
   })
 
   const experiences = useMemo(

@@ -1,4 +1,4 @@
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, useLocation, Navigate } from 'react-router-dom'
 import { Suspense, lazy, useEffect } from 'react'
 import Layout from './components/Layout'
 import Home from './pages/Home'
@@ -59,7 +59,9 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
            <Route index element={<Home />} />
-           <Route path="experiencias" element={<Experiences />} />
+           <Route path="experiencias" element={<Navigate to="/tours" replace />} />
+           <Route path="experiences" element={<Navigate to="/tours" replace />} />
+           <Route path="tours" element={<Experiences />} />
            <Route path="tours/:slug" element={<TourDetail />} />
            <Route path="inspiracion" element={<Inspiration />} />
            <Route path="galeria" element={<Gallery />} />

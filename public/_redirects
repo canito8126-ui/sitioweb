@@ -1,19 +1,60 @@
-# Permanent redirects for legacy / alternate tour URLs.
-# Keep the old indexed URLs working while consolidating link equity on the
-# canonical tour pages.
+# Permanent redirects for old URLs. These keep existing links and indexed
+# pages working while consolidating SEO signals on the new canonical URLs.
 
-# Night walk (old indexed URL)
-/tours/caminata-nocturna /tours/night-walk-bajos-del-toro 301
-/tours/caminata-nocturna/ /tours/night-walk-bajos-del-toro 301
-/tours/night-walk-in-bajos-del-toro /tours/night-walk-bajos-del-toro 301
-/tours/night-walk-in-bajos-del-toro/ /tours/night-walk-bajos-del-toro 301
+# Tours listing
+/experiencias /tours 301
+/experiencias/ /tours 301
+/experiences /tours 301
+/experiences/ /tours 301
 
-# Other legacy / alternate tour URLs
-/tours/vuelta-del-canon /tours/vuelta-del-canon-waterfall-hike 301
-/tours/vuelta-del-canon/ /tours/vuelta-del-canon-waterfall-hike 301
-/tours/cataratas-celestes /tours/blue-falls-costa-rica 301
-/tours/cataratas-celestes/ /tours/blue-falls-costa-rica 301
-/tours/catarata-del-toro-waterfall /tours/catarata-del-toro 301
-/tours/catarata-del-toro-waterfall/ /tours/catarata-del-toro 301
-/tours/catarata-tesoro-escondido /tours/tesoro-escondido 301
-/tours/catarata-tesoro-escondido/ /tours/tesoro-escondido 301
+# Night walk
+/tours/caminata-nocturna /tours/night-walk-tour-bajos-del-toro 301
+/tours/caminata-nocturna/ /tours/night-walk-tour-bajos-del-toro 301
+/tours/night-walk-in-bajos-del-toro /tours/night-walk-tour-bajos-del-toro 301
+/tours/night-walk-in-bajos-del-toro/ /tours/night-walk-tour-bajos-del-toro 301
+/tours/night-walk-bajos-del-toro /tours/night-walk-tour-bajos-del-toro 301
+/tours/night-walk-bajos-del-toro/ /tours/night-walk-tour-bajos-del-toro 301
+
+# Blue Falls
+/tours/cataratas-celestes /tours/blue-falls-waterfall-tour-bajos-del-toro 301
+/tours/cataratas-celestes/ /tours/blue-falls-waterfall-tour-bajos-del-toro 301
+/tours/blue-falls-costa-rica /tours/blue-falls-waterfall-tour-bajos-del-toro 301
+/tours/blue-falls-costa-rica/ /tours/blue-falls-waterfall-tour-bajos-del-toro 301
+
+# Catarata del Toro
+/tours/catarata-del-toro-waterfall /tours/catarata-del-toro-waterfall-tour 301
+/tours/catarata-del-toro-waterfall/ /tours/catarata-del-toro-waterfall-tour 301
+/tours/catarata-del-toro /tours/catarata-del-toro-waterfall-tour 301
+/tours/catarata-del-toro/ /tours/catarata-del-toro-waterfall-tour 301
+
+# Vuelta del Cañón
+/tours/vuelta-del-canon /tours/vuelta-del-canon-waterfall-hike-bajos-del-toro 301
+/tours/vuelta-del-canon/ /tours/vuelta-del-canon-waterfall-hike-bajos-del-toro 301
+/tours/vuelta-del-canon-waterfall-hike /tours/vuelta-del-canon-waterfall-hike-bajos-del-toro 301
+/tours/vuelta-del-canon-waterfall-hike/ /tours/vuelta-del-canon-waterfall-hike-bajos-del-toro 301
+
+# Tesoro Escondido
+/tours/catarata-tesoro-escondido /tours/tesoro-escondido-waterfall-tour-bajos-del-toro 301
+/tours/catarata-tesoro-escondido/ /tours/tesoro-escondido-waterfall-tour-bajos-del-toro 301
+/tours/tesoro-escondido /tours/tesoro-escondido-waterfall-tour-bajos-del-toro 301
+/tours/tesoro-escondido/ /tours/tesoro-escondido-waterfall-tour-bajos-del-toro 301
+
+# Río Agrio & Dino Land
+/tours/rio-agrio-dino-land /tours/rio-agrio-dino-land-tour-bajos-del-toro 301
+/tours/rio-agrio-dino-land/ /tours/rio-agrio-dino-land-tour-bajos-del-toro 301
+
+# Birdwatching
+/tours/avistamiento-de-aves /tours/birdwatching-tour-bajos-del-toro 301
+/tours/avistamiento-de-aves/ /tours/birdwatching-tour-bajos-del-toro 301
+
+# Nature & wildlife hiking
+/tours/senderismo-naturaleza /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
+/tours/senderismo-naturaleza/ /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
+
+# Private naturalist guide
+/tours/guia-naturalista /tours/private-naturalist-guide-bajos-del-toro 301
+/tours/guia-naturalista/ /tours/private-naturalist-guide-bajos-del-toro 301
+
+# Traditional cooking
+/tours/cocina-tradicional /tours/traditional-cooking-experience-bajos-del-toro 301
+/tours/cocina-tradicional/ /tours/traditional-cooking-experience-bajos-del-toro 301

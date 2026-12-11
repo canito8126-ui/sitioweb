@@ -202,17 +202,17 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="bg-white p-8 lg:p-10 shadow-card">
-              <h3 className="font-display font-bold text-xl text-wp-forest mb-6">
-                {t('pages.contact.formTitle')}
-              </h3>
-              
-              <div className="w-full">
+            <div className="flex flex-col bg-white p-8 shadow-card lg:p-10">
+              <div>
+                <h3 className="font-display font-bold text-xl text-wp-forest mb-5">
+                  {t('pages.contact.formTitle')}
+                </h3>
+
                 <form
                   action="https://formsubmit.co/wildpathcr@gmail.com"
                   method="POST"
                   target="_blank"
-                  className="space-y-6"
+                  className="space-y-4"
                 >
                   <input type="hidden" name="_subject" value="New contact request from Wild Path" />
                   <input type="hidden" name="_captcha" value="false" />
@@ -235,7 +235,7 @@ export default function Contact() {
                   <div>
                     <textarea
                       name="message"
-                      rows={10}
+                      rows={5}
                       placeholder={t('pages.contact.formMessagePlaceholder')}
                       required
                       className="w-full rounded-[2rem] border border-wp-forest/10 bg-white px-4 py-4 text-sm text-wp-forest placeholder:text-gray-400 shadow-sm outline-none transition focus:border-wp-yellow focus:ring-2 focus:ring-wp-yellow/30"
@@ -248,74 +248,71 @@ export default function Contact() {
                     {t('pages.contact.formButton')}
                   </button>
                 </form>
+
+                <p className="text-xs text-graytext text-center mt-3">
+                  {t('pages.contact.formDisclaimer')}{' '}
+                  <a href="/terminos" className="text-wp-yellow hover:underline">
+                    {t('pages.contact.privacyLink')}
+                  </a>
+                </p>
               </div>
 
-              <p className="text-xs text-graytext text-center mt-4">
-                {t('pages.contact.formDisclaimer')}{' '}
-                <a href="/terminos" className="text-wp-yellow hover:underline">
-                  {t('pages.contact.privacyLink')}
-                </a>
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-12 lg:mt-20 grid overflow-hidden border border-wp-forest/10 bg-white shadow-card lg:grid-cols-5">
-            <div className="flex flex-col justify-between bg-wp-forest p-8 text-white lg:col-span-2 lg:p-10">
-              <div>
-                <p className="micro-label text-wp-yellow mb-3 tracking-[0.15em]">
-                  {t('pages.contact.mapEyebrow')}
-                </p>
-                <h3 className="font-display font-bold text-2xl lg:text-3xl mb-4">
-                  {t('pages.contact.mapTitle')}
-                </h3>
-                <p className="text-sm leading-relaxed text-white/70 mb-7">
-                  {t('pages.contact.mapDescription')}
-                </p>
-                <div className="flex items-start gap-3 border-l-2 border-wp-yellow/70 pl-4">
-                  <MapPin size={18} className="mt-0.5 shrink-0 text-wp-yellow" aria-hidden="true" />
+              <div className="mt-7 flex flex-1 flex-col border-t border-wp-forest/10 pt-7">
+                <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
                   <div>
-                    <p className="micro-label text-wp-yellow/90 mb-1">
+                    <p className="micro-label text-wp-yellow mb-1 tracking-[0.15em]">
+                      {t('pages.contact.mapEyebrow')}
+                    </p>
+                    <h4 className="font-display font-bold text-lg text-wp-forest">
+                      {t('pages.contact.mapTitle')}
+                    </h4>
+                  </div>
+                  <a
+                    href={WILD_PATH_DIRECTIONS_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-wp-forest px-4 py-2.5 font-display text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-wp-yellow hover:text-[#1B3A20]"
+                  >
+                    <Navigation size={14} aria-hidden="true" />
+                    {t('pages.contact.mapDirections')}
+                  </a>
+                </div>
+
+                <div className="relative min-h-[280px] flex-1 overflow-hidden border border-wp-forest/10">
+                  <iframe
+                    title={`${t('pages.contact.mapTitle')} - Wild Path Costa Rica`}
+                    src={WILD_PATH_MAP_EMBED_URL}
+                    className="absolute inset-0 h-full w-full"
+                    style={{ border: 0 }}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allowFullScreen
+                  />
+                  <div className="pointer-events-none absolute left-3 top-3 max-w-[calc(100%-1.5rem)] bg-white/95 px-3 py-2 shadow-md">
+                    <p className="micro-label text-wp-yellow mb-0.5">
                       {t('pages.contact.mapBaseLabel')}
                     </p>
-                    <p className="font-display font-semibold">
+                    <p className="font-display text-xs font-semibold text-wp-forest">
                       {t('pages.contact.locationLine')}
                     </p>
                   </div>
                 </div>
-              </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <a
-                  href={WILD_PATH_DIRECTIONS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 bg-wp-yellow px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-[#1B3A20] transition-colors hover:bg-white"
-                >
-                  <Navigation size={16} aria-hidden="true" />
-                  {t('pages.contact.mapDirections')}
-                </a>
-                <a
-                  href={WILD_PATH_MAP_LINK}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-white/30 px-5 py-3 font-display text-xs font-bold uppercase tracking-[0.12em] text-white transition-colors hover:bg-white/10"
-                >
-                  <ExternalLink size={16} aria-hidden="true" />
-                  {t('pages.contact.mapOpen')}
-                </a>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-3 text-xs text-graytext">
+                  <p className="max-w-xs leading-relaxed">
+                    {t('pages.contact.mapDescription')}
+                  </p>
+                  <a
+                    href={WILD_PATH_MAP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 font-semibold text-wp-forest transition-colors hover:text-wp-yellow"
+                  >
+                    <ExternalLink size={14} aria-hidden="true" />
+                    {t('pages.contact.mapOpen')}
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="relative min-h-[320px] lg:col-span-3 lg:min-h-[420px]">
-              <iframe
-                title={`${t('pages.contact.mapTitle')} - Wild Path Costa Rica`}
-                src={WILD_PATH_MAP_EMBED_URL}
-                className="absolute inset-0 h-full w-full"
-                style={{ border: 0 }}
-                loading="lazy"
-                referrerPolicy="strict-origin-when-cross-origin"
-                allowFullScreen
-              />
             </div>
           </div>
         </div>

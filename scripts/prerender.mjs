@@ -15,17 +15,29 @@ const toursSource = await fs.readFile(path.join(root, 'src/data/tours.ts'), 'utf
 const tourSlugs = Array.from(toursSource.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g)).map(
   (match) => match[1]
 )
-const routes = ['/', ...tourSlugs.map((slug) => `/tours/${slug}`)]
+const routes = ['/', '/tours', ...tourSlugs.map((slug) => `/tours/${slug}`)]
 
 // Legacy URLs that should redirect to their canonical tour page. These are
 // generated after the sitemap so search engines only see the canonical URLs.
 const legacyRedirects = {
-  '/tours/caminata-nocturna': '/tours/night-walk-bajos-del-toro',
-  '/tours/night-walk-in-bajos-del-toro': '/tours/night-walk-bajos-del-toro',
-  '/tours/vuelta-del-canon': '/tours/vuelta-del-canon-waterfall-hike',
-  '/tours/cataratas-celestes': '/tours/blue-falls-costa-rica',
-  '/tours/catarata-del-toro-waterfall': '/tours/catarata-del-toro',
-  '/tours/catarata-tesoro-escondido': '/tours/tesoro-escondido',
+  '/experiencias': '/tours',
+  '/experiences': '/tours',
+  '/tours/caminata-nocturna': '/tours/night-walk-tour-bajos-del-toro',
+  '/tours/night-walk-in-bajos-del-toro': '/tours/night-walk-tour-bajos-del-toro',
+  '/tours/night-walk-bajos-del-toro': '/tours/night-walk-tour-bajos-del-toro',
+  '/tours/cataratas-celestes': '/tours/blue-falls-waterfall-tour-bajos-del-toro',
+  '/tours/blue-falls-costa-rica': '/tours/blue-falls-waterfall-tour-bajos-del-toro',
+  '/tours/catarata-del-toro-waterfall': '/tours/catarata-del-toro-waterfall-tour',
+  '/tours/catarata-del-toro': '/tours/catarata-del-toro-waterfall-tour',
+  '/tours/vuelta-del-canon': '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro',
+  '/tours/vuelta-del-canon-waterfall-hike': '/tours/vuelta-del-canon-waterfall-hike-bajos-del-toro',
+  '/tours/catarata-tesoro-escondido': '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro',
+  '/tours/tesoro-escondido': '/tours/tesoro-escondido-waterfall-tour-bajos-del-toro',
+  '/tours/rio-agrio-dino-land': '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
+  '/tours/avistamiento-de-aves': '/tours/birdwatching-tour-bajos-del-toro',
+  '/tours/senderismo-naturaleza': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
+  '/tours/guia-naturalista': '/tours/private-naturalist-guide-bajos-del-toro',
+  '/tours/cocina-tradicional': '/tours/traditional-cooking-experience-bajos-del-toro',
 }
 
 const redirectPage = (destination) => `<!doctype html>
