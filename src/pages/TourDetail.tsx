@@ -211,7 +211,7 @@ function TourContent({ tour }: { tour: Tour }) {
             decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-wp-forest/95 via-wp-forest/75 to-wp-forest/35" />
+          <div className="absolute inset-0 bg-gradient-to-r from-wp-forest/80 via-wp-forest/45 to-wp-forest/10" />
         </div>
         <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-2 text-xs text-white/60 mb-8">

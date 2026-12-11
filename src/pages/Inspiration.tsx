@@ -117,7 +117,7 @@ export default function Inspiration() {
     <div className="pt-24 lg:pt-32">
       {/* Hero */}
       <section className="relative py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 opacity-50">
           <img 
             src="/images/pkg-hero.jpg" 
             alt={t('inspiration.heroImageAlt')} 

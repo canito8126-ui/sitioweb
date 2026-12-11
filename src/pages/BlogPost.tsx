@@ -92,7 +92,7 @@ export default function BlogPost() {
           alt={post.title}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-wp-forest via-wp-forest/50 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-wp-forest/75 via-wp-forest/25 to-transparent" />
         
         <Link 
           to="/blog"

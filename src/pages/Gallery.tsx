@@ -103,7 +103,7 @@ export default function Gallery() {
   return (
     <div className="pt-24 lg:pt-32">
       <section className="relative py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+        <div className="absolute inset-0 opacity-50">
           <img
             src="/images/gal-bosque.jpg"
             alt={t('pages.gallery.hero.alt')}
@@ -163,13 +163,13 @@ export default function Gallery() {
                     {...(index === 0 ? { fetchPriority: 'high' as const } : {})}
                   />
                 </div>
-                <div className="absolute inset-0 bg-wp-forest/0 group-hover:bg-wp-forest/40 transition-colors flex items-center justify-center">
+                <div className="absolute inset-0 bg-wp-forest/0 group-hover:bg-wp-forest/25 transition-colors flex items-center justify-center">
                   <ZoomIn 
                     size={32} 
                     className="text-white opacity-0 group-hover:opacity-100 transition-opacity"
                   />
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-wp-forest/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
+                <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-wp-forest/65 to-transparent opacity-0 group-hover:opacity-100 transition-opacity">
                   <p className="text-white text-sm font-medium">{image.alt}</p>
                   <p className="text-white/60 text-xs">{image.category}</p>
                 </div>

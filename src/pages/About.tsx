@@ -85,7 +85,7 @@ export default function About() {
   return (
     <div className="pt-24 lg:pt-32">
       <section className="relative py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest overflow-hidden">
-        <div className="absolute inset-0 opacity-30">
+        <div className="absolute inset-0 opacity-50">
           <img 
             src="/images/about-hero.jpg" 
             alt={t('pages.about.hero.alt')} 

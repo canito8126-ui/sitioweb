@@ -216,7 +216,7 @@ export default function Home() {
             decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-wp-forest/95 via-wp-forest/70 to-wp-forest/25" />
+          <div className="absolute inset-0 bg-gradient-to-r from-wp-forest/80 via-wp-forest/45 to-wp-forest/10" />
         </div>
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 lg:px-12">
@@ -419,9 +419,9 @@ export default function Home() {
             alt=""
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-cover opacity-25"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-wp-forest/75" />
+          <div className="absolute inset-0 bg-wp-forest/50" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">{content.night.eyebrow}</p>
@@ -559,7 +559,7 @@ export default function Home() {
             decoding="async"
             className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-wp-forest/85" />
+          <div className="absolute inset-0 bg-wp-forest/60" />
         </div>
         <div className="relative z-10 max-w-4xl mx-auto text-center">
           <p className="micro-label text-wp-yellow mb-4 tracking-[0.15em]">{content.final.eyebrow}</p>
