@@ -281,7 +281,7 @@ const en: HomeContent = {
         imageAlt: 'Wild bird observed during a birdwatching tour in Costa Rica',
         tourSlug: 'birdwatching-tour-bajos-del-toro',
         href: '/tours/birdwatching-tour-bajos-del-toro',
-        meta: 'Birdwatching · 2 hours',
+        meta: 'Birdwatching · Half/full-day options',
         priceKey: 'birds',
       },
       {
@@ -612,7 +612,7 @@ const es: HomeContent = {
         imageAlt: 'Ave silvestre observada durante un tour de avistamiento en Costa Rica',
         tourSlug: 'birdwatching-tour-bajos-del-toro',
         href: '/tours/birdwatching-tour-bajos-del-toro',
-        meta: 'Avistamiento de aves · 2 horas',
+        meta: 'Avistamiento de aves · Medio/día completo',
         priceKey: 'birds',
       },
       {
@@ -943,7 +943,7 @@ const fr: HomeContent = {
         imageAlt: 'Oiseau sauvage observé lors d’une excursion ornithologique au Costa Rica',
         tourSlug: 'birdwatching-tour-bajos-del-toro',
         href: '/tours/birdwatching-tour-bajos-del-toro',
-        meta: 'Ornithologie · 2 heures',
+        meta: 'Ornithologie · Demi/journée',
         priceKey: 'birds',
       },
       {
@@ -1274,7 +1274,7 @@ const de: HomeContent = {
         imageAlt: 'Wildvogel bei einer Vogelbeobachtungstour in Costa Rica',
         tourSlug: 'birdwatching-tour-bajos-del-toro',
         href: '/tours/birdwatching-tour-bajos-del-toro',
-        meta: 'Vogelbeobachtung · 2 Stunden',
+        meta: 'Vogelbeobachtung · Halb-/Ganztag',
         priceKey: 'birds',
       },
       {

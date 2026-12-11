@@ -28,6 +28,179 @@ const WHATSAPP_URL = 'https://wa.me/50689857750'
 /** Blue Falls has its own price but stays grouped with the other waterfall tours. */
 const tourGroup = (priceKey: string) => (priceKey === 'blueFalls' ? 'waterfalls' : priceKey)
 
+const BIRD_SPECIES = [
+  ['Black-faced Solitaire', 'Solitario carinegro', 'Myadestes melanops'],
+  ['Slaty-backed Nightingale-Thrush', 'Solitario dorsiplomizo', 'Catharus fuscater'],
+  ['Gray-breasted Wood-Wren', 'Cucarachero pechigrís', 'Henicorhina leucophrys'],
+  ['Chestnut-capped Brushfinch', 'Chincol gorgicastaño', 'Arremon brunneinucha'],
+  ['Golden-browed Chlorophonia', 'Clorofonia cejidorada', 'Chlorophonia callophrys'],
+  ['Olive-striped Flycatcher', 'Mosquerito oliváceo rayado', 'Mionectes olivaceus'],
+  ['Scale-crested Pygmy-Tyrant', 'Tirano pigmeo crestiescamoso', 'Lophotriccus pileatus'],
+  ['Black Guan', 'Pava negra', 'Chamaepetes unicolor'],
+  ['Resplendent Quetzal', 'Quetzal resplandeciente', 'Pharomachrus mocinno'],
+  ['Fiery-throated Hummingbird', 'Colibrí gorjiacintado', 'Panterpe insignis'],
+  ['Volcano Hummingbird', 'Colibrí volcanero', 'Selasphorus flammula'],
+  ['Violet Sabrewing', 'Gran colibrí coronado', 'Campylopterus hemileucurus'],
+  ['Northern Emerald-Toucanet', 'Tucancillo verde', 'Aulacorhynchus prasinus'],
+  ['Coppery-headed Emerald', 'Esmeralda cabecicobriza', 'Microchera cupreiceps'],
+] as const
+
+function BirdwatchingSections({ language }: { language: string }) {
+  const isSpanish = language.startsWith('es')
+
+  if (isSpanish) {
+    return (
+      <section className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream" aria-labelledby="birds-bajos-del-toro">
+        <div className="max-w-7xl mx-auto">
+          <p className="micro-label text-wp-yellow mb-4">AVES DE LA REGIÓN</p>
+          <h2 id="birds-bajos-del-toro" className="headline-md text-wp-forest mb-6">Aves de Bajos del Toro, Costa Rica</h2>
+          <p className="body-text text-graytext max-w-4xl mb-10">
+            El avistamiento en Bajos del Toro ofrece la oportunidad de explorar una comunidad de aves de montaña diversa. Los registros de eBird y las observaciones aportadas por observadores documentan una variedad de especies en los bosques montanos y hábitats cercanos. La presencia y frecuencia varían según el lugar, la temporada, el clima y las condiciones.
+          </p>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            <div className="bg-white p-7 lg:p-8">
+              <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Referencia regional de eBird</h3>
+              <p className="text-sm leading-relaxed text-graytext mb-5">
+                Consulta el área regional <strong>PN Juan Castro Blanco–Bajos del Toro, Alajuela, Costa Rica</strong>. La siguiente lista está compuesta por especies candidatas propuestas para investigación regional, no por un listado vigente garantizado para cada ruta. Confirma cada especie en eBird antes de planificar una búsqueda específica.
+              </p>
+              <a
+                href="https://ebird.org/hotspot/L3608284"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-wp-yellow font-medium"
+              >
+                Ver registros de eBird <ArrowRight size={16} aria-hidden="true" />
+              </a>
+              <p className="mt-4 text-xs text-graytext/70">Datos consultados el 11 de diciembre de 2026. Los totales numéricos no se muestran porque no pudieron verificarse públicamente en esta consulta.</p>
+            </div>
+
+            <div className="bg-white p-7 lg:p-8">
+              <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Hábitats de observación</h3>
+              <ul className="space-y-3 text-sm text-graytext">
+                <li><strong>Bosque nublado montano:</strong> aves de sotobosque, dosel y especialistas de montaña.</li>
+                <li><strong>Bordes y bosque secundario:</strong> tangaras, mosqueros, colibríes y especies oportunistas.</li>
+                <li><strong>Quebradas y ríos:</strong> aves asociadas a agua, zonas húmedas y corredores forestales.</li>
+                <li><strong>Paisajes rurales:</strong> jardines, cercas vivas y áreas agrícolas que conectan fragmentos de bosque.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10">
+            <h3 className="font-display font-bold text-xl text-wp-forest mb-5">Especies regionales candidatas</h3>
+            <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {BIRD_SPECIES.map(([english, spanish, scientific]) => (
+                <li key={scientific} className="bg-white px-5 py-4">
+                  <span className="block font-display font-semibold text-wp-forest">{spanish}</span>
+                  <span className="block text-sm text-graytext">{english}</span>
+                  <em className="block text-xs text-graytext/70 mt-1">{scientific}</em>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-sm text-graytext/80 max-w-4xl">
+              Esta es una lista regional para orientar la conversación científica, no una lista actual verificada de especies observadas en cada recorrido. Ninguna especie se garantiza.
+            </p>
+          </div>
+
+          <div className="mt-12 grid md:grid-cols-2 gap-8">
+            <div>
+              <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Observación responsable</h3>
+              <ul className="space-y-2 text-sm text-graytext">
+                <li>• Respetar la fauna y mantener una distancia prudente.</li>
+                <li>• Evitar reproducción excesiva de cantos o llamadas de aves.</li>
+                <li>• No acercarse a nidos ni áreas de reproducción.</li>
+                <li>• Permanecer en senderos autorizados y no alimentar aves.</li>
+                <li>• Apoyar la educación ambiental y la conservación local.</li>
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Opciones personalizadas</h3>
+              <p className="text-sm leading-relaxed text-graytext">
+                Consulta sobre recorridos de medio día, día completo, experiencias privadas, fotografía de aves, transporte cuando esté disponible y combinaciones personalizadas con caminatas y cataratas.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  return (
+    <section className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream" aria-labelledby="birds-bajos-del-toro">
+      <div className="max-w-7xl mx-auto">
+        <p className="micro-label text-wp-yellow mb-4">REGIONAL BIRD LIFE</p>
+        <h2 id="birds-bajos-del-toro" className="headline-md text-wp-forest mb-6">Birds of Bajos del Toro, Costa Rica</h2>
+        <p className="body-text text-graytext max-w-4xl mb-10">
+          Birdwatching in Bajos del Toro offers opportunities to explore a diverse highland bird community. Records from eBird and observations contributed by birdwatchers document a variety of species across mountain forests and surrounding habitats. Species presence and observation frequency vary with location, season, weather and habitat conditions.
+        </p>
+
+        <div className="grid lg:grid-cols-2 gap-8">
+          <div className="bg-white p-7 lg:p-8">
+            <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Primary eBird reference</h3>
+            <p className="text-sm leading-relaxed text-graytext mb-5">
+              Explore the regional area <strong>PN Juan Castro Blanco–Bajos del Toro, Alajuela, Costa Rica</strong>. The list below is a candidate regional species list for further verification, not a confirmed current checklist for every Wild Path route.
+            </p>
+            <a
+              href="https://ebird.org/hotspot/L3608284"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 text-wp-yellow font-medium"
+            >
+              Explore eBird records <ArrowRight size={16} aria-hidden="true" />
+            </a>
+            <p className="mt-4 text-xs text-graytext/70">Data review date: December 11, 2026. Numerical totals are omitted because they could not be verified through public retrieval during this update.</p>
+          </div>
+
+          <div className="bg-white p-7 lg:p-8">
+            <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Birdwatching habitats</h3>
+            <ul className="space-y-3 text-sm text-graytext">
+              <li><strong>Montane cloud forest:</strong> understory, canopy and mountain-specialist birds.</li>
+              <li><strong>Forest edges and secondary forest:</strong> tanagers, flycatchers, hummingbirds and edge species.</li>
+              <li><strong>Mountain streams and rivers:</strong> birds associated with water and forest corridors.</li>
+              <li><strong>Rural landscapes:</strong> gardens, live fences and agricultural areas connecting forest fragments.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-10">
+          <h3 className="font-display font-bold text-xl text-wp-forest mb-5">Candidate regional species</h3>
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {BIRD_SPECIES.map(([english, spanish, scientific]) => (
+              <li key={scientific} className="bg-white px-5 py-4">
+                <span className="block font-display font-semibold text-wp-forest">{english}</span>
+                <span className="block text-sm text-graytext">{spanish}</span>
+                <em className="block text-xs text-graytext/70 mt-1">{scientific}</em>
+              </li>
+            ))}
+          </ul>
+          <p className="mt-5 text-sm text-graytext/80 max-w-4xl">
+            This list is a regional reference for birdwatching planning, not a verified checklist for every tour route or a guarantee of sightings.
+          </p>
+        </div>
+
+        <div className="mt-12 grid md:grid-cols-2 gap-8">
+          <div>
+            <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Responsible birdwatching</h3>
+            <ul className="space-y-2 text-sm text-graytext">
+              <li>• Respect wildlife and maintain a suitable distance.</li>
+              <li>• Avoid playback or excessive use of bird calls.</li>
+              <li>• Do not approach nests or breeding areas.</li>
+              <li>• Stay on authorized trails and never feed wild birds.</li>
+              <li>• Support environmental education and local conservation awareness.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 className="font-display font-bold text-xl text-wp-forest mb-4">Customized experiences</h3>
+            <p className="text-sm leading-relaxed text-graytext">
+              Ask about half-day or full-day birdwatching, private guided experiences, bird photography outings, transportation when available and itineraries combining birdwatching with waterfall hikes.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 /**
  * Old and alternate tour URLs kept as client-side fallbacks. The production
  * site also returns real 301 redirects from public/_redirects.
@@ -406,6 +579,10 @@ function TourContent({ tour }: { tour: Tour }) {
           </aside>
         </div>
       </section>
+
+      {tour.slug === 'birdwatching-tour-bajos-del-toro' && (
+        <BirdwatchingSections language={language} />
+      )}
 
       {/* Gallery */}
       <section className="py-20 lg:py-28 px-6 lg:px-12 bg-wp-cream">
