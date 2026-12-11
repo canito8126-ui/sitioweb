@@ -140,7 +140,7 @@ const IMAGES = {
   catarata: '/images/catarata-del-toro-card.jpg',
   canyon: '/images/adventure_hiker.jpg',
   tesoro: '/images/tesoro-escondido-card.jpg',
-  rioAgrio: '/images/gal-rana-card.jpg',
+  rioAgrio: '/images/rio-agrio-5-card.jpg',
   night: '/images/exp-nocturna-card.jpg',
   birds: '/images/exp-aves-card.jpg',
   hiking: '/images/gal-sendero-card.jpg',
