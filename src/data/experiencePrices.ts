@@ -8,6 +8,7 @@ export type ExperienceKey =
   | 'blueFalls'
   | 'forest'
   | 'naturalist'
+  | 'rioAgrio'
   | 'cooking'
 
 /** Per-person prices in USD. Shared by the homepage preview and the experiences page. */
@@ -21,5 +22,6 @@ export const EXPERIENCE_PRICES: Record<ExperienceKey, string> = {
   blueFalls: '$60',
   forest: '$55',
   naturalist: '$38',
+  rioAgrio: '$60',
   cooking: '$55',
 }

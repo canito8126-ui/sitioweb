@@ -32,6 +32,7 @@ const EXP_META: { key: ExpKey; priceKey?: ExpKey; image: string; icon: typeof Mo
   { key: 'catarata', image: '/images/catarata-del-toro-card.jpg', icon: Droplets, tourSlug: 'catarata-del-toro-waterfall-tour' },
   { key: 'tesoro', image: '/images/tesoro-escondido-card.jpg', icon: Droplets, tourSlug: 'tesoro-escondido-waterfall-tour-bajos-del-toro' },
   { key: 'vuelta', image: '/images/vuelta-del-canon-card.jpg', icon: Mountain, tourSlug: 'vuelta-del-canon-waterfall-hike-bajos-del-toro' },
+  { key: 'rioAgrio', image: '/images/rio-agrio-5-card.jpg', icon: Mountain, tourSlug: 'rio-agrio-dino-land-tour-bajos-del-toro' },
   { key: 'forest', image: '/images/exp-bosque-card.jpg', icon: Trees, tourSlug: 'nature-wildlife-hiking-tour-bajos-del-toro' },
   { key: 'naturalist', image: '/images/exp-naturalista-card.jpg', icon: MapPin, tourSlug: 'private-naturalist-guide-bajos-del-toro' },
   { key: 'cooking', image: '/images/exp-cocina-card.jpg', icon: UtensilsCrossed, tourSlug: 'traditional-cooking-experience-bajos-del-toro' },

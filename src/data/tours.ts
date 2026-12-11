@@ -953,7 +953,7 @@ export const TOURS: Tour[] = [
   },
   {
     slug: 'rio-agrio-dino-land-tour-bajos-del-toro',
-    priceKey: 'naturalist',
+    priceKey: 'rioAgrio',
     heroPhoto: '/images/rio-agrio-1-hero.jpg',
     heroSrcSet: '/images/rio-agrio-1-hero.jpg 1920w',
     photoSrcSets: [

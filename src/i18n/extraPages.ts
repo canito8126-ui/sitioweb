@@ -223,6 +223,20 @@ const pagesEn = {
           'Away from crowded tourist attractions',
         ],
       },
+      rioAgrio: {
+        title: 'Río Agrio & Dino Land',
+        description:
+          'Explore Río Agrio waterfall and Dino Land, combining mountain scenery, forest trails and a family-friendly dinosaur attraction in Bajos del Toro.',
+        duration: 'Duration depends on the selected activities',
+        groupSize: 'Private or small groups',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Río Agrio waterfall and rocky landscape',
+          'Animatronic dinosaur trail',
+          'Mountain viewpoints and photography',
+          'Family-friendly nature experience',
+        ],
+      },
       forest: {
         title: 'Mature forest hikes',
         description:
@@ -707,6 +721,20 @@ const pagesEs = {
           'Aproximadamente 9,8 km / 6,1 millas ida y vuelta',
           'Aproximadamente 300 m / 984 pies de ganancia de elevación',
           'Lejos de las atracciones turísticas masivas',
+        ],
+      },
+      rioAgrio: {
+        title: 'Río Agrio y Dino Land',
+        description:
+          'Explora la catarata Río Agrio y Dino Land, combinando paisajes montañosos, senderos de bosque y una atracción familiar con dinosaurios en Bajos del Toro.',
+        duration: 'La duración depende de las actividades seleccionadas',
+        groupSize: 'Experiencias privadas o grupales pequeñas',
+        location: 'Bajos del Toro',
+        highlights: [
+          'Catarata Río Agrio y paisaje rocoso',
+          'Sendero con dinosaurios animatrónicos',
+          'Miradores montañosos y fotografía',
+          'Experiencia familiar en la naturaleza',
         ],
       },
       forest: {
@@ -1519,6 +1547,20 @@ pagesFr.experiences.items.vuelta = {
     'Loin des sites touristiques bondés',
   ],
 }
+pagesFr.experiences.items.rioAgrio = {
+  title: 'Río Agrio & Dino Land',
+  description:
+    'Explorez la cascade Río Agrio et Dino Land, en associant paysages montagnards, sentiers forestiers et une attraction familiale autour des dinosaures à Bajos del Toro.',
+  duration: 'La durée dépend des activités choisies',
+  groupSize: 'Petits groupes ou expérience privée',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Cascade Río Agrio et paysage rocheux',
+    'Sentier avec dinosaures animatroniques',
+    'Points de vue et photographie',
+    'Expérience familiale dans la nature',
+  ],
+}
 pagesFr.experiences.items.forest = {
   title: 'Randonnées en forêt ancienne',
   description:
@@ -1702,6 +1744,20 @@ pagesDe.experiences.items.vuelta = {
     'Etwa 9,8 km / 6,1 Meilen hin und zurück',
     'Etwa 300 m / 984 Fuß Höhengewinn',
     'Abseits überfüllter Touristenattraktionen',
+  ],
+}
+pagesDe.experiences.items.rioAgrio = {
+  title: 'Río Agrio & Dino Land',
+  description:
+    'Entdecken Sie den Río-Agrio-Wasserfall und Dino Land – Berglandschaft, Waldpfade und eine familienfreundliche Dinosaurierattraktion in Bajos del Toro.',
+  duration: 'Die Dauer hängt von den gewählten Aktivitäten ab',
+  groupSize: 'Privater oder kleiner Gruppen-Ausflug',
+  location: 'Bajos del Toro',
+  highlights: [
+    'Río-Agrio-Wasserfall und Felslandschaft',
+    'Pfad mit animatronischen Dinosauriern',
+    'Aussichtspunkte und Fotografie',
+    'Familienfreundliches Naturerlebnis',
   ],
 }
 pagesDe.experiences.items.forest = {

@@ -26,6 +26,7 @@ export type ExperienceKey =
   | 'blueFalls'
   | 'forest'
   | 'naturalist'
+  | 'rioAgrio'
   | 'cooking'
 
 export interface ActivityCard {
@@ -253,6 +254,7 @@ const en: HomeContent = {
         tourSlug: 'rio-agrio-dino-land-tour-bajos-del-toro',
         href: '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
         meta: 'Nature · Local history',
+        priceKey: 'rioAgrio',
       },
       {
         title: 'Night Walk in Bajos del Toro',
