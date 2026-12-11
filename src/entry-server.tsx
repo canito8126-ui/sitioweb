@@ -36,6 +36,28 @@ export function getHead(url: string): PrerenderHead {
     }
   }
 
+  if (url === '/contacto') {
+    return {
+      title: 'Contact | Wild Path',
+      description:
+        'Book your free call and we’ll show you how we can design your perfect experience in Costa Rica.',
+      image: 'https://wildpath.lat/images/contact-hero.jpg',
+      imageAlt: 'Contact Wild Path',
+      canonical: 'https://wildpath.lat/contacto',
+    }
+  }
+
+  if (url === '/inspiracion') {
+    return {
+      title: 'Inspiration for your trip | Wild Path',
+      description:
+        '7 themed experiences designed based on what travelers seek in Costa Rica.',
+      image: 'https://wildpath.lat/images/pkg-hero.jpg',
+      imageAlt: 'Travel inspiration in Costa Rica',
+      canonical: 'https://wildpath.lat/inspiracion',
+    }
+  }
+
   const slug = url.split('/')[2]
   const tour = getTourBySlug(slug)
   if (!tour) throw new Error(`No tour found for ${url}`)

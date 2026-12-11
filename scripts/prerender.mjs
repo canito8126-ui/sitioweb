@@ -15,7 +15,13 @@ const toursSource = await fs.readFile(path.join(root, 'src/data/tours.ts'), 'utf
 const tourSlugs = Array.from(toursSource.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g)).map(
   (match) => match[1]
 )
-const routes = ['/', '/tours', ...tourSlugs.map((slug) => `/tours/${slug}`)]
+const routes = [
+  '/',
+  '/tours',
+  '/contacto',
+  '/inspiracion',
+  ...tourSlugs.map((slug) => `/tours/${slug}`),
+]
 
 // Legacy URLs that should redirect to their canonical tour page. These are
 // generated after the sitemap so search engines only see the canonical URLs.

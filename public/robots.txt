@@ -17,8 +17,8 @@ Disallow: /api/
 Disallow: /preview
 Disallow: /staging
 
-# Prevent crawl of query-based search result pages (may generate lots of duplicates)
-Disallow: /*?
+# Query-string URLs are intentionally allowed. The contact page uses
+# /contacto?package=... links and canonicalizes every variant to /contacto.
 
 # Sitemap location
 Sitemap: https://wildpath.lat/sitemap.xml
