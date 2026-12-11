@@ -30,7 +30,9 @@ const tourRoutes = Array.from(toursFile.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g))
 const isPrerender = process.env.PRERENDER === 'true'
 
 export default defineConfig({
-  base: './',
+  // Absolute asset URLs so prerendered pages still load CSS/JS when served
+  // from nested routes such as /tours/night-walk-bajos-del-toro.
+  base: '/',
   build: {
     rollupOptions: {
       output: {

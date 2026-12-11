@@ -17,6 +17,42 @@ const tourSlugs = Array.from(toursSource.matchAll(/\n {4}slug: '([a-z0-9-]+)'/g)
 )
 const routes = ['/', ...tourSlugs.map((slug) => `/tours/${slug}`)]
 
+// Legacy URLs that should redirect to their canonical tour page. These are
+// generated after the sitemap so search engines only see the canonical URLs.
+const legacyRedirects = {
+  '/tours/caminata-nocturna': '/tours/night-walk-bajos-del-toro',
+  '/tours/night-walk-in-bajos-del-toro': '/tours/night-walk-bajos-del-toro',
+  '/tours/vuelta-del-canon': '/tours/vuelta-del-canon-waterfall-hike',
+  '/tours/cataratas-celestes': '/tours/blue-falls-costa-rica',
+  '/tours/catarata-del-toro-waterfall': '/tours/catarata-del-toro',
+  '/tours/catarata-tesoro-escondido': '/tours/tesoro-escondido',
+}
+
+const redirectPage = (destination) => `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tour page moved | Wild Path</title>
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href="https://wildpath.lat${destination}" />
+    <meta http-equiv="refresh" content="0;url=${destination}" />
+    <script>window.location.replace('${destination}')</script>
+    <style>
+      body { min-height: 100vh; margin: 0; display: grid; place-items: center; background: #1b3a20; color: #fff; font-family: system-ui, sans-serif; padding: 2rem; text-align: center; }
+      p { max-width: 34rem; margin: 0 0 1.5rem; line-height: 1.6; color: rgba(255,255,255,.75); }
+      a { display: inline-block; background: #e9c46a; color: #1b3a20; padding: .9rem 1.4rem; font-weight: 700; text-decoration: none; text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>This tour page has moved. Taking you to the current tour…</p>
+      <a href="${destination}">Continue to the tour</a>
+    </main>
+  </body>
+</html>
+`
+
 const server = await createServer({
   root,
   server: { middlewareMode: true },
@@ -61,6 +97,13 @@ try {
     await fs.mkdir(outputDir, { recursive: true })
     await fs.writeFile(path.join(outputDir, 'index.html'), html)
     console.log(`prerendered ${url}`)
+  }
+
+  for (const [from, to] of Object.entries(legacyRedirects)) {
+    const outputDir = path.join(dist, from)
+    await fs.mkdir(outputDir, { recursive: true })
+    await fs.writeFile(path.join(outputDir, 'index.html'), redirectPage(to))
+    console.log(`redirected ${from} -> ${to}`)
   }
 } finally {
   await server.close()

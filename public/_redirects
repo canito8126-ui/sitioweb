@@ -1,0 +1,19 @@
+# Permanent redirects for legacy / alternate tour URLs.
+# Keep the old indexed URLs working while consolidating link equity on the
+# canonical tour pages.
+
+# Night walk (old indexed URL)
+/tours/caminata-nocturna /tours/night-walk-bajos-del-toro 301
+/tours/caminata-nocturna/ /tours/night-walk-bajos-del-toro 301
+/tours/night-walk-in-bajos-del-toro /tours/night-walk-bajos-del-toro 301
+/tours/night-walk-in-bajos-del-toro/ /tours/night-walk-bajos-del-toro 301
+
+# Other legacy / alternate tour URLs
+/tours/vuelta-del-canon /tours/vuelta-del-canon-waterfall-hike 301
+/tours/vuelta-del-canon/ /tours/vuelta-del-canon-waterfall-hike 301
+/tours/cataratas-celestes /tours/blue-falls-costa-rica 301
+/tours/cataratas-celestes/ /tours/blue-falls-costa-rica 301
+/tours/catarata-del-toro-waterfall /tours/catarata-del-toro 301
+/tours/catarata-del-toro-waterfall/ /tours/catarata-del-toro 301
+/tours/catarata-tesoro-escondido /tours/tesoro-escondido 301
+/tours/catarata-tesoro-escondido/ /tours/tesoro-escondido 301
