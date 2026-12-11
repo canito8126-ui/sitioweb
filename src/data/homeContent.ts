@@ -144,7 +144,7 @@ const IMAGES = {
   rioAgrio: '/images/rio-agrio-5-card.jpg',
   night: '/images/exp-nocturna-card.jpg',
   birds: '/images/exp-aves-card.jpg',
-  hiking: '/images/gal-sendero-card.jpg',
+  hiking: '/images/mature-cloud-forest-1-card.jpg',
   why: '/images/exp-naturalista-card.jpg',
   waterfallThumb: '/images/adventure_waterfall_thumb.jpg',
   wildlife: '/images/gal-quetzal.jpg',

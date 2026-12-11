@@ -20,7 +20,7 @@ export const EXPERIENCE_PRICES: Record<ExperienceKey, string> = {
   tesoro: '$50',
   vuelta: '$65',
   blueFalls: '$60',
-  forest: '$55',
+  forest: '$45',
   naturalist: '$38',
   rioAgrio: '$60',
   cooking: '$55',

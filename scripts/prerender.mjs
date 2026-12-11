@@ -43,7 +43,8 @@ const legacyRedirects = {
   '/tours/rio-agrio-dino-land': '/tours/rio-agrio-dino-land-tour-bajos-del-toro',
   '/tours/avistamiento-de-aves': '/tours/birdwatching-tour-bajos-del-toro',
   '/tours/senderismo-naturaleza': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
-  '/tours/guia-naturalista': '/tours/private-naturalist-guide-bajos-del-toro',
+  '/tours/guia-naturalista': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
+  '/tours/private-naturalist-guide-bajos-del-toro': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
   '/tours/cocina-tradicional': '/tours/traditional-cooking-experience-bajos-del-toro',
 }
 
