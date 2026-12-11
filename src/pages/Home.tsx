@@ -491,12 +491,6 @@ export default function Home() {
           <p className="text-xs text-graytext/70 mb-10">{content.social.trust}</p>
         </div>
         <ReviewWidgets />
-        <div className="px-6 lg:px-12 pb-16 -mt-10 text-center">
-          <Link to="/testimonios" className="inline-flex items-center gap-2 text-wp-yellow font-medium hover:underline">
-            {content.social.cta}
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
       </section>
 
       {/* 9. PLANNING YOUR VISIT */}

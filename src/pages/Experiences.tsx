@@ -225,6 +225,28 @@ export default function Experiences() {
         </div>
       </section>
 
+      <section className="border-y border-wp-forest/10 bg-white px-6 py-14 lg:px-12">
+        <div className="mx-auto flex max-w-5xl flex-col gap-6 md:flex-row md:items-center md:justify-between">
+          <div>
+            <p className="micro-label mb-2 tracking-[0.16em] text-wp-olive">Planning help</p>
+            <h2 className="font-display text-2xl font-bold text-wp-forest">
+              Bajos del Toro Quick Answers
+            </h2>
+            <p className="body-text mt-2 max-w-2xl text-graytext">
+              Distances from SJO, 4x4 advice, weather, the best waterfalls, and when you need a
+              local guide—answered by bilingual naturalists who live here.
+            </p>
+          </div>
+          <Link
+            to="/quick-answers"
+            className="btn-primary inline-flex shrink-0 items-center justify-center gap-2"
+          >
+            Read Quick Answers
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+
       <section className="py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest">
         <div className="max-w-4xl mx-auto text-center">
           <h2 className="headline-lg text-white mb-6">

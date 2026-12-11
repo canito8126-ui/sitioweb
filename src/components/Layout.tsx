@@ -339,6 +339,14 @@ export default function Layout() {
                     </Link>
                   </li>
                 ))}
+                <li>
+                  <Link
+                    to="/quick-answers"
+                    className="text-white/60 text-sm hover:text-wp-yellow transition-colors"
+                  >
+                    Quick Answers
+                  </Link>
+                </li>
               </ul>
             </div>
 

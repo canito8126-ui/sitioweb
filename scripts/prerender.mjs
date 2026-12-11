@@ -20,6 +20,7 @@ const routes = [
   '/tours',
   '/contacto',
   '/inspiracion',
+  '/quick-answers',
   ...tourSlugs.map((slug) => `/tours/${slug}`),
 ]
 
@@ -111,6 +112,13 @@ try {
     html = replaceAttr(html, /(<meta name="twitter:title" content=")[^"]*(")/, `$1${escape(head.title)}$2`)
     html = replaceAttr(html, /(<meta name="twitter:description" content=")[^"]*(")/, `$1${escape(head.description)}$2`)
     html = replaceAttr(html, /(<meta name="twitter:image" content=")[^"]*(")/, `$1${escape(head.image)}$2`)
+    if (head.jsonLd) {
+      const jsonLd = JSON.stringify(head.jsonLd).replace(/</g, '\\u003c')
+      html = html.replace(
+        '</head>',
+        `    <script type="application/ld+json" id="quick-answers-faq">${jsonLd}</script>\n  </head>`
+      )
+    }
     const outputDir = url === '/' ? dist : path.join(dist, url)
     await fs.mkdir(outputDir, { recursive: true })
     await fs.writeFile(path.join(outputDir, 'index.html'), html)

@@ -68,7 +68,7 @@ export default defineConfig({
               '/inspiracion',
               '/galeria',
               '/blog',
-              '/testimonios',
+              '/quick-answers',
               '/nosotros',
               '/contacto',
               '/terminos',

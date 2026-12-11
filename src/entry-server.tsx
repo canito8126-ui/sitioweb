@@ -1,8 +1,9 @@
-import { renderToString } from 'react-dom/server'
+import { renderToReadableStream } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import App from './App'
 import i18n from './i18n'
 import { HOME_CONTENT } from './data/homeContent'
+import { QUICK_ANSWERS_JSON_LD, QUICK_ANSWERS_SEO } from './data/quickAnswers'
 import { getTourBySlug, getTourCopy, getTourHeroPhoto } from './data/tours'
 
 export type PrerenderHead = {
@@ -11,6 +12,7 @@ export type PrerenderHead = {
   image: string
   imageAlt: string
   canonical: string
+  jsonLd?: Record<string, unknown>
 }
 
 /** Head tags for the statically generated English snapshot. */
@@ -58,6 +60,17 @@ export function getHead(url: string): PrerenderHead {
     }
   }
 
+  if (url === '/quick-answers') {
+    return {
+      title: QUICK_ANSWERS_SEO.title,
+      description: QUICK_ANSWERS_SEO.description,
+      image: QUICK_ANSWERS_SEO.image,
+      imageAlt: QUICK_ANSWERS_SEO.imageAlt,
+      canonical: QUICK_ANSWERS_SEO.canonical,
+      jsonLd: QUICK_ANSWERS_JSON_LD,
+    }
+  }
+
   const slug = url.split('/')[2]
   const tour = getTourBySlug(slug)
   if (!tour) throw new Error(`No tour found for ${url}`)
@@ -82,9 +95,18 @@ export async function render(url: string): Promise<string> {
     await i18n.changeLanguage('en')
   }
 
-  return renderToString(
+  const stream = await renderToReadableStream(
     <StaticRouter location={url}>
       <App />
-    </StaticRouter>
+    </StaticRouter>,
+    {
+      onError(error) {
+        console.error('SSR render error:', error)
+      },
+    }
   )
+
+  // Wait for lazy route chunks and Suspense boundaries before taking the snapshot.
+  await stream.allReady
+  return await new Response(stream).text()
 }
