@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "prerender": "node scripts/prerender.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -84,6 +85,7 @@
     "typescript-eslint": "^8.46.4",
     "vite": "^7.2.4",
     "vite-plugin-sitemap": "^0.8.2",
-    "vite-plugin-ssg": "^0.1.0"
+    "vite-plugin-ssg": "^0.1.0",
+    "wrangler": "^4.173.1"
   }
 }
