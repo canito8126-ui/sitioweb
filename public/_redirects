@@ -52,11 +52,10 @@
 /tours/senderismo-naturaleza/ /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
 /tours/guia-naturalista /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
 /tours/guia-naturalista/ /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
-/tours/private-naturalist-guide-bajos-del-toro /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
 
-# Private naturalist guide
-/tours/guia-naturalista /tours/private-naturalist-guide-bajos-del-toro 301
-/tours/guia-naturalista/ /tours/private-naturalist-guide-bajos-del-toro 301
+# Private naturalist guide (the old dedicated page now lives on the hiking tour)
+/tours/private-naturalist-guide-bajos-del-toro /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
+/tours/private-naturalist-guide-bajos-del-toro/ /tours/nature-wildlife-hiking-tour-bajos-del-toro 301
 
 # Traditional cooking
 /tours/cocina-tradicional /tours/traditional-cooking-experience-bajos-del-toro 301

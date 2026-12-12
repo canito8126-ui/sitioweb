@@ -223,6 +223,7 @@ const LEGACY_TOUR_REDIRECTS: Record<string, string> = {
   'avistamiento-de-aves': '/tours/birdwatching-tour-bajos-del-toro',
   'senderismo-naturaleza': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
   'guia-naturalista': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
+  'private-naturalist-guide-bajos-del-toro': '/tours/nature-wildlife-hiking-tour-bajos-del-toro',
   'cocina-tradicional': '/tours/traditional-cooking-experience-bajos-del-toro',
 }
 
