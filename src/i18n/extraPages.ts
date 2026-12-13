@@ -522,6 +522,12 @@ const pagesEn = {
     authorLabel: 'Author',
     share: 'Share:',
     related: 'Related articles',
+    planEyebrow: 'PLAN YOUR VISIT',
+    planTitle: 'Make Bajos del Toro part of your trip',
+    planBody:
+      'Compare guided waterfall, cloud forest and night walk experiences, or read the full local guide before you book.',
+    planTours: 'SEE TOURS & PRICES',
+    planGuide: 'READ THE BAJOS DEL TORO GUIDE',
   },
   terms: {
     heroBadge: 'LEGAL INFORMATION',
@@ -1023,6 +1029,12 @@ const pagesEs = {
     authorLabel: 'Autor',
     share: 'Compartir:',
     related: 'Artículos relacionados',
+    planEyebrow: 'PLANIFICA TU VISITA',
+    planTitle: 'Incluye Bajos del Toro en tu viaje',
+    planBody:
+      'Compara experiencias guiadas de cataratas, bosque nublado y caminatas nocturnas, o lee la guía local completa antes de reservar.',
+    planTours: 'VER TOURS Y PRECIOS',
+    planGuide: 'LEER LA GUÍA DE BAJOS DEL TORO',
   },
   terms: {
     heroBadge: 'INFORMACIÓN LEGAL',
@@ -1265,6 +1277,12 @@ pagesFr.blogPost.backToBlog = 'Retour au blog'
 pagesFr.blogPost.authorLabel = 'Auteur'
 pagesFr.blogPost.share = 'Partager :'
 pagesFr.blogPost.related = 'Articles liés'
+pagesFr.blogPost.planEyebrow = 'PRÉPAREZ VOTRE VISITE'
+pagesFr.blogPost.planTitle = 'Incluez Bajos del Toro dans votre voyage'
+pagesFr.blogPost.planBody =
+  'Comparez les expériences guidées de cascades, forêt de nuage et marches nocturnes, ou lisez le guide local complet avant de réserver.'
+pagesFr.blogPost.planTours = 'VOIR LES TOURS ET PRIX'
+pagesFr.blogPost.planGuide = 'LIRE LE GUIDE DE BAJOS DEL TORO'
 pagesFr.terms.heroBadge = 'INFORMATIONS LÉGALES'
 pagesFr.terms.title = 'Conditions générales'
 pagesFr.terms.s1h = '1. Réservations et paiements'
@@ -1450,6 +1468,12 @@ pagesDe.blogPost.backToBlog = 'Zurück zum Blog'
 pagesDe.blogPost.authorLabel = 'Autor'
 pagesDe.blogPost.share = 'Teilen:'
 pagesDe.blogPost.related = 'Verwandte Artikel'
+pagesDe.blogPost.planEyebrow = 'BESUCH PLANEN'
+pagesDe.blogPost.planTitle = 'Bajos del Toro in Ihre Reise einplanen'
+pagesDe.blogPost.planBody =
+  'Vergleichen Sie geführte Wasserfall-, Nebelwald- und Nachtwanderungen oder lesen Sie vor der Buchung den vollständigen lokalen Guide.'
+pagesDe.blogPost.planTours = 'TOUREN & PREISE ANSEHEN'
+pagesDe.blogPost.planGuide = 'DEN BAJOS-DEL-TORO-GUIDE LESEN'
 pagesDe.terms.heroBadge = 'RECHTLICHE INFORMATIONEN'
 pagesDe.terms.title = 'Allgemeine Geschäftsbedingungen'
 pagesDe.terms.s1h = '1. Buchungen und Zahlungen'

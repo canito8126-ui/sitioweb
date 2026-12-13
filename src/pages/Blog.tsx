@@ -12,6 +12,9 @@ import {
 import { BLOG_SLUG_ORDER, getBlogPosts } from '../data/blogPosts'
 import type { BlogPostData } from '../data/blogPosts'
 import useSeo from '../hooks/useSeo'
+import JsonLd from '../components/JsonLd'
+import { authorNode } from '../lib/schema'
+import { getPageSeo } from '../data/pageSeo'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -19,12 +22,9 @@ export default function Blog() {
   const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('pages.blog.hero.title'),
-    description: t('pages.blog.hero.subtitle'),
+    ...getPageSeo('blog', i18n.language),
     image: 'https://wildpath.lat/images/blog-hero.jpg',
     canonicalPath: '/blog',
-    targetKeyword: t('pages.blog.hero.title'),
-    benefit: t('pages.blog.hero.subtitle'),
   })
 
   const { search } = useLocation()
@@ -46,6 +46,27 @@ export default function Blog() {
   const allLabel = categories[0] ?? 'All'
 
   const featuredPost = blogPosts[0]
+
+  const blogJsonLd = useMemo(
+    () => ({
+      '@context': 'https://schema.org',
+      '@type': 'Blog',
+      '@id': 'https://wildpath.lat/blog#blog',
+      url: 'https://wildpath.lat/blog',
+      name: getPageSeo('blog', i18n.language).title,
+      description: getPageSeo('blog', i18n.language).description,
+      inLanguage: (i18n.language || 'en').split('-')[0],
+      publisher: { '@id': 'https://wildpath.lat/#organization' },
+      blogPost: blogPosts.map((post) => ({
+        '@type': 'BlogPosting',
+        headline: post.title,
+        url: `https://wildpath.lat/blog/${post.slug}`,
+        image: post.image.startsWith('http') ? post.image : `https://wildpath.lat${post.image}`,
+        author: authorNode(post.author),
+      })),
+    }),
+    [blogPosts, i18n.language]
+  )
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -70,6 +91,7 @@ export default function Blog() {
 
   return (
     <div className="pt-24 lg:pt-32">
+      <JsonLd data={blogJsonLd} />
       <section className="relative py-24 lg:py-32 px-6 lg:px-12 bg-wp-forest overflow-hidden">
         <div className="absolute inset-0 opacity-50">
           <img 

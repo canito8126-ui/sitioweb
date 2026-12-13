@@ -37,10 +37,10 @@ const HERO_ACTIVITY_ICONS: Record<HeroActivityKey, LucideIcon> = {
 }
 
 const HERO_ACTIVITY_LINKS: Record<HeroActivityKey, string> = {
-  birdwatching: '/tours',
-  waterfalls: '/tours',
-  night: '/tours',
-  volunteering: '/tours',
+  birdwatching: '/tours/birdwatching-tour-bajos-del-toro',
+  waterfalls: '/tours/blue-falls-waterfall-tour-bajos-del-toro',
+  night: '/tours/night-walk-tour-bajos-del-toro',
+  volunteering: '/contacto',
 }
 
 function SectionHeader({
@@ -220,6 +220,8 @@ export default function Home() {
           <img
             src="/images/hero-1.jpeg"
             alt={content.hero.imageAlt}
+            width={1280}
+            height={720}
             fetchPriority="high"
             decoding="async"
             className="w-full h-full object-cover"
@@ -299,6 +301,15 @@ export default function Home() {
               {content.things.cta}
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
+            <p className="mt-5">
+              <Link
+                to={content.things.guideHref}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-wp-forest underline decoration-wp-yellow decoration-2 underline-offset-4 hover:text-wp-yellow"
+              >
+                {content.things.guideCta}
+                <ArrowRight size={16} aria-hidden="true" />
+              </Link>
+            </p>
           </div>
         </div>
       </section>

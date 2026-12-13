@@ -1,6 +1,36 @@
 # robots.txt for Wild Path (wildpath.lat)
-# Allow all crawlers and point to the XML sitemap
+#
+# Note: Cloudflare prepends its managed "Content Signals" block to this file.
+# Keep legitimate search and AI-answer crawlers explicitly allowed here so the
+# live file is unambiguous even when the managed block changes.
 
+# Search engines
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+# AI search / answer crawlers (retrieval, not model training)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Everything else: allow public content, block common private paths
 User-agent: *
 Allow: /
 

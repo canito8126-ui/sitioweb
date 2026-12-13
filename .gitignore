@@ -2,3 +2,5 @@ node_modules/
 Dockerfile
 build-docker.sh
 dist/
+
+.wrangler/

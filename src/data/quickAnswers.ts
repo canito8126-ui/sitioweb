@@ -112,10 +112,9 @@ export const QUICK_ANSWERS_JSON_LD = {
 }
 
 export const QUICK_ANSWERS_SEO = {
-  title:
-    'Bajos del Toro Quick Answers: Planning Your Off-the-Beaten-Path Escape | Wild Path',
+  title: 'Bajos del Toro Travel FAQs: Planning Your Visit | Wild Path',
   description:
-    'Local naturalist answers to the most common questions about visiting Bajos del Toro, Costa Rica: why choose it over La Fortuna, distances from SJO, 4x4 advice, weather, the best waterfalls and guides.',
+    'Local naturalist answers about visiting Bajos del Toro: why choose it over La Fortuna, distances from SJO, 4x4 advice, weather, waterfalls, hiking and guides.',
   image: 'https://wildpath.lat/images/catarata-del-toro-waterfall-hero-1440.jpg',
   imageAlt:
     'Catarata del Toro, one of the best waterfalls of Costa Rica hidden gems in Bajos del Toro',

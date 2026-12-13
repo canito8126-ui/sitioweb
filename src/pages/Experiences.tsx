@@ -5,6 +5,7 @@ import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
 import ImageLightbox from '../components/ImageLightbox'
+import { getPageSeo } from '../data/pageSeo'
 import { EXPERIENCE_PRICES, type ExperienceKey } from '../data/experiencePrices'
 import { getTourUi } from '../data/tours'
 import { 
@@ -42,8 +43,7 @@ export default function Experiences() {
   const [selectedImage, setSelectedImage] = useState<{ src: string; alt: string } | null>(null)
 
   useSeo({
-    title: t('pages.experiences.hero.title'),
-    description: t('pages.experiences.hero.subtitle'),
+    ...getPageSeo('tours', i18n.language),
     image: 'https://wildpath.lat/images/exp-bosque.jpg',
     canonicalPath: '/tours',
   })

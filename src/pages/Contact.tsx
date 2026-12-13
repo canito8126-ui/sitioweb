@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 import {
   WILD_PATH_DIRECTIONS_URL,
   WILD_PATH_MAP_EMBED_URL,
@@ -25,11 +26,10 @@ const TikTokIcon = () => (
 )
 
 export default function Contact() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('pages.contact.hero.title'),
-    description: t('pages.contact.hero.subtitle'),
+    ...getPageSeo('contact', i18n.language),
     image: 'https://wildpath.lat/images/contact-hero.jpg',
     canonicalPath: '/contacto',
   })

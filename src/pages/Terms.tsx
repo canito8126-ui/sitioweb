@@ -1,12 +1,12 @@
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 
 export default function Terms() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('pages.terms.title'),
-    description: t('pages.terms.s1p1'),
+    ...getPageSeo('terms', i18n.language),
     image: 'https://wildpath.lat/images/logo-wildpath.png',
     canonicalPath: '/terminos',
   })

@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import JsonLd from '../components/JsonLd'
 import { 
   Calendar, 
   Clock, 
@@ -13,6 +14,7 @@ import {
 } from 'lucide-react'
 import { getBlogPosts, BLOG_SLUG_ORDER } from '../data/blogPosts'
 import type { BlogPostData } from '../data/blogPosts'
+import { authorNode } from '../lib/schema'
 
 export default function BlogPost() {
   // Share handler
@@ -60,6 +62,46 @@ export default function BlogPost() {
     benefit: post?.excerpt,
   })
 
+  const articleJsonLd = (() => {
+    if (!post || !slug) return null
+    const url = `https://wildpath.lat/blog/${slug}`
+    const image = post.image.startsWith('http') ? post.image : `https://wildpath.lat${post.image}`
+    const parsedDate = new Date(post.date)
+    const article: Record<string, unknown> = {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: post.title,
+      description: post.excerpt,
+      image,
+      url,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      author: authorNode(post.author),
+      publisher: { '@id': 'https://wildpath.lat/#organization' },
+      inLanguage: (i18n.language || 'en').split('-')[0],
+      articleSection: post.category,
+      keywords: post.tags.join(', '),
+    }
+    if (!Number.isNaN(parsedDate.getTime())) {
+      article.datePublished = parsedDate.toISOString()
+      article.dateModified = parsedDate.toISOString()
+    }
+    return {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'BreadcrumbList',
+          '@id': `${url}#breadcrumb`,
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://wildpath.lat/' },
+            { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://wildpath.lat/blog' },
+            { '@type': 'ListItem', position: 3, name: post.title, item: url },
+          ],
+        },
+        article,
+      ],
+    }
+  })()
+
   if (!post) {
     return (
       <div className="pt-24 lg:pt-32 py-24 px-6 lg:px-12 bg-wp-cream">
@@ -86,6 +128,7 @@ export default function BlogPost() {
 
   return (
     <div className="pt-24 lg:pt-32">
+      {articleJsonLd && <JsonLd data={articleJsonLd} />}
       <div className="relative h-[50vh] lg:h-[60vh]">
         <img 
           src={post.image} 
@@ -171,6 +214,31 @@ export default function BlogPost() {
               </button>
             </div>
           </div>
+
+          <aside className="mt-12 border border-wp-forest/15 bg-white p-6 sm:p-8">
+            <p className="micro-label text-wp-yellow mb-3 tracking-[0.15em]">
+              {t('pages.blogPost.planEyebrow')}
+            </p>
+            <h2 className="font-display font-bold text-2xl text-wp-forest mb-3">
+              {t('pages.blogPost.planTitle')}
+            </h2>
+            <p className="text-graytext mb-6">{t('pages.blogPost.planBody')}</p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/tours" className="btn-primary inline-flex items-center">
+                {t('pages.blogPost.planTours')}
+                <ArrowRight size={16} className="ml-2" />
+              </Link>
+              {slug !== 'things-to-do-in-bajos-del-toro' && (
+                <Link
+                  to="/blog/things-to-do-in-bajos-del-toro"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-wp-forest underline decoration-wp-yellow decoration-2 underline-offset-4 hover:text-wp-yellow"
+                >
+                  {t('pages.blogPost.planGuide')}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              )}
+            </div>
+          </aside>
         </div>
       </article>
 

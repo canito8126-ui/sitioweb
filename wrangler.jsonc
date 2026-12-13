@@ -4,7 +4,9 @@
   "compatibility_date": "2026-04-06",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "single-page-application",
+    // Return a real 404 (with public/404.html) instead of the SPA soft-404
+    // fallback. Every public route is prerendered to its own HTML file.
+    "not_found_handling": "404-page",
     // Serve /tours/night-walk-bajos-del-toro directly and keep the canonical
     // URL (without a trailing slash) consistent with the sitemap and redirects.
     "html_handling": "drop-trailing-slash"

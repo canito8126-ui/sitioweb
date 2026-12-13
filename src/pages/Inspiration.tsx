@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 import { 
   Mountain, 
   Binoculars, 
@@ -21,11 +22,10 @@ import {
 gsap.registerPlugin(ScrollTrigger)
 
 export default function Inspiration() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('inspiration.title'),
-    description: t('inspiration.subtitle'),
+    ...getPageSeo('inspiration', i18n.language),
     image: 'https://wildpath.lat/images/pkg-hero.jpg',
     canonicalPath: '/inspiracion',
   })

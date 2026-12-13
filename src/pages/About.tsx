@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 import { 
   Leaf, 
   Heart, 
@@ -20,11 +21,10 @@ const COMMIT_ICONS = [TreePine, Recycle] as const
 const COMMIT_KEYS = ['conservation', 'plastic'] as const
 
 export default function About() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('pages.about.hero.title'),
-    description: t('pages.about.hero.subtitle'),
+    ...getPageSeo('about', i18n.language),
     image: 'https://wildpath.lat/images/about-hero.jpg',
     canonicalPath: '/nosotros',
   })

@@ -60,13 +60,16 @@ export default function useSeo({
   benefit,
 }: SeoParams) {
   useIsomorphicLayoutEffect(() => {
-    // Prefer a build-time configured canonical host when available (Vite env):
-    // set VITE_SITE_URL=https://wildpath.lat in production build env
-    const siteBase = (import.meta.env && (import.meta.env.VITE_SITE_URL as string)) || window.location.origin
+    // Prefer a build-time configured canonical host when available (Vite env),
+    // then fall back to the production origin. Using the request origin here
+    // would emit a different canonical whenever the site is reached through an
+    // alias host (for example www.wildpath.lat).
+    const siteBase =
+      (import.meta.env && (import.meta.env.VITE_SITE_URL as string)) || 'https://wildpath.lat'
     const finalUrl = url ?? (canonicalPath ? new URL(canonicalPath, siteBase).toString() : window.location.href)
 
     // Brand name preference (Vite env or fallback)
-    const siteName = (import.meta.env && (import.meta.env.VITE_SITE_NAME as string)) || 'Wild Path'
+    const siteName = (import.meta.env && (import.meta.env.VITE_SITE_NAME as string)) || 'Wild Path Costa Rica'
 
     // Keep titles short and readable. A title that already contains the brand
     // separator is treated as fully composed; other pages get "Title | Brand".
@@ -103,16 +106,10 @@ export default function useSeo({
       upsertLinkTag('canonical', finalUrl)
     }
 
-    // Hreflang for multilingual support
-    const languages = ['es', 'en', 'fr', 'de']
-    const baseOrigin = siteBase
-    if (canonicalPath) {
-      languages.forEach((lang) => {
-        const langUrl = new URL(canonicalPath, baseOrigin).toString()
-        upsertLinkTag('alternate', langUrl, lang)
-      })
-      upsertLinkTag('alternate', new URL(canonicalPath, baseOrigin).toString(), 'x-default')
-    }
+    // This site serves one URL per page and switches language on the client,
+    // so there are no language-specific URLs to advertise. Emitting hreflang
+    // tags that all point at the same URL sends conflicting signals, so we
+    // deliberately do not create them here.
 
     // Open Graph
     upsertMetaTag('property', 'og:title', safeTitle)
@@ -127,6 +124,7 @@ export default function useSeo({
     upsertMetaTag('name', 'twitter:title', safeTitle)
     upsertMetaTag('name', 'twitter:description', safeDescription)
     if (image) upsertMetaTag('name', 'twitter:image', image)
+    if (imageAlt) upsertMetaTag('name', 'twitter:image:alt', imageAlt)
     upsertMetaTag('name', 'twitter:card', 'summary_large_image')
   }, [title, description, url, image, imageAlt, canonicalPath, keywords, noindex, targetKeyword, benefit])
 }

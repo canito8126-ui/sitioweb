@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 
 const Tag = ({ color, label }: { color: 'green' | 'amber' | 'red' | 'teal'; label: string }) => {
   const map = {
@@ -54,10 +55,7 @@ export default function Cancellation() {
   const isEs = i18n.language === 'es'
 
   useSeo({
-    title: isEs ? 'Política de Cancelación y Reembolso' : 'Cancellation & Refund Policy',
-    description: isEs
-      ? 'Política de cancelación y reembolso para reservas en Costa Rica: tours de un día, itinerarios personalizados y programas en Latinoamérica.'
-      : 'Cancellation and refund policy for bookings in Costa Rica: day tours, tailored itineraries, and Latin America programs.',
+    ...getPageSeo('cancellation', i18n.language),
     image: 'https://wildpath.lat/images/logo-wildpath.png',
     canonicalPath: '/cancelacion',
   })

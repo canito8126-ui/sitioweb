@@ -41,6 +41,15 @@ export default function Layout() {
   ];
   const resolvedLanguage = (i18n.resolvedLanguage || i18n.language || 'en').split('-')[0]
   const selectedLanguage = languageOptions.find((option) => option.code === resolvedLanguage) ?? languageOptions[1]
+
+  // Keep the document language in sync with the language actually rendered.
+  // This helps screen readers and search engines understand the page language.
+  useEffect(() => {
+    if (typeof document !== 'undefined') {
+      document.documentElement.setAttribute('lang', resolvedLanguage)
+    }
+  }, [resolvedLanguage])
+
   const [showLangMenu, setShowLangMenu] = useState(false);
   const changeLanguage = (code: string) => {
     i18n.changeLanguage(code);
@@ -87,7 +96,7 @@ export default function Layout() {
               src="/images/logo-wildpath.png"
               alt="Wild Path Costa Rica"
               className="h-12 lg:h-14 w-auto"
-              width="120"
+              width="56"
               height="56"
               fetchPriority="high"
               decoding="async"
@@ -315,8 +324,8 @@ export default function Layout() {
                 src="/images/logo-wildpath.png"
                 alt="Wild Path Costa Rica"
                 className="h-16 w-auto mb-4"
-                width="120"
-                height="56"
+                width="64"
+                height="64"
                 loading="lazy"
                 decoding="async"
               />

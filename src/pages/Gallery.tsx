@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useTranslation } from 'react-i18next'
 import useSeo from '../hooks/useSeo'
+import { getPageSeo } from '../data/pageSeo'
 import { X, ZoomIn } from 'lucide-react'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -43,11 +44,10 @@ function usePrefersReducedMotion() {
 }
 
 export default function Gallery() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   useSeo({
-    title: t('pages.gallery.hero.title'),
-    description: t('pages.gallery.hero.subtitle'),
+    ...getPageSeo('gallery', i18n.language),
     image: 'https://wildpath.lat/images/gal-bosque.jpg',
     canonicalPath: '/galeria',
   })
